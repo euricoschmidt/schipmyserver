@@ -1,0 +1,85 @@
+.TH SCHIPMYIMPORT 1 "2026-08-13" "schipmyserver" "Comandos do usuario"
+.SH NOME
+schipmyimport \- importa um dump MySQL em um banco SchipDB novo
+.SH SINOPSE
+.B schipmyimport
+.RB [ -r " raiz ]"
+.I arquivo.sql
+.RI [ banco ]
+.SH DESCRICAO
+.B schipmyimport
+le um dump SQL MySQL/MariaDB, cria o catalogo SchipDB e carrega seu schema,
+dados e triggers, escrevendo direto nos arquivos com o daemon PARADO.
+.PP
+.B Quando usar cada caminho.
+Desde a versao 0.2, um dump de
+.BR mysqldump (1)
+tambem importa pelo
+.B servidor em execucao
+\- comentarios condicionais, LOCK TABLES e CREATE PROCEDURE incluidos:
+.PP
+.EX
+mysql --protocol=tcp -h 127.0.0.1 -P 3316 -u app -p -D destino < dump.sql
+.EE
+.PP
+Prefira esse caminho no dia a dia: nao exige parar o servico nem acesso ao
+diretorio de dados. Use
+.B schipmyimport
+para carga inicial em massa, quando o banco ainda nao existe e nao ha'
+servico a preservar \- ele e' mais rapido por escrever sem passar pelo
+protocolo.
+.PP
+O banco de destino deve ser novo. Para evitar perda de dados, o comando se
+recusa a importar quando o diretorio do banco ja existe.
+.SH OPCOES
+.TP
+.BI -r " raiz"
+Define a raiz de dados. Equivale a definir
+.BR SCHIP_DBROOT .
+Sem esta opcao, usa SCHIP_DBROOT; se ela tambem nao estiver definida, usa a
+raiz padrao da libschip.
+.TP
+.B -h
+Mostra o resumo de uso.
+.SH ARGUMENTOS
+.TP
+.I arquivo.sql
+Dump SQL descomprimido a importar.
+.TP
+.I banco
+Nome do novo banco. O padrao e
+.BR zbx .
+O nome pode conter letras, numeros, sublinhado e cifrao.
+.SH EXEMPLOS
+Importa o dump do Zabbix no diretorio de dados do pacote:
+.PP
+.EX
+systemctl stop schipmyserverd
+sudo -u schipmyserver schipmyimport -r /var/lib/schipmyserver \\
+  /srv/backups/zabbix.dump zbx
+systemctl start schipmyserverd
+.EE
+.PP
+Depois, o banco pode ser consultado pelo protocolo MySQL:
+.PP
+.EX
+mariadb -h 127.0.0.1 -P 3316 -u root -p zbx
+.EE
+.SH AVISOS
+Pare o daemon antes do import. O importador escreve diretamente nos arquivos
+da SchipDB e nao deve concorrer com workers do servidor. No pacote Debian,
+execute-o como o usuario
+.B schipmyserver
+para que o daemon possa posteriormente criar locks e administrar o banco.
+.SH AMBIENTE
+.TP
+.B SCHIP_DBROOT
+Raiz onde o novo banco sera criado, quando
+.B -r
+nao foi fornecido.
+.SH CODIGOS DE SAIDA
+0 em sucesso; 1 se o dump nao pode ser importado ou o banco ja existe; 2 para
+uso incorreto, caminho invalido ou erro de sistema.
+.SH VEJA TAMBEM
+.BR schipmyserverd (8),
+.BR schipmycli (1)

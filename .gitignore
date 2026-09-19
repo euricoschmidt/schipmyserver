@@ -1,0 +1,8 @@
+# Binários compilados dos exemplos e o banco de demonstração.
+examples/01-conectar
+examples/02-crud
+examples/03-consultas
+examples/04-transacao
+examples/05-prepared
+examples/data-exemplos/
+*.o

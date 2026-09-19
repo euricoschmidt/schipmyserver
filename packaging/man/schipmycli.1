@@ -1,0 +1,36 @@
+.TH SCHIPMYCLI 1 "2026-08-08" "schipmyserver" "Comandos do usuario"
+.SH NOME
+schipmycli \- executa SQL SchipDB localmente e produz JSON
+.SH SINOPSE
+.B schipmycli
+.RB [ -r " raiz ]"
+.RB [ -d " banco ]"
+.RB [ -c " SQL ]"
+.RI [ banco ]
+.SH DESCRICAO
+.B schipmycli
+e o modo local de
+.BR schipmyserverd .
+Ele abre a SchipDB diretamente, sem socket ou protocolo MySQL, e escreve um
+documento JSON por comando SQL. Sem
+.BR -c ,
+le comandos da entrada padrao.
+.SH OPCOES
+.TP
+.BI -r " raiz"
+Define a raiz de dados. Sem ela, usa SCHIP_DBROOT ou a configuracao do pacote
+em /etc/schipmyserverd.conf.
+.TP
+.BI -d " banco"
+Seleciona o banco a abrir.
+.TP
+.BI -c " SQL"
+Executa o SQL informado e termina.
+.SH EXEMPLOS
+.EX
+schipmycli -d zbx -c 'SELECT COUNT(*) FROM events;'
+echo 'SELECT * FROM hosts LIMIT 2;' | schipmycli -d zbx
+.EE
+.SH VEJA TAMBEM
+.BR schipmyimport (1),
+.BR schipmyserverd (8)
