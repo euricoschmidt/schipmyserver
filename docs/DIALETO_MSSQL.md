@@ -6,7 +6,14 @@
 
 # Dialeto MSSQL (T-SQL) e Protocolo TDS 7.4 — Decisões de Arquitetura
 
-**Atualização de 2026-09-17:** Suporte completo introduzido na versão 0.5.0 do `schipmyserverd`.
+**Introdução em 2026-09-17:** protocolo TDS/T-SQL incorporado na versão 0.5.0.
+
+**FKs na 0.5.5 (21/09/2026):** MSSQL usa o mesmo motor de listas agrupadas de
+MySQL/PostgreSQL: até dois arquivos por tabela, slots fixos de 16 bytes e
+gerações no cabeçalho, sem `.ready`. Os dois pacotes instalados passaram em
+16 testes TDS, 107 T-SQL e 29 de FKs por servidor, incluindo JOIN, CASCADE,
+SET NULL, rollback e alteração de constraints. A cobertura não é garantia
+de compatibilidade total com SQL Server. Ver [atualizacao-0.5.5.md](atualizacao-0.5.5.md).
 
 Clientes validados: ferramentas e bibliotecas compatíveis com Microsoft SQL Server (`sqlcmd`, Azure Data Studio, DBeaver com driver MSSQL, conexões JDBC/ODBC e aplicações T-SQL) conectam na porta padrão **1416** via protocolo **TDS 7.4**. O servidor opera simultaneamente atendendo conexões MySQL (porta 3316) e PostgreSQL (porta 5416) sobre o mesmo motor **SchipDB** e o mesmo catálogo unificado de contas (`myauth`).
 
@@ -173,4 +180,3 @@ A conformidade do dialeto e do protocolo TDS 7.4 é coberta por duas suítes aut
 * **Licenciamento:** Proprietário / Avaliação Técnica sob Demanda. O uso em produção, distribuição de binários ou engenharia reversa são estritamente proibidos sem contrato prévio de licença comercial.
 
 *Copyright © 1988 Eurico Schmidt. Todos os direitos reservados.*
-

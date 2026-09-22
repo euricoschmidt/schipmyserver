@@ -6,6 +6,14 @@
 
 # Relatório de Auditoria de Conformidade: Dialeto MSSQL (T-SQL) e Protocolo TDS 7.4
 
+**Complemento de 21/09/2026 — 0.5.5:** os pacotes instalados em Observium e
+Subspace passaram, cada um, em 16 testes TDS, 107 T-SQL e 29 de FKs agrupadas,
+usando bancos temporários. Foram verificadas também consultas nas portas de
+produção e pymssql/FreeTDS no Subspace. Os novos testes de FK integram
+`make tdscheck` (`test/tdsfk.c`). Não se trata de certificação de compatibilidade
+completa ou garantia de ausência de bugs. Detalhes em
+[atualizacao-0.5.5.md](atualizacao-0.5.5.md). A auditoria original segue abaixo.
+
 **Data da Auditoria:** 18 de Setembro de 2026  
 **Alvo Auditado:** `schipmyserverd` v0.5.0 (`src/tdswire.c`, `src/tdsproto.c`, `src/tdsmeta.c`, `test/mssqldialeto.c`)  
 **Fontes Oficiais Normativas de Referência:**
@@ -288,4 +296,3 @@ A implementação do dialeto MSSQL e protocolo TDS 7.4 no `schipmyserverd` 0.5.0
 * **Licenciamento:** Proprietário / Avaliação Técnica sob Demanda. O uso em produção, distribuição de binários ou engenharia reversa são estritamente proibidos sem contrato prévio de licença comercial.
 
 *Copyright © 1988 Eurico Schmidt. Todos os direitos reservados.*
-

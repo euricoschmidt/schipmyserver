@@ -710,11 +710,26 @@ Também são aceitos os escapes de string do MariaDB (`\'`, `\\`, `\n`, `\r`,
 `\t`) em todo o executor, tuplas múltiplas e `DELETE FROM tabela` sem `WHERE`.
 As declarações `ALTER TABLE ... ADD CONSTRAINT ... FOREIGN KEY` do dump são
 **impostas**, não só validadas: metadado, recusa da linha órfã no filho e
-cascatas de `ON DELETE`. O esquema do Zabbix declara 275 delas e entra
-inteiro. Tanto pelo importador quanto
-pelos protocolos MySQL e PostgreSQL, cada FK garante um índice não único na
+cascatas de `ON DELETE`/`ON UPDATE`. Os bancos Zabbix verificados na 0.5.5
+têm 277 vínculos ativos. Tanto pelo importador quanto
+pelos protocolos MySQL, PostgreSQL e MSSQL, cada FK garante um índice não único na
 primeira coluna filha, sem ser promovida a `Pt`/`Lt`. Assim duas FKs para a
 mesma tabela pai e FKs compostas permanecem compatíveis com o SQL do dump.
+
+Na 0.5.5, as FKs elegíveis também usam listas agrupadas v3: até dois arquivos
+por tabela (`.fk.s.lkn`, `.fk.m.lkn`), `reclen = 16 * número de relações` e
+gerações no cabeçalho, sem `.ready`. Pai guarda primeiro/último; filho guarda
+próximo/anterior. O recid do pai é resolvido em memória, não acrescentado ao
+registro SQL nem ao slot filho. FKs compostas e destinos sem índice único
+de coluna inteira continuam no caminho SQL anterior.
+
+Para migrar bancos existentes, preserve backup, pare consumidores antigos e
+execute `dbschip-admin -d banco -o fk-build` com o usuário do serviço.
+`-t tabela` seleciona FKs de entrada e saída; outras relações ativas são
+preservadas durante a reescrita compartilhada. Um rebuild válido remove os
+`.fk2_*` e `.ready` v2. Não execute com escritas pendentes na transação.
+Em bancos grandes, use o limite de 65536 descritores após `runuser`, com
+`prlimit --nofile=65536:65536`. Veja [atualizacao-0.5.5.md](atualizacao-0.5.5.md).
 
 O `Dp` que a FK acrescenta é um palpite — vale para o lado N de um 1:N —, e
 **um índice `UNIQUE` declarado tem prioridade sobre ele**. O `ALTER` é lido
@@ -1367,8 +1382,9 @@ O que precisou existir:
   chaves e as acrescenta depois, uma por `ALTER`. Sem isso o dump entrava e a
   **integridade não**, em silêncio.
 - **`ADD CONSTRAINT … FOREIGN KEY`** — cria o índice da coluna filha, pela
-  mesma regra do importador MySQL. A referência é validada na declaração, mas
-  não há enforcement nem cascata; várias FKs para a mesma tabela são aceitas.
+  mesma regra do importador MySQL, registra a constraint e impõe a integridade
+  e as ações referenciais quando os checks estão ligados. Várias FKs para o
+  mesmo pai são aceitas; na 0.5.5, as elegíveis usam slots agrupados de 16 bytes.
 - **Tipos por extenso**: `character varying(n)`, `timestamp without time
   zone`, `double precision`, `boolean` com `DEFAULT true`.
 - **Tipos comuns de aplicação**: `JSONB` e arrays (`tipo[]`) são aceitos como
@@ -1963,7 +1979,12 @@ do MySQL — recusam com **1451** enquanto houver filho. Escrita gerada por
 cascata não é reverificada: ela é o mecanismo de integridade, e reverificá-la
 criaria impasse de ordem, porque `ON UPDATE CASCADE` grava a chave nova nos
 filhos antes de o pai passar a tê-la. Cascata em cadeia tem teto de
-profundidade, para que uma FK cíclica vire erro em vez de laço infinito.
+profundidade, para interromper recursão excessiva em vez de entrar em laço infinito.
+
+As listas agrupadas participam do rollback/savepoint e preservam triggers.
+Autorreferências e exclusões cíclicas são tratadas guardando os recids dos
+pais no contexto da operação. Relações desativadas por referências órfãs
+continuam usando SQL; a aceleração volta após correção dos dados e rebuild.
 
 Dois freios existem e são deliberados. `SET FOREIGN_KEY_CHECKS=0` desliga a
 imposição na sessão — todo `mysqldump` emite isso no cabeçalho, porque a
@@ -2167,4 +2188,3 @@ SELECT user, host FROM mysql.user;
 * **Licenciamento:** Proprietário / Avaliação Técnica sob Demanda. O uso em produção, distribuição de binários ou engenharia reversa são estritamente proibidos sem contrato prévio de licença comercial.
 
 *Copyright © 1988 Eurico Schmidt. Todos os direitos reservados.*
-

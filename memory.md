@@ -4,7 +4,18 @@
   Documentacao proprietaria e confidencial.
 -->
 
-# Continuidade — schipmyserver 0.5.0
+# Continuidade — schipmyserver 0.5.5
+
+**Estado atual em 21/09/2026:** 0.5.5 instalada em Observium e Subspace, com
+FKs agrupadas em slots fixos de 16 bytes, até dois arquivos por tabela e sem
+`.ready`. A memória principal desta implementação está em
+`~/projetos/c/memory.md`, seção "FKs agrupadas em slots fixos".
+Operação e backups: [docs/atualizacao-0.5.5.md](docs/atualizacao-0.5.5.md).
+Subspace: 1223 vínculos em 933 arquivos; três FKs de `cmp_zabbix.problem`
+permanecem em fallback por referência órfã. Dataset e MySQL/PostgreSQL/MSSQL
+foram verificados. Os registros a seguir são históricos.
+
+## Histórico — 0.5.0
 
 **17/09/2026 — Protocolo TDS 7.4 (MSSQL) e Dialeto T-SQL — 0.5.0 em produção (subspace e observium).**
 Suporte completo ao protocolo TDS 7.4 (Microsoft SQL Server) e dialeto T-SQL, atendendo simultaneamente na porta padrão 1416 com MySQL (3316) e PostgreSQL (5416) sob o mesmo motor SchipDB e mesmo catálogo de contas.
@@ -1308,4 +1319,3 @@ retomado a partir de `../memory.md`.
 * **Licenciamento:** Proprietário / Avaliação Técnica sob Demanda. O uso em produção, distribuição de binários ou engenharia reversa são estritamente proibidos sem contrato prévio de licença comercial.
 
 *Copyright © 1988 Eurico Schmidt. Todos os direitos reservados.*
-

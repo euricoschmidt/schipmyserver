@@ -507,6 +507,7 @@ performance é decidida:
 | | Custo por par | Quando |
 |---|---|---|
 | **`Pt`/`Lt`** — percorre a lista encadeada no `.lkn` | **O(1)**, zero sondagem de índice | a interna tem um `Pt` apontando para a externa e o `ON` é esse campo |
+| **FK SQL agrupada** — segue o slot no `.lkn` | O(1) por elo; O(filhos) para percorrer a lista | relação ativa e as duas colunas do `ON` correspondem à FK |
 | **Índice** na coluna do `ON` | O(log n) para posicionar, depois sequencial | há índice na coluna |
 | **Varredura** | O(n·m) | sem índice |
 
@@ -537,13 +538,22 @@ divergirem.
 
 ### Pt/Lt no schema do Zabbix
 
-Não se aplica ao schema SQL do Zabbix: tanto o `myimport` quanto uma
-`FOREIGN KEY` recebida pelos protocolos MySQL/PostgreSQL viram **coluna
-indexada**, não `Pt`/`Lt`. `Pt` guarda o **recid** do pai enquanto uma FK SQL
-guarda o **valor da PK**. Usar `Pt` exigiria traduzir valor→recid a cada
-inserção e mudaria o que a coluna devolve num `SELECT`. Assim, FKs repetidas
-para a mesma tabela e FKs compostas são aceitas normalmente como índices; o
-caminho `Pt`/`Lt` fica para schemas que o declarem explicitamente.
+Desde a 0.5.5, FKs SQL elegíveis também usam listas externas, conservando o
+**valor da chave** na coluna filha. O recid físico do pai é resolvido pelo
+índice e preservado apenas na memória da operação. Não é necessário converter
+a coluna SQL em um campo Pt nativo.
+
+O formato v3 usa até dois arquivos por tabela, `.fk.s.lkn` e `.fk.m.lkn`,
+com slots fixos de 16 bytes por relação e registro. Identidades e gerações
+ficam no cabeçalho; não há `.ready`. MySQL, PostgreSQL e MSSQL/TDS compartilham
+esse caminho. FKs de uma coluna com índice único de coluna inteira no pai
+podem usar a aceleração; FKs compostas e demais casos usam o caminho SQL.
+JOIN valida as duas colunas da relação antes de usar a lista.
+
+`dbschip-admin -d banco -o fk-build` migra/reconstrói os vínculos, removendo
+sidecars v2 após publicação válida. ADD/DROP de FK ajusta o reclen, sem mudar
+o registro SQL. Detalhes e estado da implantação em
+[docs/atualizacao-0.5.5.md](docs/atualizacao-0.5.5.md).
 
 O índice que a FK garante nasce com `Dp` (duplicatas), que é o certo para o
 lado N de um 1:N — mas **um `UNIQUE` declarado tem prioridade**. Como o `ALTER`
@@ -1734,8 +1744,10 @@ como literal e deixar o parêntese pendente no parser.
 
 **Foreign keys impostas.** `ADD CONSTRAINT ... FOREIGN KEY` e `DROP FOREIGN
 KEY nome` são aceitos, e a FK vale nas três camadas: metadado, verificação no
-filho (a linha órfã é recusada) e cascatas de `ON DELETE`. A FK continua sendo
-representada pelo índice local nomeado.
+filho (a linha órfã é recusada) e ações de `ON DELETE`/`ON UPDATE`. O catálogo
+`sets/fkey` preserva a declaração, além do índice local nomeado. As relações
+elegíveis podem ter listas agrupadas de 16 bytes por slot, sem alterar os
+valores das colunas SQL.
 
 `RENAME CONSTRAINT antigo TO novo` é aceito para constraints incrementais
 nomeadas. Uma PRIMARY KEY nativa sem nome persistido continua sem suporte a
@@ -1932,4 +1944,3 @@ Os marcos 1 a 3 servem aos dois; a bifurcação só aperta depois.
 * **Licenciamento:** Proprietário / Avaliação Técnica sob Demanda. O uso em produção, distribuição de binários ou engenharia reversa são estritamente proibidos sem contrato prévio de licença comercial.
 
 *Copyright © 1988 Eurico Schmidt. Todos os direitos reservados.*
-
