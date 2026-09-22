@@ -1,0 +1,1557 @@
+
+Usage of the `--config-dir` option is deprecated. Please use the `--env` option instead.
+
+ WARNING: running as root is discouraged. 
+ You should run the script as the same user that your web server runs as to avoid file permissions being ruined. 
+
+O esquema da tabela difere da tabela "glpi_alerts".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `type` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`,`type`),
+O esquema da tabela difere da tabela "glpi_savedsearches".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_private` tinyint NOT NULL DEFAULT 1,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `last_execution_date` datetime,
+   `last_execution_time` int,
+   `name` varchar(255),
+O esquema da tabela difere da tabela "glpi_savedsearches_users".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_savedsearches_users` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `savedsearches_id` int NOT NULL DEFAULT 0,
+   `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_savedsearches_alerts".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `frequency` int NOT NULL DEFAULT 0,
+   `is_active` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `operator` tinyint NOT NULL,
++  `operator` tinyint NOT NULL DEFAULT 0,
+   `savedsearches_id` int NOT NULL DEFAULT 0,
+-  `value` int NOT NULL,
++  `value` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`savedsearches_id`,`operator`,`value`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_calendarsegments".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_calendarsegments` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `begin` time,
++  `begin` int unsigned,
+   `calendars_id` int NOT NULL DEFAULT 0,
+   `day` tinyint NOT NULL DEFAULT 1,
+-  `end` time,
++  `end` int unsigned,
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_printers_cartridgeinfos".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `printers_id` int unsigned NOT NULL,
+-  `property` varchar(255) NOT NULL,
+-  `value` varchar(255) NOT NULL,
++  `printers_id` int NOT NULL DEFAULT 0,
++  `property` varchar(255) NOT NULL DEFAULT '',
++  `value` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   KEY `date_creation` (`date_creation`),
+   KEY `date_mod` (`date_mod`),
+   KEY `printers_id` (`printers_id`)
+ )
+O esquema da tabela difere da tabela "glpi_certificates_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`certificates_id`,`itemtype`,`items_id`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_changevalidations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `items_id_target` int NOT NULL DEFAULT 0,
+-  `itemtype_target` varchar(255) NOT NULL,
++  `itemtype_target` varchar(255) NOT NULL DEFAULT '',
+   `itils_validationsteps_id` int NOT NULL DEFAULT 0,
+   `itilvalidationtemplates_id` int NOT NULL DEFAULT 0,
+   `last_reminder_date` datetime,
+O esquema da tabela difere da tabela "glpi_computermodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+   `picture_front` text,
+O esquema da tabela difere da tabela "glpi_assets_assets_peripheralassets".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `items_id_asset` int NOT NULL DEFAULT 0,
+   `items_id_peripheral` int NOT NULL DEFAULT 0,
+-  `itemtype_asset` varchar(255) NOT NULL,
+-  `itemtype_peripheral` varchar(255) NOT NULL,
++  `itemtype_asset` varchar(255) NOT NULL DEFAULT '',
++  `itemtype_peripheral` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   KEY `is_deleted` (`is_deleted`),
+   KEY `is_dynamic` (`is_dynamic`),
+O esquema da tabela difere da tabela "glpi_items_softwarelicenses".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_deleted` tinyint NOT NULL DEFAULT 0,
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `softwarelicenses_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   KEY `is_deleted` (`is_deleted`),
+O esquema da tabela difere da tabela "glpi_items_softwareversions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `is_template_item` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `softwareversions_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`,`softwareversions_id`),
+O esquema da tabela difere da tabela "glpi_impactcontexts".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `impact_and_depends_color` varchar(255) NOT NULL DEFAULT '',
+   `impact_color` varchar(255) NOT NULL DEFAULT '',
+   `max_depth` int NOT NULL DEFAULT 5,
+-  `pan_x` float NOT NULL DEFAULT 0,
+-  `pan_y` float NOT NULL DEFAULT 0,
+-  `positions` text NOT NULL,
++  `pan_x` double NOT NULL DEFAULT 0,
++  `pan_y` double NOT NULL DEFAULT 0,
++  `positions` text NOT NULL DEFAULT '',
+   `show_depends` tinyint NOT NULL DEFAULT 1,
+   `show_impact` tinyint NOT NULL DEFAULT 1,
+-  `zoom` float NOT NULL DEFAULT 0,
++  `zoom` double NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`)
+ )
+O esquema da tabela difere da tabela "glpi_contracts".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `num` varchar(255),
+   `periodicity` int NOT NULL DEFAULT 0,
+   `renewal` int NOT NULL DEFAULT 0,
+-  `saturday_begin_hour` time NOT NULL DEFAULT '00:00:00',
+-  `saturday_end_hour` time NOT NULL DEFAULT '00:00:00',
++  `saturday_begin_hour` int unsigned NOT NULL DEFAULT 0,
++  `saturday_end_hour` int unsigned NOT NULL DEFAULT 0,
+   `states_id` int NOT NULL DEFAULT 0,
+-  `sunday_begin_hour` time NOT NULL DEFAULT '00:00:00',
+-  `sunday_end_hour` time NOT NULL DEFAULT '00:00:00',
++  `sunday_begin_hour` int unsigned NOT NULL DEFAULT 0,
++  `sunday_end_hour` int unsigned NOT NULL DEFAULT 0,
+   `template_name` varchar(255),
+   `use_saturday` tinyint NOT NULL DEFAULT 0,
+   `use_sunday` tinyint NOT NULL DEFAULT 0,
+-  `week_begin_hour` time NOT NULL DEFAULT '00:00:00',
+-  `week_end_hour` time NOT NULL DEFAULT '00:00:00',
++  `week_begin_hour` int unsigned NOT NULL DEFAULT 0,
++  `week_end_hour` int unsigned NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   KEY `active_assets` (`is_deleted`,`is_template`),
+   KEY `alert` (`alert`),
+O esquema da tabela difere da tabela "glpi_contracts_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `contracts_id` int NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`contracts_id`,`itemtype`,`items_id`),
+   KEY `item` (`itemtype`,`items_id`)
+ )
+O esquema da tabela difere da tabela "glpi_crontasklogs".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_crontasklogs` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `content` varchar(255),
+-  `crontasklogs_id` int unsigned NOT NULL,
+-  `crontasks_id` int unsigned NOT NULL,
++  `crontasklogs_id` int NOT NULL DEFAULT 0,
++  `crontasks_id` int NOT NULL DEFAULT 0,
+   `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+-  `elapsed` float NOT NULL,
+-  `state` int NOT NULL,
+-  `volume` int NOT NULL,
++  `elapsed` double NOT NULL DEFAULT 0,
++  `state` int NOT NULL DEFAULT 0,
++  `volume` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   KEY `crontasklogs_id_state` (`crontasklogs_id`,`state`),
+   KEY `crontasks_id` (`crontasks_id`),
+   KEY `date` (`date`)
+ )
+O esquema da tabela difere da tabela "glpi_crontasks".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `frequency` int NOT NULL,
++  `frequency` int NOT NULL DEFAULT 0,
+   `hourmax` int NOT NULL DEFAULT 24,
+   `hourmin` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `lastcode` int,
+   `lastrun` datetime,
+   `logs_lifetime` int NOT NULL DEFAULT 30,
+   `mode` int NOT NULL DEFAULT 1,
+-  `name` varchar(150) NOT NULL,
++  `name` varchar(150) NOT NULL DEFAULT '',
+   `param` int,
+   `state` int NOT NULL DEFAULT 1,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_dashboards_dashboards".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_dashboards_dashboards` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `context` varchar(100) NOT NULL DEFAULT 'core',
+-  `key` varchar(100) NOT NULL,
+-  `name` varchar(100) NOT NULL,
++  `key` varchar(100) NOT NULL DEFAULT '',
++  `name` varchar(100) NOT NULL DEFAULT '',
+   `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `key` (`key`),
+O esquema da tabela difere da tabela "glpi_dashboards_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_dashboards_items` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `card_id` varchar(255) NOT NULL,
++  `card_id` varchar(255) NOT NULL DEFAULT '',
+   `card_options` text,
+-  `dashboards_dashboards_id` int unsigned NOT NULL,
+-  `gridstack_id` varchar(255) NOT NULL,
++  `dashboards_dashboards_id` int NOT NULL DEFAULT 0,
++  `gridstack_id` varchar(255) NOT NULL DEFAULT '',
+   `height` int,
+   `width` int,
+   `x` int,
+O esquema da tabela difere da tabela "glpi_dashboards_rights".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_dashboards_rights` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `dashboards_dashboards_id` int unsigned NOT NULL,
+-  `items_id` int unsigned NOT NULL,
+-  `itemtype` varchar(100) NOT NULL,
++  `dashboards_dashboards_id` int NOT NULL DEFAULT 0,
++  `items_id` int NOT NULL DEFAULT 0,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`dashboards_dashboards_id`,`itemtype`,`items_id`),
+   KEY `item` (`itemtype`,`items_id`)
+ )
+O esquema da tabela difere da tabela "glpi_items_devicesimcards".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `lines_id` int NOT NULL DEFAULT 0,
+   `locations_id` int NOT NULL DEFAULT 0,
+   `msin` varchar(255) NOT NULL DEFAULT '',
+O esquema da tabela difere da tabela "glpi_displaypreferences".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_displaypreferences` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `interface` varchar(255) NOT NULL DEFAULT 'central',
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `num` int NOT NULL DEFAULT 0,
+   `rank` int NOT NULL DEFAULT 0,
+   `users_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_documents".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `link` varchar(255),
+   `mime` varchar(255),
+   `name` varchar(255),
+-  `sha1sum` char(40),
++  `sha1sum` varchar(40),
+   `tag` varchar(255),
+   `tickets_id` int NOT NULL DEFAULT 0,
+   `users_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_documents_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `timeline_position` tinyint NOT NULL DEFAULT 0,
+   `users_id` int DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_infocoms".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `inventory_date` date,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `order_date` date,
+   `order_number` varchar(255),
+-  `sink_coeff` float NOT NULL DEFAULT 0,
++  `sink_coeff` double NOT NULL DEFAULT 0,
+   `sink_time` int NOT NULL DEFAULT 0,
+   `sink_type` int NOT NULL DEFAULT 0,
+   `suppliers_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_ipaddresses".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_deleted` tinyint NOT NULL DEFAULT 0,
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `mainitems_id` int NOT NULL DEFAULT 0,
+   `mainitemtype` varchar(255),
+   `name` varchar(255),
+O esquema da tabela difere da tabela "glpi_items_processes".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_items_processes` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `cmd` text,
+-  `cpuusage` float NOT NULL DEFAULT 0,
++  `cpuusage` double NOT NULL DEFAULT 0,
+   `is_deleted` tinyint NOT NULL DEFAULT 0,
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+   `itemtype` varchar(100),
+-  `memusage` float NOT NULL DEFAULT 0,
++  `memusage` double NOT NULL DEFAULT 0,
+   `pid` int NOT NULL DEFAULT 1,
+   `started` datetime,
+   `tty` varchar(100),
+O esquema da tabela difere da tabela "glpi_knowbaseitems".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `users_id` int NOT NULL DEFAULT 0,
+   `view` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+-  FULLTEXT KEY `answer` (`answer`),
+-  FULLTEXT KEY `fulltext` (`name`,`answer`),
+-  FULLTEXT KEY `name` (`name`),
+   KEY `begin_date` (`begin_date`),
+   KEY `date_creation` (`date_creation`),
+   KEY `date_mod` (`date_mod`),
+O esquema da tabela difere da tabela "glpi_knowbaseitemtranslations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `name` text,
+   `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+-  FULLTEXT KEY `answer` (`answer`),
+-  FULLTEXT KEY `fulltext` (`name`,`answer`),
+-  FULLTEXT KEY `name` (`name`),
+   KEY `date_creation` (`date_creation`),
+   KEY `date_mod` (`date_mod`),
+   KEY `item` (`knowbaseitems_id`,`language`),
+   KEY `users_id` (`users_id`)
+ )
+O esquema da tabela difere da tabela "glpi_links_itemtypes".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_links_itemtypes` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `links_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`links_id`),
+   KEY `links_id` (`links_id`)
+ )
+O esquema da tabela difere da tabela "glpi_monitormodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+   `picture_front` text,
+O esquema da tabela difere da tabela "glpi_networkequipmentmodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+   `picture_front` text,
+O esquema da tabela difere da tabela "glpi_networknames".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_deleted` tinyint NOT NULL DEFAULT 0,
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `name` varchar(255),
+   PRIMARY KEY (`id`),
+   KEY `FQDN` (`name`,`fqdns_id`),
+O esquema da tabela difere da tabela "glpi_networkports".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `lastup` datetime,
+   `logical_number` int NOT NULL DEFAULT 0,
+   `mac` varchar(255),
+O esquema da tabela difere da tabela "glpi_notifications".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `entities_id` int NOT NULL DEFAULT 0,
+-  `event` varchar(255) NOT NULL,
++  `event` varchar(255) NOT NULL DEFAULT '',
+   `is_active` tinyint NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `name` varchar(255),
+   PRIMARY KEY (`id`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_notifications_notificationtemplates".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_notifications_notificationtemplates` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `mode` varchar(20) NOT NULL,
++  `mode` varchar(20) NOT NULL DEFAULT '',
+   `notifications_id` int NOT NULL DEFAULT 0,
+   `notificationtemplates_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_notificationtemplates".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `css` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `name` varchar(255),
+   PRIMARY KEY (`id`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_notificationtemplatetranslations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `content_text` text,
+   `language` varchar(10) NOT NULL DEFAULT '',
+   `notificationtemplates_id` int NOT NULL DEFAULT 0,
+-  `subject` varchar(255) NOT NULL,
++  `subject` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   KEY `notificationtemplates_id` (`notificationtemplates_id`)
+ )
+O esquema da tabela difere da tabela "glpi_notimportedemails".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_notimportedemails` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+-  `from` varchar(255) NOT NULL,
++  `from` varchar(255) NOT NULL DEFAULT '',
+   `mailcollectors_id` int NOT NULL DEFAULT 0,
+-  `messageid` varchar(1000) NOT NULL,
++  `messageid` varchar(1000) NOT NULL DEFAULT '',
+   `reason` int NOT NULL DEFAULT 0,
+   `subject` text,
+-  `to` varchar(255) NOT NULL,
++  `to` varchar(255) NOT NULL DEFAULT '',
+   `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   KEY `mailcollectors_id` (`mailcollectors_id`),
+   KEY `users_id` (`users_id`)
+ )
+O esquema da tabela difere da tabela "glpi_objectlocks".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_objectlocks` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+-  `items_id` int unsigned NOT NULL,
+-  `itemtype` varchar(100) NOT NULL,
+-  `users_id` int unsigned NOT NULL,
++  `items_id` int NOT NULL DEFAULT 0,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
++  `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `item` (`itemtype`,`items_id`),
+   KEY `date` (`date`),
+   KEY `users_id` (`users_id`)
+ )
+O esquema da tabela difere da tabela "glpi_passivedcequipmentmodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+   `picture_front` text,
+O esquema da tabela difere da tabela "glpi_peripheralmodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+   `picture_front` text,
+O esquema da tabela difere da tabela "glpi_planningrecalls".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `before_time` int NOT NULL DEFAULT -10,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `users_id` int NOT NULL DEFAULT 0,
+   `when` datetime,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_plugins".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_plugins` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `author` varchar(255),
+-  `directory` varchar(255) NOT NULL,
++  `directory` varchar(255) NOT NULL DEFAULT '',
+   `highest_available_version` varchar(255),
+   `homepage` varchar(255),
+   `license` varchar(255),
+-  `name` varchar(255) NOT NULL,
++  `name` varchar(255) NOT NULL DEFAULT '',
+   `state` int NOT NULL DEFAULT 0,
+-  `version` varchar(255) NOT NULL,
++  `version` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`directory`),
+   KEY `name` (`name`),
+   KEY `state` (`state`)
+ )
+O esquema da tabela difere da tabela "glpi_projecttasklinks".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `lag` smallint DEFAULT 0,
+   `lead` smallint DEFAULT 0,
+-  `projecttasks_id_source` int unsigned NOT NULL,
+-  `projecttasks_id_target` int unsigned NOT NULL,
+-  `source_uuid` varchar(255) NOT NULL,
+-  `target_uuid` varchar(255) NOT NULL,
++  `projecttasks_id_source` int NOT NULL DEFAULT 0,
++  `projecttasks_id_target` int NOT NULL DEFAULT 0,
++  `source_uuid` varchar(255) NOT NULL DEFAULT '',
++  `target_uuid` varchar(255) NOT NULL DEFAULT '',
+   `type` tinyint NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   KEY `projecttasks_id_source` (`projecttasks_id_source`),
+   KEY `projecttasks_id_target` (`projecttasks_id_target`)
+ )
+O esquema da tabela difere da tabela "glpi_queuednotifications".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `itemtype_trigger` varchar(255),
+   `itemtype` varchar(100),
+   `messageid` text,
+-  `mode` varchar(20) NOT NULL,
++  `mode` varchar(20) NOT NULL DEFAULT '',
+   `name` text,
+   `notificationtemplates_id` int NOT NULL DEFAULT 0,
+   `recipient` text,
+O esquema da tabela difere da tabela "glpi_registeredids".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_registeredids` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `device_type` varchar(100) NOT NULL,
++  `device_type` varchar(100) NOT NULL DEFAULT '',
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `name` varchar(255),
+   PRIMARY KEY (`id`),
+   KEY `device_type` (`device_type`),
+O esquema da tabela difere da tabela "glpi_reservationitems".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_active` tinyint NOT NULL DEFAULT 1,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`),
+   KEY `entities_id` (`entities_id`),
+O esquema da tabela difere da tabela "glpi_rules".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_active` tinyint NOT NULL DEFAULT 1,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+-  `match` char(10),
++  `match` varchar(10),
+   `name` varchar(255),
+   `ranking` int NOT NULL DEFAULT 0,
+   `sub_type` varchar(255) NOT NULL DEFAULT '',
+O esquema da tabela difere da tabela "glpi_slalevels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_slalevels` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `entities_id` int NOT NULL DEFAULT 0,
+-  `execution_time` int NOT NULL,
++  `execution_time` int NOT NULL DEFAULT 0,
+   `is_active` tinyint NOT NULL DEFAULT 1,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+-  `match` char(10),
++  `match` varchar(10),
+   `name` varchar(255),
+   `slas_id` int NOT NULL DEFAULT 0,
+   `uuid` varchar(255),
+O esquema da tabela difere da tabela "glpi_olalevels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_olalevels` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `entities_id` int NOT NULL DEFAULT 0,
+-  `execution_time` int NOT NULL,
++  `execution_time` int NOT NULL DEFAULT 0,
+   `is_active` tinyint NOT NULL DEFAULT 1,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+-  `match` char(10),
++  `match` varchar(10),
+   `name` varchar(255),
+   `olas_id` int NOT NULL DEFAULT 0,
+   `uuid` varchar(255),
+O esquema da tabela difere da tabela "glpi_slas".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `number_time` int NOT NULL,
++  `number_time` int NOT NULL DEFAULT 0,
+   `slms_id` int NOT NULL DEFAULT 0,
+   `type` int NOT NULL DEFAULT 0,
+   `use_ticket_calendar` tinyint NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_olas".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `number_time` int NOT NULL,
++  `number_time` int NOT NULL DEFAULT 0,
+   `slms_id` int NOT NULL DEFAULT 0,
+   `type` int NOT NULL DEFAULT 0,
+   `use_ticket_calendar` tinyint NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_itilsolutions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `itilfollowups_id` int,
+   `solutiontype_name` varchar(255),
+   `solutiontypes_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_ticketsatisfactions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_answered` datetime,
+   `date_begin` datetime,
+-  `satisfaction_scaled_to_5` float,
++  `satisfaction_scaled_to_5` double,
+   `satisfaction` int,
+   `tickets_id` int NOT NULL DEFAULT 0,
+   `type` int NOT NULL DEFAULT 1,
+O esquema da tabela difere da tabela "glpi_ticketvalidations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment_validation` text,
+   `entities_id` int NOT NULL DEFAULT 0,
+   `items_id_target` int NOT NULL DEFAULT 0,
+-  `itemtype_target` varchar(255) NOT NULL,
++  `itemtype_target` varchar(255) NOT NULL DEFAULT '',
+   `itils_validationsteps_id` int NOT NULL DEFAULT 0,
+   `itilvalidationtemplates_id` int NOT NULL DEFAULT 0,
+   `last_reminder_date` datetime,
+O esquema da tabela difere da tabela "glpi_itils_validationsteps".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_itils_validationsteps` (
+   `id` int NOT NULL AUTO_INCREMENT,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(255) NOT NULL,
+-  `minimal_required_validation_percent` tinyint unsigned NOT NULL,
++  `itemtype` varchar(255) NOT NULL DEFAULT '',
++  `minimal_required_validation_percent` tinyint unsigned NOT NULL DEFAULT 0,
+   `validationsteps_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`,`validationsteps_id`),
+   KEY `validationsteps_id` (`validationsteps_id`)
+ )
+O esquema da tabela difere da tabela "glpi_users".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `cookie_token_date` datetime,
+   `cookie_token` varchar(255),
+-  `csv_delimiter` char(1),
++  `csv_delimiter` varchar(1),
+   `date_creation` datetime,
+   `date_format` int,
+   `date_mod` datetime,
+@@ @@
+   `is_notif_enable_default` tinyint,
+   `itil_layout` text,
+   `keep_devices_when_purging_item` tinyint,
+-  `language` char(10),
++  `language` varchar(10),
+   `last_login` datetime,
+   `list_limit` int,
+   `locations_id` int NOT NULL DEFAULT 0,
+@@ @@
+   `nickname` varchar(255),
+   `notification_to_myself` tinyint,
+   `number_format` int,
+-  `page_layout` char(20),
+-  `palette` char(20),
++  `page_layout` varchar(20),
++  `palette` varchar(20),
+   `password_forget_token_date` datetime,
+   `password_forget_token` varchar(255),
+   `password_history` text,
+@@ @@
+   `picture` varchar(255),
+   `planned_task_state` int,
+   `plannings` text,
+-  `priority_1` char(20),
+-  `priority_2` char(20),
+-  `priority_3` char(20),
+-  `priority_4` char(20),
+-  `priority_5` char(20),
+-  `priority_6` char(20),
++  `priority_1` varchar(20),
++  `priority_2` varchar(20),
++  `priority_3` varchar(20),
++  `priority_4` varchar(20),
++  `priority_5` varchar(20),
++  `priority_6` varchar(20),
+   `privatebookmarkorder` text,
+   `profiles_id` int NOT NULL DEFAULT 0,
+   `realname` varchar(255),
+   `refresh_views` int,
+   `registration_number` varchar(255),
+-  `richtext_layout` char(20),
++  `richtext_layout` varchar(20),
+   `savedsearches_pinned` text,
+   `search_pagination_on_top` tinyint,
+   `set_default_requester` tinyint,
+@@ @@
+   `task_state` int,
+   `timeline_action_btn_layout` tinyint,
+   `timeline_date_format` tinyint,
+-  `timeline_order` char(20),
++  `timeline_order` varchar(20),
+   `timezone` varchar(50),
+   `toast_location` varchar(255),
+   `use_flat_dropdowntree_on_search_result` tinyint,
+O esquema da tabela difere da tabela "glpi_knowbaseitems_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
+-  `knowbaseitems_id` int unsigned NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
++  `knowbaseitems_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`,`knowbaseitems_id`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_knowbaseitems_revisions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `answer` text,
+   `date` datetime,
+-  `knowbaseitems_id` int unsigned NOT NULL,
++  `knowbaseitems_id` int NOT NULL DEFAULT 0,
+   `language` varchar(10),
+   `name` text,
+-  `revision` int NOT NULL,
++  `revision` int NOT NULL DEFAULT 0,
+   `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`knowbaseitems_id`,`revision`,`language`),
+O esquema da tabela difere da tabela "glpi_knowbaseitems_comments".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `knowbaseitems_id` int unsigned NOT NULL,
++  `knowbaseitems_id` int NOT NULL DEFAULT 0,
+   `language` varchar(10),
+   `parent_comment_id` int,
+   `users_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_items_racks".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `bgcolor` varchar(7),
+   `hpos` tinyint NOT NULL DEFAULT 0,
+   `is_reserved` tinyint NOT NULL DEFAULT 0,
+-  `items_id` int unsigned NOT NULL,
+-  `itemtype` varchar(255) NOT NULL,
++  `items_id` int NOT NULL DEFAULT 0,
++  `itemtype` varchar(255) NOT NULL DEFAULT '',
+   `orientation` tinyint,
+-  `position` int NOT NULL,
+-  `racks_id` int unsigned NOT NULL,
++  `position` int NOT NULL DEFAULT 0,
++  `racks_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `item` (`itemtype`,`items_id`,`is_reserved`),
+   KEY `relation` (`racks_id`,`itemtype`,`items_id`)
+ )
+O esquema da tabela difere da tabela "glpi_enclosuremodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+   `picture_front` text,
+O esquema da tabela difere da tabela "glpi_items_enclosures".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_items_enclosures` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `enclosures_id` int unsigned NOT NULL,
+-  `items_id` int unsigned NOT NULL,
+-  `itemtype` varchar(255) NOT NULL,
+-  `position` int NOT NULL,
++  `enclosures_id` int NOT NULL DEFAULT 0,
++  `items_id` int NOT NULL DEFAULT 0,
++  `itemtype` varchar(255) NOT NULL DEFAULT '',
++  `position` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `item` (`itemtype`,`items_id`),
+   KEY `relation` (`enclosures_id`,`itemtype`,`items_id`)
+ )
+O esquema da tabela difere da tabela "glpi_pdumodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `is_rackable` tinyint NOT NULL DEFAULT 0,
+   `max_power` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_items_plugs".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(255) NOT NULL,
++  `itemtype` varchar(255) NOT NULL DEFAULT '',
+   `number_plugs` int DEFAULT 0,
+   `plugs_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_pdus_racks".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `pdus_id` int NOT NULL DEFAULT 0,
+-  `position` int NOT NULL,
++  `position` int NOT NULL DEFAULT 0,
+   `racks_id` int NOT NULL DEFAULT 0,
+   `side` int DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_itilfollowups".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date` datetime,
+   `is_private` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `requesttypes_id` int NOT NULL DEFAULT 0,
+   `sourceitems_id` int NOT NULL DEFAULT 0,
+   `sourceof_items_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_items_kanbans".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `state` text,
+-  `users_id` int unsigned NOT NULL,
++  `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`,`users_id`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_domains_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_deleted` tinyint NOT NULL DEFAULT 0,
+   `is_dynamic` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`domains_id`,`itemtype`,`items_id`),
+   KEY `domainrelations_id` (`domainrelations_id`),
+O esquema da tabela difere da tabela "glpi_domainrecords".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_deleted` tinyint NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `ttl` int NOT NULL,
++  `ttl` int NOT NULL DEFAULT 0,
+   `users_id_tech` int NOT NULL DEFAULT 0,
+   `users_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_appliances_items_relations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `appliances_items_id` int NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   KEY `appliances_items_id` (`appliances_items_id`),
+   KEY `item` (`itemtype`,`items_id`)
+ )
+O esquema da tabela difere da tabela "glpi_agents".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_agents` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `agenttypes_id` int unsigned NOT NULL,
+-  `deviceid` varchar(255) NOT NULL,
++  `agenttypes_id` int NOT NULL DEFAULT 0,
++  `deviceid` varchar(255) NOT NULL DEFAULT '',
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+-  `items_id` int unsigned NOT NULL,
+-  `itemtype` varchar(100) NOT NULL,
++  `items_id` int NOT NULL DEFAULT 0,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `last_contact` datetime,
+   `locked` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+O esquema da tabela difere da tabela "glpi_lockedfields".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `field` varchar(50) NOT NULL,
++  `field` varchar(50) NOT NULL DEFAULT '',
+   `is_global` tinyint NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+   `itemtype` varchar(100),
+O esquema da tabela difere da tabela "glpi_networkporttypes".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_importable` tinyint NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `value_decimal` int NOT NULL,
++  `value_decimal` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   KEY `date_creation` (`date_creation`),
+   KEY `date_mod` (`date_mod`),
+O esquema da tabela difere da tabela "glpi_printerlogs".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date` date,
+   `faxed` int NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `prints` int NOT NULL DEFAULT 0,
+   `rv_pages` int NOT NULL DEFAULT 0,
+   `scanned` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_usbvendors".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `vendorid` varchar(4) NOT NULL,
++  `vendorid` varchar(4) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`vendorid`,`deviceid`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_pcivendors".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255),
+-  `vendorid` varchar(4) NOT NULL,
++  `vendorid` varchar(4) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`vendorid`,`deviceid`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_manuallinks".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `itemtype` varchar(255),
+   `name` varchar(255),
+   `open_window` tinyint NOT NULL DEFAULT 1,
+-  `url` varchar(8096) NOT NULL,
++  `url` varchar(8096) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   KEY `date_creation` (`date_creation`),
+   KEY `date_mod` (`date_mod`),
+O esquema da tabela difere da tabela "glpi_forms_forms".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+   `name` varchar(255) NOT NULL DEFAULT '',
+   `render_layout` varchar(30) NOT NULL DEFAULT '',
+-  `submit_button_conditions` json NOT NULL,
++  `submit_button_conditions` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`submit_button_conditions`)),
+   `submit_button_visibility_strategy` varchar(30) NOT NULL DEFAULT '',
+   `usage_count` int unsigned NOT NULL DEFAULT 0,
+   `uuid` varchar(255) NOT NULL DEFAULT '',
+O esquema da tabela difere da tabela "glpi_forms_sections".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_forms_sections` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `conditions` json NOT NULL,
++  `conditions` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`conditions`)),
+   `description` text,
+   `forms_forms_id` int NOT NULL DEFAULT 0,
+   `name` varchar(255) NOT NULL DEFAULT '',
+O esquema da tabela difere da tabela "glpi_forms_questions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_forms_questions` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `conditions` json NOT NULL,
++  `conditions` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`conditions`)),
+   `default_value` text,
+   `description` text,
+   `extra_data` text,
+@@ @@
+   `name` varchar(255) NOT NULL DEFAULT '',
+   `type` varchar(255) NOT NULL DEFAULT '',
+   `uuid` varchar(255) NOT NULL DEFAULT '',
+-  `validation_conditions` json NOT NULL,
++  `validation_conditions` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`validation_conditions`)),
+   `validation_strategy` varchar(30) NOT NULL DEFAULT '',
+   `vertical_rank` int NOT NULL DEFAULT 0,
+   `visibility_strategy` varchar(30) NOT NULL DEFAULT '',
+O esquema da tabela difere da tabela "glpi_forms_comments".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_forms_comments` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `conditions` json NOT NULL,
++  `conditions` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`conditions`)),
+   `description` text,
+   `forms_sections_id` int NOT NULL DEFAULT 0,
+   `forms_sections_uuid` varchar(255) NOT NULL DEFAULT '',
+O esquema da tabela difere da tabela "glpi_forms_answerssets".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_forms_answerssets` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `answers` json,
++  `answers` text CHECK (JSON_VALID(`answers`)),
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `entities_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_forms_destinations_answerssets_formdestinationitems".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `forms_answerssets_id` int NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(255) NOT NULL,
++  `itemtype` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`forms_answerssets_id`,`itemtype`,`items_id`),
+   KEY `item` (`itemtype`,`items_id`)
+ )
+O esquema da tabela difere da tabela "glpi_forms_destinations_formdestinations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_forms_destinations_formdestinations` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `conditions` json NOT NULL,
+-  `config` json NOT NULL,
++  `conditions` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`conditions`)),
++  `config` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`config`)),
+   `creation_strategy` varchar(30) NOT NULL DEFAULT '',
+   `forms_forms_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(255) NOT NULL,
+-  `name` varchar(255) NOT NULL,
++  `itemtype` varchar(255) NOT NULL DEFAULT '',
++  `name` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   KEY `forms_forms_id` (`forms_forms_id`),
+   KEY `itemtype` (`itemtype`),
+   KEY `name` (`name`)
+ )
+O esquema da tabela difere da tabela "glpi_forms_accesscontrols_formaccesscontrols".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_forms_accesscontrols_formaccesscontrols` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `config` json NOT NULL,
++  `config` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`config`)),
+   `forms_forms_id` int NOT NULL DEFAULT 0,
+   `is_active` tinyint NOT NULL DEFAULT 0,
+-  `strategy` varchar(255) NOT NULL,
++  `strategy` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`forms_forms_id`,`strategy`),
+   KEY `is_active` (`is_active`)
+ )
+O esquema da tabela difere da tabela "glpi_changesatisfactions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `comment` text,
+   `date_answered` datetime,
+   `date_begin` datetime,
+-  `satisfaction_scaled_to_5` float,
++  `satisfaction_scaled_to_5` double,
+   `satisfaction` int,
+   `type` int NOT NULL DEFAULT 1,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `changes_id` (`changes_id`)
+ )
+O esquema da tabela difere da tabela "glpi_oauth_access_tokens".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_oauth_access_tokens` (
+-  `client` varchar(255) NOT NULL,
++  `client` varchar(255) NOT NULL DEFAULT '',
+   `date_expiration` datetime NOT NULL,
+-  `identifier` varchar(255) NOT NULL,
++  `identifier` varchar(255) NOT NULL DEFAULT '',
+   `scopes` text,
+   `user_identifier` varchar(255),
+   PRIMARY KEY (`identifier`),
+   KEY `client` (`client`)
+ )
+O esquema da tabela difere da tabela "glpi_oauth_refresh_tokens".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_oauth_refresh_tokens` (
+-  `access_token` varchar(255) NOT NULL,
++  `access_token` varchar(255) NOT NULL DEFAULT '',
+   `date_expiration` datetime NOT NULL,
+-  `identifier` varchar(255) NOT NULL,
++  `identifier` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`identifier`),
+   KEY `access_token` (`access_token`)
+ )
+O esquema da tabela difere da tabela "glpi_oauth_auth_codes".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_oauth_auth_codes` (
+-  `client` varchar(255) NOT NULL,
++  `client` varchar(255) NOT NULL DEFAULT '',
+   `date_expiration` datetime NOT NULL,
+-  `identifier` varchar(255) NOT NULL,
++  `identifier` varchar(255) NOT NULL DEFAULT '',
+   `scopes` text,
+   `user_identifier` varchar(255),
+   PRIMARY KEY (`identifier`),
+   KEY `client` (`client`)
+ )
+O esquema da tabela difere da tabela "glpi_oauthclients".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `allowed_ips` text,
+   `comment` text,
+-  `grants` text NOT NULL,
+-  `identifier` varchar(255) NOT NULL,
++  `grants` text NOT NULL DEFAULT '',
++  `identifier` varchar(255) NOT NULL DEFAULT '',
+   `is_active` tinyint NOT NULL DEFAULT 1,
+   `is_confidential` tinyint NOT NULL DEFAULT 1,
+   `name` varchar(255) NOT NULL DEFAULT '',
+-  `redirect_uri` text NOT NULL,
+-  `scopes` text NOT NULL,
+-  `secret` varchar(255) NOT NULL,
++  `redirect_uri` text NOT NULL DEFAULT '',
++  `scopes` text NOT NULL DEFAULT '',
++  `secret` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`identifier`),
+   KEY `id` (`id`),
+   KEY `is_active` (`is_active`),
+   KEY `name` (`name`)
+ )
+O esquema da tabela difere da tabela "glpi_itilreminders".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `name` varchar(255),
+   `pendingreasons_id` int NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+O esquema da tabela difere da tabela "glpi_stencils".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
+   `nb_zones` int NOT NULL DEFAULT 1,
+-  `zones` json,
++  `zones` text CHECK (JSON_VALID(`zones`)),
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`itemtype`,`items_id`),
+   KEY `date_creation` (`date_creation`),
+   KEY `date_mod` (`date_mod`)
+ )
+O esquema da tabela difere da tabela "glpi_assets_assetdefinitions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_assets_assetdefinitions` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `capacities` json NOT NULL,
++  `capacities` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`capacities`)),
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `fields_display` json NOT NULL,
++  `fields_display` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`fields_display`)),
+   `icon` varchar(255),
+   `is_active` tinyint NOT NULL DEFAULT 0,
+-  `label` varchar(255) NOT NULL,
++  `label` varchar(255) NOT NULL DEFAULT '',
+   `picture` text,
+-  `profiles` json NOT NULL,
++  `profiles` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`profiles`)),
+   `system_name` varchar(255),
+-  `translations` json NOT NULL,
++  `translations` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`translations`)),
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `system_name` (`system_name`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_assets_assets".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_assets_assets` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `assets_assetdefinitions_id` int unsigned NOT NULL,
++  `assets_assetdefinitions_id` int NOT NULL DEFAULT 0,
+   `assets_assetmodels_id` int NOT NULL DEFAULT 0,
+   `assets_assettypes_id` int NOT NULL DEFAULT 0,
+   `autoupdatesystems_id` int NOT NULL DEFAULT 0,
+@@ @@
+   `comment` text,
+   `contact_num` varchar(255),
+   `contact` varchar(255),
+-  `custom_fields` json,
++  `custom_fields` text CHECK (JSON_VALID(`custom_fields`)),
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `entities_id` int NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_assets_assetmodels".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_assets_assetmodels` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `assets_assetdefinitions_id` int unsigned NOT NULL,
++  `assets_assetdefinitions_id` int NOT NULL DEFAULT 0,
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `depth` float NOT NULL DEFAULT 1,
++  `depth` double NOT NULL DEFAULT 1,
+   `is_half_rack` tinyint NOT NULL DEFAULT 0,
+   `max_power` int NOT NULL DEFAULT 0,
+   `name` varchar(255),
+O esquema da tabela difere da tabela "glpi_assets_assettypes".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_assets_assettypes` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `assets_assetdefinitions_id` int unsigned NOT NULL,
++  `assets_assetdefinitions_id` int NOT NULL DEFAULT 0,
+   `comment` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+O esquema da tabela difere da tabela "glpi_groups_items".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `groups_id` int NOT NULL DEFAULT 0,
+   `items_id` int NOT NULL DEFAULT 0,
+   `itemtype` varchar(255) NOT NULL DEFAULT '',
+-  `type` tinyint NOT NULL,
++  `type` tinyint NOT NULL DEFAULT 0,
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`groups_id`,`itemtype`,`items_id`,`type`),
+   KEY `item` (`itemtype`,`items_id`),
+   KEY `type` (`type`)
+ )
+O esquema da tabela difere da tabela "glpi_dropdowns_dropdowndefinitions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `date_mod` datetime,
+   `icon` varchar(255),
+   `is_active` tinyint NOT NULL DEFAULT 0,
+-  `label` varchar(255) NOT NULL,
+-  `profiles` json NOT NULL,
++  `label` varchar(255) NOT NULL DEFAULT '',
++  `profiles` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`profiles`)),
+   `system_name` varchar(255),
+-  `translations` json NOT NULL,
++  `translations` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`translations`)),
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `system_name` (`system_name`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_dropdowns_dropdowns".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `completename` text,
+   `date_creation` datetime,
+   `date_mod` datetime,
+-  `dropdowns_dropdowndefinitions_id` int unsigned NOT NULL,
++  `dropdowns_dropdowndefinitions_id` int NOT NULL DEFAULT 0,
+   `dropdowns_dropdowns_id` int NOT NULL DEFAULT 0,
+   `entities_id` int NOT NULL DEFAULT 0,
+   `is_recursive` tinyint NOT NULL DEFAULT 0,
+O esquema da tabela difere da tabela "glpi_assets_customfielddefinitions".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+ CREATE TABLE `glpi_assets_customfielddefinitions` (
+   `id` int NOT NULL AUTO_INCREMENT,
+-  `assets_assetdefinitions_id` int unsigned NOT NULL,
++  `assets_assetdefinitions_id` int NOT NULL DEFAULT 0,
+   `date_creation` datetime,
+   `date_mod` datetime,
+   `default_value` text,
+-  `field_options` json,
++  `field_options` text CHECK (JSON_VALID(`field_options`)),
+   `itemtype` varchar(255),
+-  `label` varchar(255) NOT NULL,
+-  `system_name` varchar(255) NOT NULL,
+-  `translations` json NOT NULL,
+-  `type` varchar(255) NOT NULL,
++  `label` varchar(255) NOT NULL DEFAULT '',
++  `system_name` varchar(255) NOT NULL DEFAULT '',
++  `translations` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`translations`)),
++  `type` varchar(255) NOT NULL DEFAULT '',
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unicity` (`assets_assetdefinitions_id`,`system_name`),
+   KEY `date_creation` (`date_creation`),
+O esquema da tabela difere da tabela "glpi_itemtranslations_itemtranslations".
+--- Esquema de banco de dados esperado
++++ Esquema atual do banco de dados
+@@ @@
+   `id` int NOT NULL AUTO_INCREMENT,
+   `hash` varchar(32),
+   `items_id` int NOT NULL DEFAULT 0,
+-  `itemtype` varchar(100) NOT NULL,
+-  `key` varchar(255) NOT NULL,
+-  `language` varchar(10) NOT NULL,
+-  `translations` json NOT NULL,
++  `itemtype` varchar(100) NOT NULL DEFAULT '',
++  `key` varchar(255) NOT NULL DEFAULT '',
++  `language` varchar(10) NOT NULL DEFAULT '',
++  `translations` text NOT NULL DEFAULT '' CHECK (JSON_VALID(`translations`)),
+   PRIMARY KEY (`id`),
+   UNIQUE KEY `unique_item_key` (`items_id`,`itemtype`,`key`,`language`),
+   KEY `item` (`itemtype`,`items_id`)
+ )

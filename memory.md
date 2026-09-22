@@ -1158,7 +1158,7 @@ ver as entradas abaixo para o detalhe de cada item.
 ---
 
 
-A memória canônica do workspace está em [../memory.md](../memory.md), atualizada
+A memória canônica do workspace está em [memory.md](memory.md), atualizada
 em 2026-09-10 com o resumo desta entrega. Leia primeiro a seção de transferência
 no início desse arquivo; preserve o histórico restante.
 

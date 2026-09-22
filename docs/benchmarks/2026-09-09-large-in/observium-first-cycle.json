@@ -1,0 +1,42 @@
+{
+  "samples": 48,
+  "elapsed_s": 236.66,
+  "workers": [
+    {
+      "pid": 1929553,
+      "cpu_s": 4.03
+    },
+    {
+      "pid": 1929554,
+      "cpu_s": 5.19
+    },
+    {
+      "pid": 1929555,
+      "cpu_s": 3.95
+    },
+    {
+      "pid": 1929556,
+      "cpu_s": 4.81
+    },
+    {
+      "pid": 1929557,
+      "cpu_s": 31.54
+    },
+    {
+      "pid": 1929558,
+      "cpu_s": 10.41
+    },
+    {
+      "pid": 1929559,
+      "cpu_s": 30.94
+    },
+    {
+      "pid": 1929560,
+      "cpu_s": 9.97
+    }
+  ],
+  "total_cpu_s": 100.84,
+  "max_processlist_age_s": 60,
+  "exe_sha256": "506ede6090d586bb321b43ad93c98cb67df3a2f6f816f497a3a1ea25dd88c354",
+  "note": "Primeira implantacao: antes do refinamento para preservar coercao textual em listas curtas com mais de 1024 elementos."
+}

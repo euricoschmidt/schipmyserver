@@ -1,0 +1,132 @@
+{"root": "/var/tmp/schip-delete-9d4fpjfb", "rows": 20000000, "workers": 8}
+{"progress": "insert", "first": 5000001, "through": 5250000}
+{"progress": "insert", "first": 17500001, "through": 17750000}
+{"progress": "insert", "first": 1, "through": 250000}
+{"progress": "insert", "first": 7500001, "through": 7750000}
+{"progress": "insert", "first": 10000001, "through": 10250000}
+{"progress": "insert", "first": 12500001, "through": 12750000}
+{"progress": "insert", "first": 15000001, "through": 15250000}
+{"progress": "insert", "first": 2500001, "through": 2750000}
+{"progress": "insert", "first": 1, "through": 500000}
+{"progress": "insert", "first": 5000001, "through": 5500000}
+{"progress": "insert", "first": 10000001, "through": 10500000}
+{"progress": "insert", "first": 15000001, "through": 15500000}
+{"progress": "insert", "first": 2500001, "through": 3000000}
+{"progress": "insert", "first": 17500001, "through": 18000000}
+{"progress": "insert", "first": 1, "through": 750000}
+{"progress": "insert", "first": 12500001, "through": 13000000}
+{"progress": "insert", "first": 7500001, "through": 8000000}
+{"progress": "insert", "first": 15000001, "through": 15750000}
+{"progress": "insert", "first": 2500001, "through": 3250000}
+{"progress": "insert", "first": 10000001, "through": 10750000}
+{"progress": "insert", "first": 15000001, "through": 16000000}
+{"progress": "insert", "first": 2500001, "through": 3500000}
+{"progress": "insert", "first": 5000001, "through": 5750000}
+{"progress": "insert", "first": 17500001, "through": 18250000}
+{"progress": "insert", "first": 7500001, "through": 8250000}
+{"progress": "insert", "first": 1, "through": 1000000}
+{"progress": "insert", "first": 10000001, "through": 11000000}
+{"progress": "insert", "first": 12500001, "through": 13250000}
+{"progress": "insert", "first": 15000001, "through": 16250000}
+{"progress": "insert", "first": 2500001, "through": 3750000}
+{"progress": "insert", "first": 17500001, "through": 18500000}
+{"progress": "insert", "first": 7500001, "through": 8500000}
+{"progress": "insert", "first": 1, "through": 1250000}
+{"progress": "insert", "first": 15000001, "through": 16500000}
+{"progress": "insert", "first": 2500001, "through": 4000000}
+{"progress": "insert", "first": 5000001, "through": 6000000}
+{"progress": "insert", "first": 12500001, "through": 13500000}
+{"progress": "insert", "first": 10000001, "through": 11250000}
+{"progress": "insert", "first": 15000001, "through": 16750000}
+{"progress": "insert", "first": 2500001, "through": 4250000}
+{"progress": "insert", "first": 7500001, "through": 8750000}
+{"progress": "insert", "first": 5000001, "through": 6250000}
+{"progress": "insert", "first": 17500001, "through": 18750000}
+{"progress": "insert", "first": 1, "through": 1500000}
+{"progress": "insert", "first": 15000001, "through": 17000000}
+{"progress": "insert", "first": 2500001, "through": 4500000}
+{"progress": "insert", "first": 12500001, "through": 13750000}
+{"progress": "insert", "first": 7500001, "through": 9000000}
+{"progress": "insert", "first": 15000001, "through": 17250000}
+{"progress": "insert", "first": 2500001, "through": 4750000}
+{"progress": "insert", "first": 17500001, "through": 19000000}
+{"progress": "insert", "first": 1, "through": 1750000}
+{"progress": "insert", "first": 10000001, "through": 11500000}
+{"progress": "insert", "first": 12500001, "through": 14000000}
+{"progress": "insert", "first": 5000001, "through": 6500000}
+{"progress": "insert", "first": 1, "through": 2000000}
+{"progress": "insert", "first": 7500001, "through": 9250000}
+{"progress": "insert", "first": 15000001, "through": 17500000}
+{"progress": "insert", "first": 2500001, "through": 5000000}
+{"progress": "insert", "first": 17500001, "through": 19250000}
+{"progress": "insert", "first": 10000001, "through": 11750000}
+{"progress": "insert", "first": 5000001, "through": 6750000}
+{"progress": "insert", "first": 12500001, "through": 14250000}
+{"progress": "insert", "first": 7500001, "through": 9500000}
+{"progress": "insert", "first": 17500001, "through": 19500000}
+{"progress": "insert", "first": 5000001, "through": 7000000}
+{"progress": "insert", "first": 1, "through": 2250000}
+{"progress": "insert", "first": 17500001, "through": 19750000}
+{"progress": "insert", "first": 12500001, "through": 14500000}
+{"progress": "insert", "first": 10000001, "through": 12000000}
+{"progress": "insert", "first": 7500001, "through": 9750000}
+{"progress": "insert", "first": 1, "through": 2500000}
+{"progress": "insert", "first": 17500001, "through": 20000000}
+{"progress": "insert", "first": 7500001, "through": 10000000}
+{"progress": "insert", "first": 12500001, "through": 14750000}
+{"progress": "insert", "first": 10000001, "through": 12250000}
+{"progress": "insert", "first": 5000001, "through": 7250000}
+{"progress": "insert", "first": 10000001, "through": 12500000}
+{"progress": "insert", "first": 12500001, "through": 15000000}
+{"progress": "insert", "first": 5000001, "through": 7500000}
+{"phase": 0, "action": "insert", "processes": 4, "threads_per_process": 2, "affected": 20000000, "remaining": 20000000, "wall_s": 71.96072161523625, "server_cpu_s": 66.1, "snapshot": {"cpu": 66.1, "rss_kb": 63296, "pss_kb": 9608, "processes": [{"pid": 3860182, "cpu": 0.0, "rss": 5156, "pss": 552, "sockets": 3}, {"pid": 3860186, "cpu": 8.31, "rss": 8136, "pss": 1377, "sockets": 2}, {"pid": 3860187, "cpu": 8.24, "rss": 8004, "pss": 1247, "sockets": 2}, {"pid": 3860188, "cpu": 16.53, "rss": 8076, "pss": 1317, "sockets": 2}, {"pid": 3860189, "cpu": 8.26, "rss": 7988, "pss": 1232, "sockets": 2}, {"pid": 3860190, "cpu": 8.14, "rss": 7948, "pss": 1227, "sockets": 2}, {"pid": 3860191, "cpu": 8.33, "rss": 7992, "pss": 1233, "sockets": 2}, {"pid": 3860192, "cpu": 8.29, "rss": 7948, "pss": 1231, "sockets": 2}, {"pid": 3860193, "cpu": 0.0, "rss": 2048, "pss": 192, "sockets": 3}]}, "verified": true}
+Traceback (most recent call last):
+  File "/var/tmp/delete_concurrency.py", line 185, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/delete_concurrency.py", line 170, in main
+    affected = load(q.PORT, action, lo, hi, processes, threads, args.batch)
+  File "/var/tmp/delete_concurrency.py", line 107, in load
+    return process_work(groups[0])
+  File "/var/tmp/delete_concurrency.py", line 94, in process_work
+    return sum(pool.map(thread_work, jobs))
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/var/tmp/delete_concurrency.py", line 89, in thread_work
+    return asyncio.run(work(*args))
+           ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/var/tmp/delete_concurrency.py", line 77, in work
+    got = await query(conn, sql)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/delete_concurrency.py", line 26, in query
+    first = await asyncio.wait_for(q.packet(conn[0]), 120)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/var/tmp/queue_bench.py", line 129, in packet
+    h = await r.readexactly(4)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/streams.py", line 767, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected bytes

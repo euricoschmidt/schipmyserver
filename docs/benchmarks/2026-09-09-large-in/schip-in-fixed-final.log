@@ -1,0 +1,8 @@
+{"root": "/var/tmp/schip-in-bench-9i7zsh_z", "server": "/opt/schipmyserver-in-bench/usr/sbin/schipmyserverd", "baseline": false}
+{"action": "SELECT", "rows": 2700000, "ids": 1000, "sql_bytes": 9066, "wall_s": 0.0008891778998076916, "cpu_s": 0.0, "verified": true}
+{"action": "SELECT", "rows": 2700000, "ids": 10000, "sql_bytes": 90066, "wall_s": 0.005629447288811207, "cpu_s": 0.01, "verified": true}
+{"action": "SELECT", "rows": 2700000, "ids": 100000, "sql_bytes": 900066, "wall_s": 0.055035465862601995, "cpu_s": 0.05, "verified": true}
+{"action": "SELECT", "rows": 2700000, "ids": 1000000, "sql_bytes": 9000066, "wall_s": 0.5553625700995326, "cpu_s": 0.55, "verified": true}
+{"action": "UPDATE", "rows": 2700000, "ids": 1000000, "sql_bytes": 9000062, "wall_s": 1.4575544381514192, "cpu_s": 1.46, "verified": true}
+{"action": "DELETE", "rows": 2700000, "ids": 1000000, "sql_bytes": 9000057, "wall_s": 1.0577824376523495, "cpu_s": 1.05, "verified": true}
+large IN benchmark: passed

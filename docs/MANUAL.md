@@ -926,7 +926,7 @@ SCHIP_DBROOT=/var/lib/schipmyserver dbschip-admin -d zabbix -o restore -i zabbix
 O arquivo é autodescrito (schema no cabeçalho, `recid` por registro, blob
 incluso) e o destino pode ter schema diferente da origem — o casamento é pelo
 nome da coluna. Formato e limites em
-[libschip/manual/BACKUP.md](../../lib/libschip/manual/BACKUP.md).
+[libschip/manual/BACKUP.md](libschip-manual/BACKUP.md).
 
 > O restore **não tem transação**: uma queda no meio deixa a carga pela
 > metade. Restaure para um `SCHIP_DBROOT` novo e troque o diretório depois.

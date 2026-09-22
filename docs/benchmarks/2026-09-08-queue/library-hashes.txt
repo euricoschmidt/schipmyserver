@@ -1,0 +1,5 @@
+96a4862a6420fea7949252361c0d3d789d33f57b7be21e9d3de9ad3a24bd1262  /usr/lib/schipmyserver/libschip.so
+3b6c7621dd6b17b09d51ae23cac0eaea32ca5d98d10c1104e9567e15e19fbeb2  /usr/lib/schipmyserver/libschipbase.so
+b39c723f5f53669fe4ff0b4ee51fedca0c14ff9ad8e53c1a4e0fab8a3a65958e  /usr/lib/schipmyserver/libschiphttp.so
+c559dbe0a131f16da86be80f98c6f41b003fbde1489dbfe9d084673c8024e387  /usr/lib/schipmyserver/libschipjson.so
+86d4a2e4f72c1b8f5d48386394ea583abf76edabbc2b83ba368aad3369e0caeb  /usr/lib/schipmyserver/libschiptree.so.1.0

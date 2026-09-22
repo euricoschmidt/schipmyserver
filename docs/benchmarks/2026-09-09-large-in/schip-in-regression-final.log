@@ -1,0 +1,3 @@
+evidence: /tmp/schip-large-in-uvzio4bi
+{"case": "large IN select", "rows": 10000, "literals": 5000, "matches": 1500, "wall_s": 0.021848429925739765, "cpu_s": 0.02}
+large IN: plans, SELECT/JOIN, types, NULL/NOT/OR, UPDATE/DELETE rollback and 8 clients passed

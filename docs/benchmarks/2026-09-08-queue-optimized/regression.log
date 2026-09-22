@@ -1,0 +1,10 @@
+ok: silent MySQL/PG, fragmented TLS authentication, absolute deadline
+ok: full handshake admission preserves established sessions and resumes
+ok: persistent pool distributed: mysql [4, 4, 4, 4, 4, 4, 4, 4]
+ok: persistent pool distributed: unix [4, 4, 4, 4, 4, 4, 4, 4]
+ok: persistent pool distributed: pg [4, 4, 4, 4, 4, 4, 4, 4]
+{"ok": "complete slow result", "tls": false, "rows": 1024, "bytes": 67108864, "other_ping_ms": 33.41214684769511}
+{"ok": "complete slow PG result", "tls": false, "rows": 1024, "bytes": 67108864, "other_ping_ms": 37.28452231734991}
+{"ok": "complete slow result", "tls": true, "rows": 1024, "bytes": 67108864, "other_ping_ms": 35.71438929066062}
+{"ok": "complete slow PG result", "tls": true, "rows": 1024, "bytes": 67108864, "other_ping_ms": 39.11920124664903}
+queue regression: all checks passed; logs in /tmp/schip-queue-regression-07lyrunh

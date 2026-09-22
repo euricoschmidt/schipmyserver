@@ -63,3 +63,10 @@ Copias dos dados, configuracao e pacote anterior 0.5.4:
 Os pacotes, scripts e logs ficam em `/root/schipmyserver-0.5.5/` em cada
 servidor. No Subspace, `audit-final.log` registra a verificacao do novo formato
 e `fk-cmp_zabbix.log` identifica as tres relacoes mantidas em fallback.
+
+## Atualização documental de 2026-09-22
+
+O relatório consolidado passou a ser a fonte única para os três protocolos:
+MySQL/MariaDB, PostgreSQL e MSSQL/TDS. Ele inclui a bateria de 100.000
+registros, os resultados de autenticação e as referências para os relatórios
+detalhados: [`RELATORIO_CONSOLIDADO_2026-09-22.md`](RELATORIO_CONSOLIDADO_2026-09-22.md).

@@ -1,0 +1,1686 @@
+clang build-infix/schipmyserverd.o build-infix/srvwire.o build-infix/srvsel.o build-infix/myproto.o build-infix/mywire.o build-infix/pgproto.o build-infix/pgwire.o build-infix/pgmeta.o build-infix/checkcatalog.o build-infix/myintro.o build-infix/mymeta.o build-infix/mystmt.o build-infix/myauth.o build-infix/mycli.o -L/schip/lib -Wl,-rpath,'$ORIGIN/../lib/schipmyserver:/schip/lib'  -Wl,--gc-sections -Wl,--start-group -lschipsql -lschip -Wl,--end-group -lschiphttp -lschipjson -lschipbase -lschiptree -lssl -lcrypto -lz -lm -ldl -lpthread -o build-infix/schipmyserverd
+gerado: build-infix/schipmyserverd
+python3 test/large_in_regression.py /home/eurico/projetos/c/schipmyserver/build-infix/schipmyserverd
+evidence: /tmp/schip-large-in-g3c9_d6b
+{"case": "large IN select", "rows": 10000, "literals": 5000, "matches": 1500, "wall_s": 0.059787922000396065, "cpu_s": 0.039999999999999994}
+large IN: plans, SELECT/JOIN, types, NULL/NOT/OR, UPDATE/DELETE rollback and 8 clients passed
+clang -w -O1 -I/home/eurico/projetos/c/include -I/home/eurico/projetos/c/lib/libschipbase/include -I/home/eurico/projetos/c/lib/libschiphttp/include -I/home/eurico/projetos/c/lib/libschipjson/include -Isrc -I/schip/include test/sqlsmoke.c -L/schip/lib -Wl,-rpath,'$ORIGIN/../lib/schipmyserver:/schip/lib' -Wl,--start-group -lschipsql -lschip -Wl,--end-group -lschiphttp -lschipjson -lschipbase -lschiptree -lssl -lcrypto -lz -lm -ldl -lpthread -o build-infix/sqlsmoke
+20260909094620 dbschip.c:2889: teste/data/extremos_null: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+regressao do SQL existente (lexer modificado):
+  ok  CREATE TABLE extremos_null (id INT)                        nrows=0
+  ok  INSERT INTO extremos_null VALUES (1)                       nrows=1
+  ok  SELECT GREATEST(NULL,1,2) AS v                             contem "v":null
+  ok  SELECT GREATEST(NULL,1,2) AS v FROM extremos_null          contem "v":null
+  ok  SELECT GREATEST(1,NULL,2) AS v                             contem "v":null
+  ok  SELECT GREATEST(1,NULL,2) AS v FROM extremos_null          contem "v":null
+  ok  SELECT GREATEST(1,2,NULL) AS v                             contem "v":null
+  ok  SELECT GREATEST(1,2,NULL) AS v FROM extremos_null          contem "v":null
+  ok  SELECT GREATEST(NULL,NULL) AS v                            contem "v":null
+  ok  SELECT GREATEST(NULL,NULL) AS v FROM extremos_null         contem "v":null
+  ok  SELECT GREATEST(1,2) AS v                                  contem "v":2
+  ok  SELECT GREATEST(1,2) AS v FROM extremos_null               contem "v":2
+  ok  SELECT LEAST(NULL,1,2) AS v                                contem "v":null
+  ok  SELECT LEAST(NULL,1,2) AS v FROM extremos_null             contem "v":null
+  ok  SELECT LEAST(1,NULL,2) AS v                                contem "v":null
+  ok  SELECT LEAST(1,NULL,2) AS v FROM extremos_null             contem "v":null
+  ok  SELECT LEAST(1,2,NULL) AS v                                contem "v":null
+  ok  SELECT LEAST(1,2,NULL) AS v FROM extremos_null             contem "v":null
+  ok  SELECT LEAST(NULL,NULL) AS v                               contem "v":null
+  ok  SELECT LEAST(NULL,NULL) AS v FROM extremos_null            contem "v":null
+  ok  SELECT LEAST(1,2) AS v                                     contem "v":1
+  ok  SELECT LEAST(1,2) AS v FROM extremos_null                  contem "v":1
+  ok  SELECT GREATEST(NULL,1,2) AS v                             contem "v":2
+  ok  SELECT GREATEST(NULL,1,2) AS v FROM extremos_null          contem "v":2
+  ok  SELECT GREATEST(1,NULL,2) AS v                             contem "v":2
+  ok  SELECT GREATEST(1,NULL,2) AS v FROM extremos_null          contem "v":2
+  ok  SELECT GREATEST(1,2,NULL) AS v                             contem "v":2
+  ok  SELECT GREATEST(1,2,NULL) AS v FROM extremos_null          contem "v":2
+  ok  SELECT GREATEST(NULL,NULL) AS v                            contem "v":null
+  ok  SELECT GREATEST(NULL,NULL) AS v FROM extremos_null         contem "v":null
+  ok  SELECT GREATEST(1,2) AS v                                  contem "v":2
+  ok  SELECT GREATEST(1,2) AS v FROM extremos_null               contem "v":2
+  ok  SELECT LEAST(NULL,1,2) AS v                                contem "v":1
+  ok  SELECT LEAST(NULL,1,2) AS v FROM extremos_null             contem "v":1
+  ok  SELECT LEAST(1,NULL,2) AS v                                contem "v":1
+  ok  SELECT LEAST(1,NULL,2) AS v FROM extremos_null             contem "v":1
+  ok  SELECT LEAST(1,2,NULL) AS v                                contem "v":1
+  ok  SELECT LEAST(1,2,NULL) AS v FROM extremos_null             contem "v":1
+  ok  SELECT LEAST(NULL,NULL) AS v                               contem "v":null
+  ok  SELECT LEAST(NULL,NULL) AS v FROM extremos_null            contem "v":null
+  ok  SELECT LEAST(1,2) AS v                                     contem "v":1
+  ok  SELECT LEAST(1,2) AS v FROM extremos_null                  contem "v":1
+  ok  DROP TABLE extremos_null                                   nrows=0
+  ok  CREATE TABLE ins_snapshot (id INT PRIMARY KEY, n INT, s VARCHAR(40)) nrows=0
+  ok  INSERT INTO ins_snapshot VALUES (1,10,'a'),(2,20,NULL)     nrows=2
+  ok  INSERT INTO ins_snapshot SELECT id+10,n+100,s FROM ins_snapshot nrows=0
+  ok  SELECT * FROM ins_snapshot                                 linhas=4
+  ok  SELECT n FROM ins_snapshot WHERE id=12                     contem "n":120
+  ok  SELECT s FROM ins_snapshot WHERE id=12                     contem "s":null
+  ok  INSERT INTO ins_snapshot SELECT id+20,n,s FROM ins_snapshot ORDER BY id DESC LIMIT 2 nrows=0
+  ok  SELECT * FROM ins_snapshot                                 linhas=6
+  ok  SE20260909094620 dbschip.c:2889: teste/data/audit_rhs: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+LECT COUNT(*) AS n FROM ins_snapshot WHERE id IN (31,32) contem "n":2
+  ok  INSERT INTO ins_snapshot SELECT id,n,s FROM ins_snapshot   nrows=0
+  ok  SELECT * FROM ins_snapshot                                 linhas=6
+  ok  INSERT INTO ins_snapshot SELECT id FROM ins_snapshot WHERE id=999 nrows=0
+  ok  DROP TABLE ins_snapshot                                    nrows=0
+  ok  CREATE TABLE expr_audit (id INT, d DECIMAL(20,10))         nrows=0
+  ok  INSERT INTO expr_audit VALUES (1,0.1)                      nrows=1
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',300),'y')) AS n            contem "n":301
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',300),'y')) AS n FROM expr_audit contem "n":301
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',255),'y')) AS n            contem "n":256
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',32768),'y')) AS n          contem "n":32769
+  ok  SELECT LENGTH(REPEAT('',999999999)) AS n                   contem "n":0
+  ok  SELECT LENGTH(REPEAT('x',-1)) AS n                         contem "n":0
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',300),REPEAT('y',300))) AS n contem "n":600
+  ok  SELECT LENGTH(COALESCE(NULL,REPEAT('x',300))) AS n         contem "n":300
+  ok  SELECT REPEAT('x',16777217)                                nrows=1
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',300),'y')) AS n            contem "n":301
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',300),'y')) AS n FROM expr_audit contem "n":301
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',255),'y')) AS n            contem "n":256
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',32768),'y')) AS n          contem "n":32769
+  ok  SELECT LENGTH(REPEAT('',999999999)) AS n                   contem "n":0
+  ok  SELECT LENGTH(REPEAT('x',-1)) AS n                         contem "n":0
+  ok  SELECT LENGTH(CONCAT(REPEAT('x',300),REPEAT('y',300))) AS n contem "n":600
+  ok  SELECT LENGTH(COALESCE(NULL,REPEAT('x',300))) AS n         contem "n":300
+  ok  SELECT REPEAT('x',16777217)                                nrows=1
+  ok  CREATE TABLE ins_long (s TEXT)                             nrows=0
+  ok  INSERT INTO ins_long SELECT CONCAT(REPEAT('x',40000),'y') FROM expr_audit nrows=0
+  ok  SELECT LENGTH(s) AS n FROM ins_long                        contem "n":40001
+  ok  INSERT INTO ins_long SELECT s FROM ins_long                nrows=0
+  ok  SELECT * FROM ins_long                                     linhas=2
+  ok  SELECT SUM(LENGTH(s)) AS n FROM ins_long                   contem "n":80002
+  ok  SELECT LENGTH(CONCAT(s,'z')) AS n FROM ins_long            contem "n":40002
+  ok  SELECT LENGTH(COALESCE(s,'')) AS n FROM ins_long           contem "n":40001
+  ok  UPDATE ins_long SET s=REPEAT('x',16777217)                 nrows=0
+  ok  SELECT LENGTH(s) AS n FROM ins_long                        contem "n":40001
+  ok  DROP TABLE ins_long                                        nrows=0
+  ok  DROP TABLE expr_audit                                      nrows=0
+  ok  CREATE TABLE audit_rhs (id INT)                            nrows=0
+  ok  SELECT id FROM audit_rhs WHERE id=missing                  nrows=0
+  ok  INSERT INTO audit_rhs VALUES (1)                           nrows=1
+  ok  CREATE TABLE check_values (id INT PRIMARY KEY,n INT CHECK(n>0), CONSTRAINT upper_n CHECK(n<100)) nrows=0
+  ok  INSERT INTO check_values VALUES (1,10),(2,NULL)            nrows=2
+  ok  INSERT INTO check_values VALUES (3,-1)                     nrows=0
+  ok  INSERT INTO check_values VALUES (3,100)                    nrows=0
+  ok  INSERT INTO check_values VALUES (8,8),(9,-1)               nrows=1
+  ok  SELECT COUNT(*) AS n FROM check_values WHERE id=8          contem "n":0
+  ok  INSERT INTO check_values VALUES (8,8),(9,-1)               nrows=1
+  ok  SELECT COUNT(*) AS n FROM check_values WHERE id=8          contem "n":0
+  ok  UPDATE check_values SET n=CASE WHEN id=1 THEN 11 ELSE -1 END nrows=0
+  ok  SELECT n FROM check_values WHERE id=1                      contem "n":10
+  ok  UPDATE check_values SET n=-1 WHERE id=1                    nrows=0
+  ok  SELECT n FROM check_values WHERE id=1                      contem "n":10
+  ok  ALTER TABLE check_values ADD CONSTRAINT lower_n CHECK(n>20) nrows=0
+  ok  ALTER TABLE check_values ADD CONSTRAINT lower_n CHECK(n>5) nrows=0
+  ok  INSERT INTO check_values VALUES (3,4)                      nrows=0
+  ok  ALTER TABLE check_values DROP CONSTRAINT lower_n           nrows=0
+  ok  INSERT INTO check_values VALUES (3,4)                      nrows=1
+  ok  ALTER TABLE check_values ADD CONSTRAINT rollback_check CHECK(n<20) nrows=0
+  ok  INSERT INTO check_values VALUES (5,50)                     nrows=1
+  ok  ALTER TABLE check_values DROP CONSTRAINT upper_n           nrows=0
+  ok  INSERT INTO check_values VALUES (6,100)                    nrows=0
+  ok  ALTER TABLE check_values ADD COLUMN extra INT              nrows=0
+  ok  INSERT INTO check_values (id,n) VALUES (4,-1)              nrows=0
+  ok  INSERT INTO check_values (id,n) VALUES (4,100)             nrows=0
+  ok  DROP TABLE check_values                                    nrows=0
+  ok  CREATE TABLE check_values (id INT,n INT)                   nrows=0
+  ok  INSERT INTO check_values VALUES (1,-1)                     nrows=1
+  ok  ALTER TABLE check_values ADD CONSTRAINT delayed CHECK(n>0) NOT VALID nrows=0
+  ok  ALTER TABLE check_values VALIDATE CONSTRAINT delayed       nrows=0
+  ok  DROP TABLE check_values                                    nrows=0
+  ok  CREATE TABLE computed_text (id INT,s TEXT)                 nrows=0
+  ok  INSERT INTO computed_text VALUES (1,CONCAT(REPEAT('x',600),'a''b')),(2,NULLIF(1,1)),(3,'literal') nrows=3
+  ok  SELECT LENGTH(s) AS n,RIGHT(s,3) AS tail FROM computed_text WHERE id=1 contem "n":603,"tail":"a'b"
+  ok  SELECT s FROM computed_text WHERE id=2                     contem "s":null
+  ok  SELECT s FROM computed_text WHERE id=3                     contem "s":"literal"
+  ok  DROP TABLE computed_text                                   nrows=0
+  ok  CREATE TABLE natural_rhs (id INT, extra INT)               nrows=0
+  ok  INSERT INTO natural_rhs VALUES (1,7),(2,8)                 nrows=2
+  ok  SELECT id,extra FROM audit_rhs NATURAL JOIN natural_rhs    contem "extra":7
+  ok  SELECT * FROM audit_rhs NATURAL RIGHT JOIN natural_rhs ORDER BY id contem "id":2,"extra":8
+  ok  SELECT * FROM audit_rhs JOIN natural_rhs USING(id)         contem "id":1,"extra":7
+  ok  SELECT extra FROM audit_rhs NATURAL JOIN natural_rhs a JOIN natural_rhs b USING(extra,id) contem "extra":7
+  ok  SELECT id FROM audit_rhs JOIN natural_rhs ON audit_rhs.id=natural_rhs.id nrows=0
+  ok  SELECT * FROM audit_rhs NATURAL JOIN natural_rhs ON audit_rhs.id=natural_rhs.id nrows=0
+  ok  DROP TABLE natural_rhs                                     nrows=0
+  ok  SELECT (1,2) IN ((3,4),(1,2)) AS v                         contem "v":1
+  ok  SELECT (1,2) IN (SELECT 1,2) AS v                          contem "v":1
+  ok  SELECT (1,NULL) IN (SELECT 2,NULL) AS v                    contem "v":0
+  ok  SELECT (1,NULL) NOT IN (SELECT 1,2) AS v                   contem "v":null
+  ok  SELECT (a.id,2) IN (SELECT b.id,2 FROM audit_rhs b WHERE b.id=a.id) AS v FROM audit_rhs a contem "v":1
+  ok  SELECT (1,NULL) = (2,NULL) AS v                            contem "v":0
+  ok  SELECT (1,NULL) = (1,2) AS v                               contem "v":null
+  ok  SELECT (1,NULL) < (2,0) AS v                               contem "v":1
+  ok  SELECT (1,NULL) < (1,0) AS v                               contem "v":null
+  ok  SELECT (1,2) = (1,2,3)                                     nrows=1
+  ok  SELECT a.id FROM audit_rhs a WHERE a.id IN (SELECT b.id FROM audit_rhs b WHERE b.id=a.id) contem "id":1
+  ok  SELECT a.id NOT IN (SELECT NULL FROM audit_rhs b WHERE b.id=a.id) AS v FROM audit_rhs a contem "v":null
+  ok  SELECT a.id IN (SELECT b.id FROM audit_rhs b WHERE b.id>a.id) AS v FROM audit_rhs a contem "v":0
+  ok  SELECT 1/0 AS v                                            nrows=1
+  ok  SELECT id/0 AS v FROM audit_rhs                            nrows=1
+  ok  SELECT CAST('abc' AS INTEGER) AS v                         nrows=1
+  ok  SELECT CAST('1.5' AS INTEGER) AS v FROM audit_rhs          nrows=1
+  ok  SELECT CAST(' -123 ' AS INTEGER) AS v                      contem "v20260909094620 dbschip.c:2889: teste/data/audit_rhs: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+":-123
+  ok  SELECT CASE WHEN id=1 THEN 7 ELSE id/0 END AS v FROM audit_rhs contem "v":7
+  ok  SELECT 1/NULL AS v                                         contem "v":null
+  ok  SELECT COALESCE(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,9) AS v contem "v":9
+  ok  SELECT id FROM audit_rhs ORDER BY id,id,id,id,id,id,id,id,id contem "id":1
+  ok  SELECT id FROM audit_rhs WHERE 1                           nrows=1
+  ok  SELECT ID FROM audit_rhs                                   contem "id":1
+  ok  SELECT id,COUNT(*) FROM audit_rhs                          nrows=1
+  ok  SELECT id,COUNT(*) AS n FROM audit_rhs GROUP BY id         contem "n":1
+  ok  SELECT id FROM audit_rhs WHERE id=TRUE                     contem "id":1
+  ok  SELECT id FROM audit_rhs WHERE id=missing                  nrows=0
+  ok  INSERT INTO audit_rhs VALUES (2)                           nrows=1
+  ok  SELECT (SELECT id FROM audit_rhs) AS v                     nrows=0
+  ok  SELECT (SELECT id FROM audit_rhs) AS v FROM audit_rhs      nrows=2
+  ok  SELECT (SELECT 1,2) AS v                                   nrows=0
+  ok  DROP TABLE audit_rhs                                       nrows=0
+  ok  SELECT NULL OR TRUE AS v                                   contem "v":1
+  ok  SELECT NULL AND FALSE AS v                                 contem "v":0
+  ok  SELECT 2 NOT IN (1,NULL) AS v                              contem "v":null
+  ok  SELECT 1 IN (1,NULL) AS v                                  contem "v":1
+  ok  SELECT NULL IS DISTINCT FROM NULL AS v                     contem "v":0
+  ok  SELECT NULL IS NOT DISTINCT FROM NULL AS v                 contem "v":1
+  ok  SELECT 1 IS DISTINCT FROM NULL AS v                        contem "v":1
+  ok  SELECT CHAR_LENGTH('ação') AS v                          contem "v":4
+  ok  SELECT TRIM(BOTH 'x' FROM 'xxabcxx') AS v                  contem "v":"abc"
+  ok  SELECT TRIM(LEADING FROM ' abc ') AS v                     contem "v":"abc "
+  ok  SELECT TRIM(TRAILING 'xy' FROM 'axyxy') AS v               contem "v":"a"
+  ok  SELECT TRIM(BOTH 'xy' FROM 'yxabcxy') AS v                 contem "v":"yxabc"
+  ok  SELECT TRIM(BOTH 'çã' FROM 'ãçabcçã') AS v           contem "v":"ãçabc"
+  ok  SELECT LENGTH(TRIM(CONCAT(' ',REPEAT('x',40001),' '))) AS v contem "v":40001
+  ok  SELECT TRIM(NULL FROM 'abc') AS v                          contem "v":null
+  ok  SELECT 5--2
+ AS v                                          contem "v":7
+  ok  SELECT 7 AS v /* unclosed                                  nrows=0
+  ok  SELECT 'abc                                                nrows=0
+  ok  SELECT /* outer /* inner */ outer */ 7 AS v                nrows=0
+  ok  SELECT BINARY 'a'='A' AS v                                 contem "v":0
+  ok  SELECT BINARY 'a' LIKE 'A' AS v                            contem "v":0
+  ok  SELECT JSON_EXTRACT('{"a":[1,9007199254740993]}','$.a[1]') AS v contem "v":"9007199254740993"
+  ok  SELECT JSON_EXTRACT('{"a":null}','$.a') AS v               contem "v":"null"
+  ok  SELECT JSON_EXTRACT('{}','$.a') AS v                       contem "v":null
+  ok  SELECT JSON_EXTRACT('invalid','$.a')                       nrows=1
+  ok  SELECT NULL <=> NULL AS v                                  contem "v":1
+  ok  SELECT 1 <=> NULL AS v                                     contem "v":0
+  ok  SELECT 1 XOR 0 AS v                                        contem "v":1
+  ok  SELECT 1 XOR NULL AS v                                     contem "v":null
+  ok  SELECT 7 # comment
+ AS v                                   contem "v":7
+  ok  SELECT CAST(-1 AS UNSIGNED) AS v                           contem "v":18446744073709551615
+  ok  CREATE TABLE audit_rhs (id INT)                            nrows=0
+  ok  SELECT id FROM audit_rhs WHERE id=missing                  nrows=0
+  ok  INSERT INTO audit_rhs VALUES (1)                           nrows=1
+  ok  CREATE TABLE check_values (id INT PRIMARY KEY,n INT CHECK(n>0), CONSTRAINT upper_n CHECK(n<100)) nrows=0
+  ok  INSERT INTO check_values VALUES (1,10),(2,NULL)            nrows=2
+  ok  INSERT INTO check_values VALUES (3,-1)                     nrows=0
+  ok  INSERT INTO check_values VALUES (3,100)                    nrows=0
+  ok  INSERT INTO check_values VALUES (8,8),(9,-1)               nrows=1
+  ok  SELECT COUNT(*) AS n FROM check_values WHERE id=8          contem "n":0
+  ok  INSERT INTO check_values VALUES (8,8),(9,-1)               nrows=1
+  ok  SELECT COUNT(*) AS n FROM check_values WHERE id=8          contem "n":0
+  ok  UPDATE check_values SET n=CASE WHEN id=1 THEN 11 ELSE -1 END nrows=0
+  ok  SELECT n FROM check_values WHERE id=1                      contem "n":10
+  ok  UPDATE check_values SET n=-1 WHERE id=1                    nrows=0
+  ok  SELECT n FROM check_values WHERE id=1                      contem "n":10
+  ok  ALTER TABLE check_values ADD CONSTRAINT lower_n CHECK(n>20) nrows=0
+  ok  ALTER TABLE check_values ADD CONSTRAINT lower_n CHECK(n>5) nrows=0
+  ok  INSERT INTO check_values VALUES (3,4)                      nrows=0
+  ok  ALTER TABLE check_values DROP CONSTRAINT lower_n           nrows=0
+  ok  INSERT INTO check_values VALUES (3,4)                      nrows=1
+  ok  ALTER TABLE check_values ADD CONSTRAINT rollback_check CHECK(n<20) nrows=0
+  ok  INSERT INTO check_values VALUES (5,50)                     nrows=1
+  ok  ALTER TABLE check_values DROP CONSTRAINT upper_n           nrows=0
+  ok  INSERT INTO check_values VALUES (6,100)                    nrows=0
+  ok  ALTER TABLE check_values ADD COLUMN extra INT              nrows=0
+  ok  INSERT INTO check_values (id,n) VALUES (4,-1)              nrows=0
+  ok  INSERT INTO check_values (id,n) VALUES (4,100)             nrows=0
+  ok  DROP TABLE check_values                                    nrows=0
+  ok  CREATE TABLE check_values (id INT,n INT)                   nrows=0
+  ok  INSERT INTO check_values VALUES (1,-1)                     nrows=1
+  ok  ALTER TABLE check_values ADD CONSTRAINT delayed CHECK(n>0) NOT VALID nrows=0
+  ok  INSERT INTO check_values VALUES (2,-2)                     nrows=0
+  ok  ALTER TABLE check_values VALIDATE CONSTRAINT delayed       nrows=0
+  ok  UPDATE check_values SET n=1 WHERE id=1                     nrows=0
+  ok  ALTER TABLE check_values VALIDATE CONSTRAINT delayed       nrows=0
+  ok  ALTER TABLE check_values VALIDATE CONSTRAINT delayed       nrows=0
+  ok  ALTER TABLE check_values VALIDATE CONSTRAINT missing       nrows=0
+  ok  ALTER TABLE check_values ADD CHECK(n<5)                    nrows=0
+  ok  INSERT INTO check_values VALUES (2,5)                      nrows=0
+  ok  DROP TABLE check_values                                    nrows=0
+  ok  CREATE TABLE computed_text (id INT,s TEXT)                 nrows=0
+  ok  INSERT INTO computed_text VALUES (1,CONCAT(REPEAT('x',600),'a''b')),(2,NULLIF(1,1)),(3,'literal') nrows=3
+  ok  SELECT LENGTH(s) AS n,RIGHT(s,3) AS tail FROM computed_text WHERE id=1 contem "n":603,"tail":"a'b"
+  ok  SELECT s FROM computed_text WHERE id=2                     contem "s":null
+  ok  SELECT s FROM computed_text WHERE id=3                     contem "s":"literal"
+  ok  DROP TABLE computed_text                                   nrows=0
+  ok  CREATE TABLE natural_rhs (id INT, extra INT)               nrows=0
+  ok  INSERT INTO natural_rhs VALUES (1,7),(2,8)                 nrows=2
+  ok  SELECT id,extra FROM audit_rhs NATURAL JOIN natural_rhs    contem "extra":7
+  ok  SELECT * FROM audit_rhs NATURAL RIGHT JOIN natural_rhs ORDER BY id contem "id":2,"extra":8
+  ok  SELECT * FROM audit_rhs JOIN natural_rhs USING(id)         contem "id":1,"extra":7
+  ok  SELECT extra FROM audit_rhs NATURAL JOIN natural_rhs a JOIN natural_rhs b USING(extra,id) contem "extra":7
+  ok  SELECT id FROM audit_rhs JOIN natural_rhs ON audit_rhs.id=natural_rhs.id nrows=0
+  ok  SELECT * FROM audit_rhs NATURAL JOIN natural_rhs ON audit_rhs.id=natural_rhs.id nrows=0
+  ok  DROP TABLE natural_rhs                                     nrows=0
+  ok  SELECT (1,2) IN ((3,4),(1,2)) AS v                         contem "v":1
+  ok  SELECT (1,2) IN (SELECT 1,2) AS v                          contem "v":1
+  ok  SELECT (1,NULL) IN (SELECT 2,NULL) AS v                    contem "v":0
+  ok  20260909094620 dbschip.c:2889: teste/data/full_a: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: teste/data/full_b: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: teste/data/full_c: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+SELECT (1,NULL) NOT IN (SELECT 1,2) AS v                   contem "v":null
+  ok  SELECT (a.id,2) IN (SELECT b.id,2 FROM audit_rhs b WHERE b.id=a.id) AS v FROM audit_rhs a contem "v":1
+  ok  SELECT (1,NULL) = (2,NULL) AS v                            contem "v":0
+  ok  SELECT (1,NULL) = (1,2) AS v                               contem "v":null
+  ok  SELECT (1,NULL) < (2,0) AS v                               contem "v":1
+  ok  SELECT (1,NULL) < (1,0) AS v                               contem "v":null
+  ok  SELECT (1,2) = (1,2,3)                                     nrows=1
+  ok  SELECT a.id FROM audit_rhs a WHERE a.id IN (SELECT b.id FROM audit_rhs b WHERE b.id=a.id) contem "id":1
+  ok  SELECT a.id NOT IN (SELECT NULL FROM audit_rhs b WHERE b.id=a.id) AS v FROM audit_rhs a contem "v":null
+  ok  SELECT a.id IN (SELECT b.id FROM audit_rhs b WHERE b.id>a.id) AS v FROM audit_rhs a contem "v":0
+  ok  SELECT 1/0 AS v                                            nrows=1
+  ok  SELECT id/0 AS v FROM audit_rhs                            nrows=1
+  ok  SELECT CAST('abc' AS INTEGER) AS v                         nrows=1
+  ok  SELECT CAST('1.5' AS INTEGER) AS v FROM audit_rhs          nrows=1
+  ok  SELECT CAST(' -123 ' AS INTEGER) AS v                      contem "v":-123
+  ok  SELECT CASE WHEN id=1 THEN 7 ELSE id/0 END AS v FROM audit_rhs contem "v":7
+  ok  SELECT 1/NULL AS v                                         contem "v":null
+  ok  SELECT COALESCE(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,9) AS v contem "v":9
+  ok  SELECT id FROM audit_rhs ORDER BY id,id,id,id,id,id,id,id,id contem "id":1
+  ok  SELECT id FROM audit_rhs WHERE 1                           nrows=0
+  ok  SELECT ID FROM audit_rhs                                   contem "id":1
+  ok  SELECT "ID" FROM audit_rhs                                 nrows=0
+  ok  SELECT id,COUNT(*) FROM audit_rhs                          nrows=0
+  ok  SELECT id,COUNT(*) AS n FROM audit_rhs GROUP BY id         contem "n":1
+  ok  CREATE TABLE conflict_scope (id INT PRIMARY KEY, n INT UNIQUE, s VARCHAR(20)) nrows=0
+  ok  CREATE TABLE from_target (id INT PRIMARY KEY,n INT NOT NULL,s TEXT) nrows=0
+  ok  CREATE TABLE from_source (id INT,n INT,s TEXT)             nrows=0
+  ok  INSERT INTO from_target VALUES (1,10,'old'),(2,20,'old')   nrows=2
+  ok  INSERT INTO from_source VALUES (1,110,REPEAT('x',600)),(2,220,NULL) nrows=2
+  ok  SELECT LENGTH(s) AS len FROM from_source WHERE id=1        contem "len":600
+  ok  UPDATE from_target t SET n=s.n,s=s.s FROM from_source s WHERE t.id=s.id nrows=0
+  ok  SELECT n,LENGTH(s) AS len FROM from_target WHERE id=1      contem "n":110,"len":600
+  ok  SELECT s FROM from_target WHERE id=2                       contem "s":null
+  ok  UPDATE from_target t SET n=CASE WHEN s.id=1 THEN s.n+99 ELSE NULL END FROM from_source s WHERE t.id=s.id nrows=0
+  ok  SELECT SUM(n) AS n FROM from_target                        contem "n":330
+  ok  UPDATE from_target t SET n=s.n+1 FROM from_source s WHERE t.id=s.id RETURNING n contem "n":111
+  ok  DROP TABLE from_target                                     nrows=0
+  ok  DROP TABLE from_source                                     nrows=0
+  ok  CREATE TABLE full_a (id INT)                               nrows=0
+  ok  CREATE TABLE full_b (id INT)                               nrows=0
+  ok  CREATE TABLE full_c (id INT)                               nrows=0
+  ok  INSERT INTO full_a VALUES (1)                              nrows=1
+  ok  INSERT INTO full_b VALUES (2)                              nrows=1
+  ok  INSERT INTO full_c VALUES (3)                              nrows=1
+  ok  SELECT COUNT(*) AS n FROM full_a a FULL OUTER JOIN full_b b ON a.id=b.id contem "n":2
+  ok  SELECT COUNT(*) AS n FROM full_a a FULL JOIN full_b b ON a.id=b.id FULL JOIN full_c c ON b.id=c.id contem "n":3
+  ok  SELECT * FROM full_a FULL JOIN full_b USING(id) ORDER BY id contem "id":2
+  ok  SELECT id+10 AS v FROM full_a FULL JOIN full_b USING(id) WHERE id>1 ORDER BY id contem "v":12
+  ok  SELECT SUM(id) AS n FROM full_a FULL JOIN full_b USING(id) contem "n":3
+  ok  SELECT id,COUNT(*) AS n FROM full_a FULL JOIN full_b USING(id) GROUP BY id ORDER BY id contem "id":"2","n":1
+  ok  SELECT * FROM full_a FULL JOIN full_b USING(id) FULL JOIN full_c USING(id) ORDER BY id contem "id":3
+  ok  SELECT id FROM full_a FULL JOIN full_b USING(id) JOIN full_b b USING(id) contem "id":2
+  ok  SELECT b.id FROM full_a a FULL JOIN full_b b ON a.id=b.id WHERE a.id IS NULL ORDER BY b.id contem "id":2
+  ok  INSERT INTO full_b VALUES (1),(NULL)                       nrows=2
+  ok  SELECT COUNT(*) AS n FROM full_a a FULL JOIN full_b b ON a.id=b.id WHERE a.id=99 contem "n":0
+  ok  SELECT COUNT(*) AS n FROM full_a a FULL JOIN full_b b ON a.id=b.id contem "n":3
+  ok  DELETE FROM full_a                                         nrows=0
+  ok  SELECT COUNT(*) AS n FROM full_a a FULL JOIN full_b b ON a.id=b.id contem "n":3
+  ok  DROP TABLE full_a                                          nrows=0
+  ok  DROP TABLE full_b                                          nrows=0
+  ok  DROP TABLE full_c                                          nrows=0
+  ok  INSERT INTO conflict_scope VALUES (1,10,'a')               nrows=1
+  ok  INSERT INTO conflict_scope VALUES (2,10,'b') ON CONFLICT(id) DO NOTHING nrows=0
+  ok  INSERT INTO conflict_scope VALUES (2,10,'b') ON CONFLICT(n) DO NOTHING nrows=1
+  ok  INSERT INTO conflict_scope VALUES (1,20,'b') ON CONFLICT(id) DO UPDATE SET s=excluded.s nrows=1
+  ok  SELECT s FROM conflict_scope WHERE id=1                    contem "s":"b"
+  ok  INSERT INTO conflict_scope VALUES (3,30,'c') ON CONFLICT(s) DO NOTHING nrows=0
+  ok  DROP TABLE conflict_scope                                  nrows=0
+  ok  SELECT '{"a":9007199254740993}'::jsonb->>'a' AS v          contem "v":"9007199254740993"
+  ok  SELECT '{"a":[1,2]}'::jsonb->'a'->>-1 AS v                 contem "v":"2"
+  ok  SELECT '{"a":null}'::jsonb->>'a' AS v                      contem "v":null
+  ok  SELECT '{}'::jsonb->>'missing' AS v                        contem "v":null
+  ok  SELECT 'invalid'::jsonb                                    nrows=1
+  ok  SELECT ARRAY[1,2,3] @> ARRAY[2] AS v                       contem "v":1
+  ok  SELECT ARRAY[1,2] <@ ARRAY[2,1,3] AS v                     contem "v":1
+  ok  SELECT ARRAY[1,2] && ARRAY[3,4] AS v                       contem "v":0
+  ok  SELECT ARRAY['a','b'] @> ARRAY['b'] AS v                   contem "v":1
+  ok  SELECT ARRAY[1,NULL] @> ARRAY[NULL]::int[] AS v            contem "v":0
+  ok  SELECT '{9007199254740993}'::bigint[] @> ARRAY[9007199254740992] AS v contem "v":0
+  ok  SELECT '{"a":1,"b":[1,2]}'::jsonb @> '{"b":[2]}'::jsonb AS v contem "v":1
+  ok  SELECT ARRAY[1,'invalid']                                  nrows=1
+  ok  SELECT 1 IN (SELECT 1) AS v                                contem "v":1
+  ok  SELECT 2 NOT IN (SELECT NULL) AS v                         contem "v":null
+  ok  SELECT NULL IN (SELECT 1 WHERE false) AS v                 contem "v":0
+  ok  SELECT 1 IN (SELECT 1,2)                                   nrows=1
+  ok  SELECT $tag$a'b$other$c$tag$ AS v                          contem "v":"a'b$other$c"
+  ok  SELECT $tag$unclosed                                       nrows=0
+  ok  SELECT COUNT(*) FILTER (WHERE id=1) AS n FROM audit_rhs    contem "n":1
+  ok  SELECT SUM(1/0) FILTER (WHERE id=99) AS n FROM audit_rhs   contem "n":null
+  ok  SELECT CAST('2024-02-30' AS DATE)                          nrows=1
+  ok  SELECT id FROM audit_rhs WHERE TRUE                        contem "id":1
+  ok  SELECT id FROM audit_rhs WHERE id=missing                  nrows=0
+  ok  INSERT INTO audit_rhs VALUES (2)                           nrows=1
+  ok  SELECT (SELECT id FROM audit_rhs) AS v                     nrows=0
+  ok  SELECT (SELECT id FROM audit_rhs) AS v FROM audit_rhs      nrows=2
+  ok  SELECT (SELECT 1,2) AS v                                   nrows=0
+  ok  DROP TABLE audit_rhs                                       nrows=0
+  ok  SELECT NULL OR TRUE AS v                                   contem "v":1
+  ok  SELECT NULL AND FALSE AS v                                 contem "v":0
+  ok  SELECT 2 NOT IN (1,NULL) AS v                       20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-zYn7kp/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-S3RrnM/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-9DGNNP/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-T0Di5i/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+       contem "v":null
+  ok  SELECT 1 IN (1,NULL) AS v                                  contem "v":1
+  ok  SELECT NULL IS DISTINCT FROM NULL AS v                     contem "v":0
+  ok  SELECT NULL IS NOT DISTINCT FROM NULL AS v                 contem "v":1
+  ok  SELECT 1 IS DISTINCT FROM NULL AS v                        contem "v":1
+  ok  SELECT CHAR_LENGTH('ação') AS v                          contem "v":4
+  ok  SELECT TRIM(BOTH 'x' FROM 'xxabcxx') AS v                  contem "v":"abc"
+  ok  SELECT TRIM(LEADING FROM ' abc ') AS v                     contem "v":"abc "
+  ok  SELECT TRIM(TRAILING 'xy' FROM 'axyxy') AS v               contem "v":"a"
+  ok  SELECT TRIM(BOTH 'xy' FROM 'yxabcxy') AS v                 contem "v":"abc"
+  ok  SELECT TRIM(BOTH 'çã' FROM 'ãçabcçã') AS v           contem "v":"abc"
+  ok  SELECT LENGTH(TRIM(CONCAT(' ',REPEAT('x',40001),' '))) AS v contem "v":40001
+  ok  SELECT TRIM(NULL FROM 'abc') AS v                          contem "v":null
+  ok  SELECT 5--2
+ AS v                                          contem "v":5
+  ok  SELECT 7 AS v /* unclosed                                  nrows=0
+  ok  SELECT 'abc                                                nrows=0
+  ok  SELECT /* outer /* inner */ outer */ 7 AS v                nrows=1
+  ok  CREATE TABLE result_order (id INT,n INT,s TEXT)            nrows=0
+  ok  INSERT INTO result_order VALUES (3,NULL,'c'),(1,1,'a'),(2,1,'b') nrows=3
+  ok  SELECT x.id FROM (SELECT id FROM result_order ORDER BY id) x ORDER BY x.id DESC ordem "id":3<"id":2<"id":1
+  ok  WITH x AS (SELECT id FROM result_order) SELECT id FROM x ORDER BY id DESC LIMIT 2 OFFSET 1 contem "rows":[{"id":2},{"id":1}]
+  ok  SELECT id AS v FROM result_order WHERE id<3 UNION ALL SELECT id FROM result_order WHERE id>1 ORDER BY v contem "rows":[{"v":1},{"v":2},{"v":2},{"v":3}]
+  ok  SELECT id,n FROM (SELECT id,n FROM result_order) x ORDER BY n,id ordem "id":3<"id":1<"id":2
+  ok  SELECT id,n FROM (SELECT id,n FROM result_order) x ORDER BY n DESC NULLS LAST,id ordem "id":1<"id":2<"id":3
+  ok  SELECT id,s FROM (SELECT id,s FROM result_order) x ORDER BY id ordem "s":"a"<"s":"b"<"s":"c"
+  ok  SELECT v FROM (SELECT -0.01 AS v UNION ALL SELECT -1.2 UNION ALL SELECT 0.3) x ORDER BY v ordem "v":-1.2<"v":-0.01<"v":0.3
+  ok  SELECT id FROM (SELECT id FROM result_order) x ORDER BY 1 DESC LIMIT 0 contem "rows":[]
+  ok  SELECT id FROM (SELECT id FROM result_order WHERE id=0) x ORDER BY missing nrows=0
+  ok  SELECT id FROM (SELECT id FROM result_order) x ORDER BY id LIMIT 1.5 nrows=0
+  ok  SELECT id FROM result_order ORDER BY id FETCH FIRST 2 ROWS ONLY contem "rows":[{"id":1},{"id":2}]
+  ok  SELECT id FROM result_order ORDER BY id OFFSET 1 ROW FETCH NEXT 1 ROW ONLY contem "rows":[{"id":2}]
+  ok  SELECT id FROM (SELECT id FROM result_order) x ORDER BY id OFFSET 2 ROWS FETCH FIRST ROW ONLY contem "rows":[{"id":3}]
+  ok  WITH x AS (SELECT id FROM result_order) SELECT id FROM x ORDER BY id FETCH FIRST 0 ROWS ONLY contem "rows":[]
+  ok  SELECT 1 AS v OFFSET 1 ROW FETCH FIRST ROW ONLY            contem "rows":[]
+  ok  SELECT 1 AS v FETCH FIRST ROW ONLY OFFSET 1 ROW            nrows=0
+  ok  SELECT 'FETCH FIRST 9 ROWS ONLY' AS v                      contem "v":"FETCH FIRST 9 ROWS ONLY"
+  ok  SELECT id FROM result_order FETCH FIRST -1 ROWS ONLY       nrows=0
+  ok  SELECT id FROM result_order FETCH FIRST 1.5 ROWS ONLY      nrows=0
+  ok  SELECT id FROM result_order FETCH FIRST 1 ROW WITH TIES    nrows=0
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=2
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST OFFSET 1 ROW FETCH FIRST 1 ROW WITH TIES linhas=1
+  ok  SELECT n AS v FROM result_order ORDER BY v NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=2
+  ok  SELECT n FROM result_order ORDER BY 1 NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=2
+  ok  SELECT n FROM result_order UNION ALL SELECT 1 ORDER BY n NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=3
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST,id FETCH FIRST 1 ROW WITH TIES linhas=1
+  ok  SELECT id FROM result_ord20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-bFrJDO/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-1aNjyU/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-dArwjR/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-jyoiDe/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+er ORDER BY n NULLS LAST FETCH FIRST 0 ROWS WITH TIES linhas=0
+  ok  SELECT id FROM result_order LIMIT 1 FETCH FIRST 1 ROW ONLY nrows=0
+  ok  SELECT MOD(1,0)                                            nrows=1
+  ok  SELECT v FROM (SELECT CAST(9007199254740993 AS BIGINT) AS v UNION ALL SELECT CAST(9007199254740992 AS BIGINT)) x ORDER BY v contem "rows":[{"v":9007199254740992},{"v":9007199254740993}]
+  ok  SELECT x.id FROM (SELECT id FROM result_order ORDER BY id) x ORDER BY x.id DESC ordem "id":3<"id":2<"id":1
+  ok  WITH x AS (SELECT id FROM result_order) SELECT id FROM x ORDER BY id DESC LIMIT 2 OFFSET 1 contem "rows":[{"id":2},{"id":1}]
+  ok  SELECT id AS v FROM result_order WHERE id<3 UNION ALL SELECT id FROM result_order WHERE id>1 ORDER BY v contem "rows":[{"v":1},{"v":2},{"v":2},{"v":3}]
+  ok  SELECT id,n FROM (SELECT id,n FROM result_order) x ORDER BY n,id ordem "id":1<"id":2<"id":3
+  ok  SELECT id,n FROM (SELECT id,n FROM result_order) x ORDER BY n DESC NULLS LAST,id ordem "id":1<"id":2<"id":3
+  ok  SELECT id,s FROM (SELECT id,s FROM result_order) x ORDER BY id ordem "s":"a"<"s":"b"<"s":"c"
+  ok  SELECT id,LAG(s,1,'inicio') OVER (ORDER BY id) AS p FROM result_order ORDER BY id contem "rows":[{"id":1,"p":"inicio"},{"id":2,"p":"a"},{"id":3,"p":"b"}]
+  ok  SELECT v FROM (SELECT -0.01 AS v UNION ALL SELECT -1.2 UNION ALL SELECT 0.3) x ORDER BY v ordem "v":-1.2<"v":-0.01<"v":0.3
+  ok  SELECT id FROM (SELECT id FROM result_order) x ORDER BY 1 DESC LIMIT 0 contem "rows":[]
+  ok  SELECT id FROM (SELECT id FROM result_order WHERE id=0) x ORDER BY missing nrows=0
+  ok  SELECT id FROM (SELECT id FROM result_order) x ORDER BY id LIMIT 1.5 linhas=2
+  ok  SELECT id FROM result_order ORDER BY id FETCH FIRST 2 ROWS ONLY contem "rows":[{"id":1},{"id":2}]
+  ok  SELECT id FROM result_order ORDER BY id OFFSET 1 ROW FETCH NEXT 1 ROW ONLY contem "rows":[{"id":2}]
+  ok  SELECT id FROM (SELECT id FROM result_order) x ORDER BY id OFFSET 2 ROWS FETCH FIRST ROW ONLY contem "rows":[{"id":3}]
+  ok  WITH x AS (SELECT id FROM result_order) SELECT id FROM x ORDER BY id FETCH FIRST 0 ROWS ONLY contem "rows":[]
+  ok  SELECT 1 AS v OFFSET 1 ROW FETCH FIRST ROW ONLY            contem "rows":[]
+  ok  SELECT 1 AS v FETCH FIRST ROW ONLY OFFSET 1 ROW            nrows=0
+  ok  SELECT 'FETCH FIRST 9 ROWS ONLY' AS v                      contem "v":"FETCH FIRST 9 ROWS ONLY"
+  ok  SELECT id FROM result_order FETCH FIRST -1 ROWS ONLY       nrows=0
+  ok  SELECT id FROM result_order FETCH FIRST 1.5 ROWS ONLY      linhas=2
+  ok  SELECT id FROM result_order ORDER BY id LIMIT (SELECT 1.5) linhas=2
+  ok  SELECT id FROM result_order ORDER BY id LIMIT '2'          linhas=2
+  ok  SELECT id FROM result_order LIMIT TRUE                     nrows=0
+  ok  SELECT id FROM result_order LIMIT CAST('2' AS TEXT)        nrows=0
+  ok  SELECT id FROM result_order FETCH FIRST 1 ROW WITH TIES    nrows=0
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=2
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST OFFSET 1 ROW FETCH FIRST 1 ROW WITH TIES linhas=1
+  ok  SELECT n AS v FROM result_order ORDER BY v NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=2
+  ok  SELECT n FROM result_order ORDER BY 1 NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=2
+  ok  SELECT n FROM result_order UNION ALL SELECT 1 ORDER BY n NULLS LAST FETCH FIRST 1 ROW WITH TIES linhas=3
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST,id FETCH FIRST 1 ROW WITH TIES linhas=1
+  ok  SELECT id FROM result_order ORDER BY n NULLS LAST FETCH FIRST 0 ROWS WITH TIES linhas=0
+  ok  SELECT id FROM result_order LIMIT 1 FETCH FIRST 1 ROW ONLY nrows=0
+  ok  SELECT MOD(1,0)                                            nrows=1
+  ok  SELECT v FROM (SELECT CAST(9007199254740993 AS BIGINT) AS v UNION ALL SELECT CAST(9007199254740992 AS BIGINT)) x ORDER BY v contem "rows":[{"v":9007199254740992},{"v":9007199254740993}]
+  ok  CREATE TABLE result_binary (id INT,b BLOB)                 nrows=0
+  ok  INSERT INTO result_binary VALUES (1,0x610062),(2,0x610061) nrows=2
+  ok  SELECT ROW_NUMBER() OVER 20260909094620 dbschip.c:2889: teste/data/win_other: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-t5VWa1/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-rY4QFU/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-An3eyd/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-fiVAIt/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-2YLH3J/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-wfx5TF/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-ioTUPm/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+() AS r,b FROM result_binary WHERE id=1 UNION SELECT ROW_NUMBER() OVER (),b FROM result_binary WHERE id=2 linhas=2
+  ok  SELECT id,LAG(b) OVER (ORDER BY id) AS p FROM result_binary ORDER BY id contem "rows":[{"id":1,"p":null},{"id":2,"p":"a\u0000b"}]
+  ok  SELECT id,b FROM (SELECT id,b FROM result_binary) x ORDER BY b contem "rows":[{"id":2,"b":"a\u0000a"},{"id":1,"b":"a\u0000b"}]
+  ok  DROP TABLE result_binary                                   nrows=0
+  ok  DROP TABLE result_order                                    nrows=0
+  ok  CREATE TABLE win_test (id INT,n INT,v INT)                 nrows=0
+  ok  INSERT INTO win_test VALUES (1,1,10),(2,1,20),(3,2,NULL),(4,NULL,5) nrows=4
+  ok  CREATE TABLE win_other (keyid INT)                         nrows=0
+  ok  INSERT INTO win_other VALUES (1),(3)                       nrows=2
+  ok  SELECT id FROM win_test WHERE NOT EXISTS (SELECT NULL FROM win_other WHERE keyid=id) linhas=2
+  ok  SELECT id FROM win_test WHERE id IN (SELECT keyid FROM win_other) linhas=2
+  ok  SELECT id FROM win_test WHERE id NOT IN (SELECT keyid FROM win_other UNION ALL SELECT NULL) linhas=0
+  ok  SELECT NULL NOT IN (SELECT keyid FROM win_other WHERE keyid<0) AS v contem "v":1
+  ok  SELECT id FROM win_test WHERE EXISTS (SELECT NULL FROM win_other WHERE keyid=id+0) linhas=2
+  ok  SELECT id,(SELECT id+1) AS v FROM win_test WHERE id=1      contem "id":1,"v":2
+  ok  WITH RECURSIVE x(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM x WHERE n<3) SELECT n FROM x ORDER BY n contem "rows":[{"n":1},{"n":2},{"n":3}]
+  ok  WITH RECURSIVE x AS (SELECT 1 AS n UNION ALL SELECT n+1 FROM x WHERE n<3) SELECT SUM(n) AS total FROM x contem "total":6
+  ok  WITH RECURSIVE x(n) AS (SELECT 1 UNION SELECT n FROM x) SELECT n FROM x linhas=1
+  ok  WITH x AS (SELECT 2 AS n), y AS (SELECT n+1 AS n FROM x) SELECT x.n AS a,y.n AS b FROM x CROSS JOIN y contem "a":2,"b":3
+  ok  WITH x AS (SELECT REPEAT('z',600) AS s) SELECT LENGTH(s) AS n FROM x contem "n":600
+  ok  SELECT id,ROW_NUMBER() OVER (ORDER BY id DESC) AS r FROM win_test ORDER BY id LIMIT 2 contem "rows":[{"id":1,"r":4},{"id":2,"r":3}]
+  ok  SELECT id,SUM(v) OVER (PARTITION BY n ORDER BY id) AS s FROM win_test ORDER BY id contem "rows":[{"id":1,"s":10},{"id":2,"s":30},{"id":3,"s":null},{"id":4,"s":5}]
+  ok  SELECT id,SUM(v) OVER (ORDER BY n NULLS LAST) AS s FROM win_test ORDER BY id contem "rows":[{"id":1,"s":30},{"id":2,"s":30},{"id":3,"s":30},{"id":4,"s":35}]
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS s FROM win_test LIMIT 2 contem "rows":[{"s":10},{"s":30}]
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS s FROM win_test LIMIT 1 OFFSET 1 contem "rows":[{"s":35}]
+  ok  SELECT COUNT(v) OVER () AS c,COUNT(*) OVER () AS a FROM win_test LIMIT 1 contem "rows":[{"c":3,"a":4}]
+  ok  SELECT RANK() OVER (ORDER BY n NULLS LAST) AS r,DENSE_RANK() OVER (ORDER BY n NULLS LAST) AS d FROM win_test WHERE id<4 ORDER BY r contem "rows":[{"r":1,"d":1},{"r":1,"d":1},{"r":3,"d":2}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS a,ROW_NUMBER() OVER (ORDER BY id DESC) AS b FROM win_test WHERE id>2 ORDER BY a contem "rows":[{"a":1,"b":2},{"a":2,"b":1}]
+  ok  SELECT SUM(v) OVER () AS s FROM win_test WHERE id=0        contem "rows":[]
+  ok  SELECT SUM(CAST(9007199254740993 AS BIGINT)) OVER () AS s  contem "s":9007199254740993
+  ok  SELECT SUM(-1.25) OVER () AS s FROM win_test LIMIT 1       contem "s":-5.00
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS 1 PRECEDING) AS s FROM win_test contem "rows":[{"s":10},{"s":30},{"s":20},{"s":5}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY missing) FROM win_test  nrows=0
+  ok  SELECT SUM(DISTINCT v) OVER () AS s FROM win_test LIMIT 1  contem "s":35
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS s FROM win_test contem "rows":[{"s":30},{"s":30},{"s":25},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY id RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS s FROM win_test contem "rows":[{"s":10},{"s":30},{"s":20},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY id*0.25 20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-fvAAVi/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-wl9xUf/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+RANGE BETWEEN 0.25 PRECEDING AND CURRENT ROW) AS s FROM win_test contem "rows":[{"s":10},{"s":30},{"s":20},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY id RANGE BETWEEN 0.5 PRECEDING AND CURRENT ROW) AS s FROM win_test contem "rows":[{"s":10},{"s":20},{"s":null},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY n NULLS LAST GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW) AS s FROM win_test LIMIT 1 OFFSET 3 contem "s":35
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE CURRENT ROW) AS s FROM win_test contem "rows":[{"s":20},{"s":10},{"s":25},{"s":null}]
+  ok  SELECT COUNT(DISTINCT v) OVER (PARTITION BY n) AS c FROM win_test contem "rows":[{"c":2},{"c":2},{"c":0},{"c":1}]
+  ok  SELECT LAG(v) IGNORE NULLS OVER (ORDER BY id) AS p FROM win_test contem "rows":[{"p":null},{"p":10},{"p":20},{"p":20}]
+  ok  SELECT LEAD(v) IGNORE NULLS OVER (ORDER BY id) AS p FROM win_test contem "rows":[{"p":20},{"p":5},{"p":5},{"p":null}]
+  ok  SELECT DISTINCT SUM(v) OVER (PARTITION BY n) AS s FROM win_test linhas=3
+  ok  SELECT *,ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test LIMIT 1 contem "id":1,"n":1,"v":10,"r":1
+  ok  SELECT id,SUM(v) OVER (ORDER BY n,id ROWS UNBOUNDED PRECEDING) AS s FROM win_test WHERE n=1 ORDER BY id contem "rows":[{"id":1,"s":10},{"id":2,"s":30}]
+  ok  SELECT n,SUM(SUM(v)) OVER () AS s FROM win_test GROUP BY n ORDER BY n LIMIT 1 contem "s":35
+  ok  SELECT SUM(CAST(9223372036854775807 AS BIGINT)) OVER () AS s FROM win_test LIMIT 1 contem "s":36893488147419103228
+  ok  SELECT ROW_NUMBER() OVER w FROM win_test WINDOW w AS (ORDER BY id) linhas=4
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id)+1 AS r FROM win_test LIMIT 2 contem "rows":[{"r":2},{"r":3}]
+  ok  SELECT id,ROW_NUMBER() OVER (ORDER BY id)+1 AS r FROM win_test ORDER BY id LIMIT 1 contem "id":1,"r":2
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test INTERSECT SELECT 2 linhas=1
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test EXCEPT SELECT 2 linhas=3
+  ok  SELECT 1 AS r UNION SELECT ROW_NUMBER() OVER (ORDER BY id) FROM win_test INTERSECT SELECT 2 linhas=2
+  ok  (SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test LIMIT 2) UNION ALL (SELECT 9 AS r LIMIT 1) linhas=3
+  ok  (SELECT id FROM win_test ORDER BY id DESC LIMIT 1) UNION ALL (SELECT id FROM win_test ORDER BY id LIMIT 1) ORDER BY id contem "rows":[{"id":1},{"id":4}]
+  ok  SELECT n FROM win_test INTERSECT ALL SELECT n FROM win_test WHERE id<3 linhas=2
+  ok  SELECT n FROM win_test EXCEPT ALL SELECT n FROM win_test WHERE id=1 linhas=3
+  ok  SELECT NULL AS v UNION SELECT 1                            linhas=2
+  ok  SELECT 1 AS v UNION SELECT '2'                             linhas=2
+  ok  SELECT 1 AS v UNION SELECT 'invalid'                       nrows=2
+  ok  SELECT COALESCE(LAG(v) OVER (ORDER BY id),99) AS p FROM win_test LIMIT 2 contem "rows":[{"p":99},{"p":10}]
+  ok  SELECT a.id+SUM(v) OVER () AS s FROM win_test a LIMIT 1    contem "s":36
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id)+ROW_NUMBER() OVER (ORDER BY id DESC) AS s FROM win_test LIMIT 1 contem "s":5
+  ok  SELECT SUM(v)+SUM(SUM(v)) OVER () AS s FROM win_test GROUP BY n LIMIT 1 contem "s":65
+  ok  SELECT SUM(v) OVER w AS s FROM win_test WINDOW w AS (PARTITION BY n) LIMIT 1 contem "s":30
+  ok  SELECT SUM(v) OVER w2 AS s FROM win_test WINDOW w AS (),w2 AS (w ORDER BY id ROWS 1 PRECEDING) LIMIT 1 OFFSET 2 contem "s":20
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test WHERE id<3 UNION ALL SELECT 9 ORDER BY r contem "rows":[{"r":1},{"r":2},{"r":9}]
+  ok  SELECT 9 AS r UNION ALL SELECT ROW_NUMBER() OVER (ORDER BY id) FROM win_test WHERE id<3 ORDER BY r contem "rows":[{"r":1},{"r":2},{"r":9}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test WHERE id<3 UNION SELECT ROW_NUMBER() OVER (ORDER BY id) FROM win_test WHERE id<3 ORDER BY r contem "rows":[{"r":1},{"r":2}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test WHERE id<3 UNION ALL SELECT 9 LIMIT 1 OFFSET 1 contem "rows":[{"r":2}]
+  ok  SELECT 1 AS r UNION ALL SELECT 1 UNION SELECT ROW_NUMBER() OVER () FROM w20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-aMMjUh/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-8zAZ3v/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-MwnkeR/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-BIOlyV/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-OAByGT/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-w1xeyo/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-bgIHEE/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-Z6l7zE/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-71rRUh/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-aUY6zc/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-GrnIje/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-Wmi03g/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-N8JPh2/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-b7j34z/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-yDdm2Z/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+in_test WHERE id=0 contem "rows":[{"r":1}]
+  ok  SELECT 1 AS r UNION SELECT 1 UNION ALL SELECT ROW_NUMBER() OVER () FROM win_test WHERE id=1 contem "rows":[{"r":1},{"r":1}]
+  ok  SELECT SUM(v) OVER () AS s FROM win_test WHERE id=3 UNION DISTINCT SELECT SUM(v) OVER () FROM win_test WHERE id=3 contem "rows":[{"s":null}]
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test WHERE id=0 UNION ALL SELECT ROW_NUMBER() OVER () FROM win_test WHERE id=0 contem "rows":[]
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test UNION ALL SELECT 1,2 nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test UNION ALL SELECT missing FROM win_test nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test UNION ALL SELECT 1 LIMIT -1 nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test LIMIT 1 UNION ALL SELECT 1 nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r,CONCAT(REPEAT('x',40000),'a') AS s UNION SELECT ROW_NUMBER() OVER (),CONCAT(REPEAT('x',40000),'b') linhas=2
+  ok  SELECT ROW_NUMBER() OVER () AS r,CONCAT(REPEAT('x',40000),'a') AS s UNION SELECT ROW_NUMBER() OVER (),CONCAT(REPEAT('x',40000),'a') linhas=1
+  ok  SELECT SUM(CAST(9007199254740993 AS BIGINT)) OVER () AS r UNION SELECT CAST(9007199254740992 AS FLOAT) linhas=1
+  ok  SELECT id,LAG(v) OVER (ORDER BY id) AS p,LEAD(v) OVER (ORDER BY id) AS q FROM win_test ORDER BY id contem "rows":[{"id":1,"p":null,"q":20},{"id":2,"p":10,"q":null},{"id":3,"p":20,"q":5},{"id":4,"p":null,"q":null}]
+  ok  SELECT id,LAG(v) OVER (PARTITION BY n ORDER BY id) AS p FROM win_test ORDER BY id contem "rows":[{"id":1,"p":null},{"id":2,"p":10},{"id":3,"p":null},{"id":4,"p":null}]
+  ok  SELECT LAG(id,0) OVER (ORDER BY id) AS p,LEAD(id,-1) OVER (ORDER BY id) AS q FROM win_test ORDER BY p LIMIT 2 contem "rows":[{"p":1,"q":null},{"p":2,"q":1}]
+  ok  SELECT LAG(id,2) OVER (ORDER BY id) AS p FROM win_test LIMIT 1 OFFSET 2 contem "rows":[{"p":1}]
+  ok  SELECT LAG(id,NULL) OVER (ORDER BY id) AS p FROM win_test LIMIT 1 contem "rows":[{"p":1}]
+  ok  SELECT LAG(id,2147483647) OVER (ORDER BY id) AS p FROM win_test LIMIT 1 contem "rows":[{"p":null}]
+  ok  SELECT LAG(v,1,0) OVER (ORDER BY id) FROM win_test         nrows=0
+  ok  SELECT LAG(v,id-1) OVER (ORDER BY id) AS p FROM win_test   contem "rows":[{"p":10},{"p":10},{"p":10},{"p":10}]
+  ok  SELECT LAG(v,2147483648) OVER (ORDER BY id) FROM win_test  nrows=0
+  ok  SELECT LAG() OVER () FROM win_test                         nrows=0
+  ok  SELECT 'literal' AS s,LAG('abc',0) OVER () AS p            contem "rows":[{"s":"literal","p":"abc"}]
+  ok  SELECT id,LAG(`v`) OVER (ORDER BY `id`) AS p FROM win_test ORDER BY id LIMIT 1 OFFSET 1 contem "rows":[{"id":2,"p":10}]
+  ok  SELECT id FROM win_test WHERE NOT EXISTS (SELECT NULL FROM win_other WHERE keyid=id) linhas=2
+  ok  SELECT id FROM win_test WHERE id IN (SELECT keyid FROM win_other) linhas=2
+  ok  SELECT id FROM win_test WHERE id NOT IN (SELECT keyid FROM win_other UNION ALL SELECT NULL) linhas=0
+  ok  SELECT NULL NOT IN (SELECT keyid FROM win_other WHERE keyid<0) AS v contem "v":1
+  ok  SELECT id FROM win_test WHERE EXISTS (SELECT NULL FROM win_other WHERE keyid=id+0) linhas=2
+  ok  SELECT id,(SELECT id+1) AS v FROM win_test WHERE id=1      contem "id":1,"v":2
+  ok  WITH RECURSIVE x(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM x WHERE n<3) SELECT n FROM x ORDER BY n contem "rows":[{"n":1},{"n":2},{"n":3}]
+  ok  WITH RECURSIVE x AS (SELECT 1 AS n UNION ALL SELECT n+1 FROM x WHERE n<3) SELECT SUM(n) AS total FROM x contem "total":6
+  ok  WITH RECURSIVE x(n) AS (SELECT 1 UNION SELECT n FROM x) SELECT n FROM x linhas=1
+  ok  WITH x AS (SELECT 2 AS n), y AS (SELECT n+1 AS n FROM x) SELECT x.n AS a,y.n AS b FROM x CROSS JOIN y contem "a":2,"b":3
+  ok  WITH x AS (SELECT REPEAT('z',600) AS s) SELECT LENGTH(s) AS n FROM x contem "n":600
+  ok  SELECT SUM(x.v) AS total FROM win_test a CROSS JOIN LATERAL (SELECT a.id+1 AS v) x contem "total":14
+  ok  SELECT a.id,x.v FROM win_test a CROSS JOIN LATERAL (SELECT a.id+1 AS v) x ORDER BY a.id DESC LIMIT 2 contem "rows":[{"id":4,"v":5},{"id":3,"v":4}]
+  ok  SELECT a.id,x.v FROM win_test a 20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-iwTze2/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-SmHjgw/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-ELrFTC/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+LEFT JOIN LATERAL (SELECT a.id+1 AS v WHERE a.id<3) x ON TRUE WHERE a.id=3 contem "id":3,"v":null
+  ok  SELECT COUNT(*) AS n FROM win_test a CROSS JOIN LATERAL (SELECT b.id FROM win_test b WHERE b.id<=a.id) x contem "n":10
+  ok  SELECT SUM(y.v) AS total FROM win_test a CROSS JOIN LATERAL (SELECT a.id+1 AS v) x CROSS JOIN LATERAL (SELECT x.v+1 AS v) y contem "total":18
+  ok  SELECT a.id,x.v FROM win_test a CROSS JOIN LATERAL (SELECT a.id*0.25 AS v) x ORDER BY a.id DESC LIMIT 1 contem "id":4,"v":1.00
+  ok  SELECT SUM(x.v) AS total FROM win_test a CROSS JOIN LATERAL (SELECT CASE WHEN a.id=1 THEN 1.2 ELSE 0.125 END AS v) x contem "total":1.575
+  ok  SELECT id,ROW_NUMBER() OVER (ORDER BY id DESC) AS r FROM win_test ORDER BY id LIMIT 2 contem "rows":[{"id":1,"r":4},{"id":2,"r":3}]
+  ok  SELECT id,SUM(v) OVER (PARTITION BY n ORDER BY id) AS s FROM win_test ORDER BY id contem "rows":[{"id":1,"s":10},{"id":2,"s":30},{"id":3,"s":null},{"id":4,"s":5}]
+  ok  SELECT id,SUM(v) OVER (ORDER BY n NULLS LAST) AS s FROM win_test ORDER BY id contem "rows":[{"id":1,"s":30},{"id":2,"s":30},{"id":3,"s":30},{"id":4,"s":35}]
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS s FROM win_test LIMIT 2 contem "rows":[{"s":10},{"s":30}]
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS s FROM win_test LIMIT 1 OFFSET 1 contem "rows":[{"s":35}]
+  ok  SELECT COUNT(v) OVER () AS c,COUNT(*) OVER () AS a FROM win_test LIMIT 1 contem "rows":[{"c":3,"a":4}]
+  ok  SELECT SUM(v) FILTER (WHERE id<3) OVER () AS s FROM win_test LIMIT 1 contem "s":30
+  ok  SELECT COUNT(*) FILTER (WHERE id<3) OVER () AS c FROM win_test LIMIT 1 contem "c":2
+  ok  SELECT COALESCE(SUM(v) FILTER (WHERE id<0) OVER (),99) AS s FROM win_test LIMIT 1 contem "s":99
+  ok  SELECT RANK() OVER (ORDER BY n NULLS LAST) AS r,DENSE_RANK() OVER (ORDER BY n NULLS LAST) AS d FROM win_test WHERE id<4 ORDER BY r contem "rows":[{"r":1,"d":1},{"r":1,"d":1},{"r":3,"d":2}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS a,ROW_NUMBER() OVER (ORDER BY id DESC) AS b FROM win_test WHERE id>2 ORDER BY a contem "rows":[{"a":1,"b":2},{"a":2,"b":1}]
+  ok  SELECT SUM(v) OVER () AS s FROM win_test WHERE id=0        contem "rows":[]
+  ok  SELECT SUM(CAST(9007199254740993 AS BIGINT)) OVER () AS s  contem "s":9007199254740993
+  ok  SELECT SUM(-1.25) OVER () AS s FROM win_test LIMIT 1       contem "s":-5.00
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS 1 PRECEDING) AS s FROM win_test contem "rows":[{"s":10},{"s":30},{"s":20},{"s":5}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY missing) FROM win_test  nrows=0
+  ok  SELECT SUM(DISTINCT v) OVER () AS s FROM win_test LIMIT 1  contem "s":35
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS s FROM win_test contem "rows":[{"s":30},{"s":30},{"s":25},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY id RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS s FROM win_test contem "rows":[{"s":10},{"s":30},{"s":20},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY id*0.25 RANGE BETWEEN 0.25 PRECEDING AND CURRENT ROW) AS s FROM win_test contem "rows":[{"s":10},{"s":30},{"s":20},{"s":5}]
+  ok  SELECT SUM(v) OVER (ORDER BY id RANGE BETWEEN 0.5 PRECEDING AND CURRENT ROW) AS s FROM win_test nrows=0
+  ok  SELECT SUM(v) OVER (ORDER BY n NULLS LAST GROUPS BETWEEN 2 PRECEDING AND CURRENT ROW) AS s FROM win_test LIMIT 1 OFFSET 3 contem "s":35
+  ok  SELECT SUM(v) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE CURRENT ROW) AS s FROM win_test contem "rows":[{"s":20},{"s":10},{"s":25},{"s":null}]
+  ok  SELECT COUNT(DISTINCT v) OVER (PARTITION BY n) AS c FROM win_test contem "rows":[{"c":2},{"c":2},{"c":0},{"c":1}]
+  ok  SELECT LAG(v) IGNORE NULLS OVER (ORDER BY id) AS p FROM win_test contem "rows":[{"p":null},{"p":10},{"p":20},{"p":20}]
+  ok  SELECT LEAD(v) IGNORE NULLS OVER (ORDER BY id) AS p FROM win_test contem "rows":[{"p":20},{"p":5},{"p":5},{"p":null}]
+  ok  SELECT DISTINCT SUM(v) OVER (PARTITION BY n) AS s FROM win_test linhas=3
+  ok  SELECT *,ROW_NUMBER() OVER (ORDER BY id) 20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-HHKovl/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+20260909094620 dbschip.c:2889: /tmp/schip-sql-rel-wVIPn3/data: registro de 13 bytes menor que o piso de 16 (marca+next e prev de 8 bytes) exigido pela free-list de deletados; completando com padding.
+AS r FROM win_test LIMIT 1 contem "id":1,"n":1,"v":10,"r":1
+  ok  SELECT id,SUM(v) OVER (ORDER BY n,id ROWS UNBOUNDED PRECEDING) AS s FROM win_test WHERE n=1 ORDER BY id contem "rows":[{"id":1,"s":10},{"id":2,"s":30}]
+  ok  SELECT n,SUM(SUM(v)) OVER () AS s FROM win_test GROUP BY n ORDER BY n LIMIT 1 contem "s":35
+  ok  SELECT SUM(CAST(9223372036854775807 AS BIGINT)) OVER () AS s FROM win_test LIMIT 1 contem "s":36893488147419103228
+  ok  SELECT ROW_NUMBER() OVER w FROM win_test WINDOW w AS (ORDER BY id) linhas=4
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id)+1 AS r FROM win_test LIMIT 2 contem "rows":[{"r":2},{"r":3}]
+  ok  SELECT id,ROW_NUMBER() OVER (ORDER BY id)+1 AS r FROM win_test ORDER BY id LIMIT 1 contem "id":1,"r":2
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test INTERSECT SELECT 2 linhas=1
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test EXCEPT SELECT 2 linhas=3
+  ok  SELECT 1 AS r UNION SELECT ROW_NUMBER() OVER (ORDER BY id) FROM win_test INTERSECT SELECT 2 linhas=2
+  ok  (SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test LIMIT 2) UNION ALL (SELECT 9 AS r LIMIT 1) linhas=3
+  ok  (SELECT id FROM win_test ORDER BY id DESC LIMIT 1) UNION ALL (SELECT id FROM win_test ORDER BY id LIMIT 1) ORDER BY id contem "rows":[{"id":1},{"id":4}]
+  ok  SELECT n FROM win_test INTERSECT ALL SELECT n FROM win_test WHERE id<3 linhas=2
+  ok  SELECT n FROM win_test EXCEPT ALL SELECT n FROM win_test WHERE id=1 linhas=3
+  ok  SELECT NULL AS v UNION SELECT 1                            linhas=2
+  ok  SELECT 1 AS v UNION SELECT '2'                             linhas=2
+  ok  SELECT 1 AS v UNION SELECT 'invalid'                       nrows=0
+  ok  SELECT CAST(NULL AS TEXT) AS v UNION SELECT 1              nrows=0
+  ok  SELECT COALESCE(LAG(v) OVER (ORDER BY id),99) AS p FROM win_test LIMIT 2 contem "rows":[{"p":99},{"p":10}]
+  ok  SELECT a.id+SUM(v) OVER () AS s FROM win_test a LIMIT 1    contem "s":36
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id)+ROW_NUMBER() OVER (ORDER BY id DESC) AS s FROM win_test LIMIT 1 contem "s":5
+  ok  SELECT SUM(v)+SUM(SUM(v)) OVER () AS s FROM win_test GROUP BY n LIMIT 1 contem "s":65
+  ok  SELECT SUM(v) OVER w AS s FROM win_test WINDOW w AS (PARTITION BY n) LIMIT 1 contem "s":30
+  ok  SELECT SUM(v) OVER w2 AS s FROM win_test WINDOW w AS (),w2 AS (w ORDER BY id ROWS 1 PRECEDING) LIMIT 1 OFFSET 2 contem "s":20
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test WHERE id<3 UNION ALL SELECT 9 ORDER BY r contem "rows":[{"r":1},{"r":2},{"r":9}]
+  ok  SELECT 9 AS r UNION ALL SELECT ROW_NUMBER() OVER (ORDER BY id) FROM win_test WHERE id<3 ORDER BY r contem "rows":[{"r":1},{"r":2},{"r":9}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test WHERE id<3 UNION SELECT ROW_NUMBER() OVER (ORDER BY id) FROM win_test WHERE id<3 ORDER BY r contem "rows":[{"r":1},{"r":2}]
+  ok  SELECT ROW_NUMBER() OVER (ORDER BY id) AS r FROM win_test WHERE id<3 UNION ALL SELECT 9 LIMIT 1 OFFSET 1 contem "rows":[{"r":2}]
+  ok  SELECT 1 AS r UNION ALL SELECT 1 UNION SELECT ROW_NUMBER() OVER () FROM win_test WHERE id=0 contem "rows":[{"r":1}]
+  ok  SELECT 1 AS r UNION SELECT 1 UNION ALL SELECT ROW_NUMBER() OVER () FROM win_test WHERE id=1 contem "rows":[{"r":1},{"r":1}]
+  ok  SELECT SUM(v) OVER () AS s FROM win_test WHERE id=3 UNION DISTINCT SELECT SUM(v) OVER () FROM win_test WHERE id=3 contem "rows":[{"s":null}]
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test WHERE id=0 UNION ALL SELECT ROW_NUMBER() OVER () FROM win_test WHERE id=0 contem "rows":[]
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test UNION ALL SELECT 1,2 nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test UNION ALL SELECT missing FROM win_test nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test UNION ALL SELECT 1 LIMIT -1 nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r FROM win_test LIMIT 1 UNION ALL SELECT 1 nrows=0
+  ok  SELECT ROW_NUMBER() OVER () AS r,CONCAT(REPEAT('x',40000),'a') AS s UNION SELECT ROW_NUMBER() OVER (),CONCAT(REPEAT('x',40000),'b') linhas=2
+  ok  SELECT ROW_NUMBER() OVER () AS r,CONCAT(REPEAT('x',40000),'a') AS s UNION SELECT ROW_NUMBER() OVER (),CONCAT(REPEAT('x',40000),'a') linhas=1
+  ok  SELECT SUM(CAST(9007199254740993 AS BIGINT)) OVER () AS r UNION SELECT CAST(9007199254740992 AS FLOAT) linhas=1
+  ok  SELECT id,LAG(v) OVER (ORDER BY id) AS p,LEAD(v) OVER (ORDER BY id) AS q FROM win_test ORDER BY id contem "rows":[{"id":1,"p":null,"q":20},{"id":2,"p":10,"q":null},{"id":3,"p":20,"q":5},{"id":4,"p":null,"q":null}]
+  ok  SELECT id,LAG(v) OVER (PARTITION BY n ORDER BY id) AS p FROM win_test ORDER BY id contem "rows":[{"id":1,"p":null},{"id":2,"p":10},{"id":3,"p":null},{"id":4,"p":null}]
+  ok  SELECT LAG(id,0) OVER (ORDER BY id) AS p,LEAD(id,-1) OVER (ORDER BY id) AS q FROM win_test ORDER BY p LIMIT 2 contem "rows":[{"p":1,"q":null},{"p":2,"q":1}]
+  ok  SELECT LAG(id,2) OVER (ORDER BY id) AS p FROM win_test LIMIT 1 OFFSET 2 contem "rows":[{"p":1}]
+  ok  SELECT LAG(id,NULL) OVER (ORDER BY id) AS p FROM win_test LIMIT 1 contem "rows":[{"p":null}]
+  ok  SELECT LAG(id,2147483647) OVER (ORDER BY id) AS p FROM win_test LIMIT 1 contem "rows":[{"p":null}]
+  ok  SELECT LAG(v,1,id) OVER (ORDER BY id) AS p FROM win_test   contem "rows":[{"p":1},{"p":10},{"p":20},{"p":null}]
+  ok  SELECT LAG(v,id-1) OVER (ORDER BY id) AS p FROM win_test   contem "rows":[{"p":10},{"p":10},{"p":10},{"p":10}]
+  ok  SELECT LAG(v,2147483648) OVER (ORDER BY id) FROM win_test  nrows=0
+  ok  SELECT LAG() OVER () FROM win_test                         nrows=0
+  ok  SELECT 'literal' AS s,LAG('abc',0) OVER () AS p            contem "rows":[{"s":"literal","p":"abc"}]
+  ok  SELECT id,LAG(`v`) OVER (ORDER BY `id`) AS p FROM win_test ORDER BY id LIMIT 1 OFFSET 1 contem "rows":[{"id":2,"p":10}]
+  ok  SELECT 1/0 AS v                                            contem "v":null
+  ok  INSERT INTO win_test VALUES(9,1,1/0)                       nrows=0
+  ok  INSERT INTO win_test VALUES(9,1,MOD(1,0))                  nrows=0
+  ok  UPDATE win_test SET v=1/0 WHERE id=1                       nrows=0
+  ok  SELECT v FROM win_test WHERE id=1                          contem "v":10
+  ok  DROP TABLE win_test                                        nrows=0
+  ok  DROP TABLE win_other                                       nrows=0
+  ok  CREATE TABLE sp_test(id INT PRIMARY KEY,n INT UNIQUE,s TEXT) nrows=0
+  ok  INSERT INTO sp_test VALUES(1,10,REPEAT('a',500))           nrows=1
+  ok  UPDATE sp_test SET n=11,s=REPEAT('b',500) WHERE id=1       nrows=0
+  ok  UPDATE sp_test SET n=12,s=REPEAT('c',500) WHERE id=1       nrows=0
+  ok  INSERT INTO sp_test VALUES(2,20,'new')                     nrows=1
+  ok  DELETE FROM sp_test WHERE id=1                             nrows=0
+  ok  SELECT n FROM sp_test WHERE id=1                           contem "n":12
+  ok  SELECT n,SUBSTRING(s,1,1) AS s FROM sp_test WHERE id=1     contem "n":11,"s":"b"
+  ok  SELECT * FROM sp_test                                      linhas=1
+  ok  UPDATE sp_test SET n=13 WHERE id=1                         nrows=0
+  ok  SELECT id FROM sp_test WHERE n=11                          contem "id":1
+  ok  SELECT n,SUBSTRING(s,1,1) AS s FROM sp_test WHERE id=1     contem "n":10,"s":"a"
+  ok  DROP TABLE sp_test                                         nrows=0
+  ok  INSERT INTO vendedor (cnpj,nome,cidade,comissao) VALUES ('66222333000181','Alice','Sao Paulo',10) nrows=1
+  ok  INSERT INTO vendedor (cnpj,nome,cidade,comissao) VALUES ('66333444000195','O''Brien','Santos',20) nrows=1
+  ok  ALTER TABLE vendedor ADD CONSTRAINT native_commission CHECK(comissao>=0) nrows=0
+  ok  UPDATE vendedor SET comissao=-1 WHERE comissao=10          nrows=0
+  ok  SELECT comissao FROM vendedor WHERE comissao=10            contem "comissao":10
+  ok  ALTER TABLE vendedor DROP CONSTRAINT native_commission     nrows=0
+  ok  SHOW TABLES                                                nrows=13
+  ok  DESCRIBE vendedor                                          nrows=5
+  ok  SELECT * FROM vendedor LIMIT 5                             nrows=2
+  ok  SELECT cnpj, nome FROM vendedor LIMIT 3                    nrows=2
+  ok  SELECT COUNT(*) FROM vendedor                              nrows=1
+  ok  EXPLAIN SELECT COUNT(*) FROM vendedor WHERE comissao = 10  nrows=1
+  ok  EXPLAIN DELETE FROM vendedor                               nrows=0
+  ok  CREATE INDEX ix_comissao_nome ON vendedor (comissao,nome)  nrows=0
+  ok  EXPLAIN SELECT nome FROM vendedor WHERE comissao = 10      contem "key":"ix_comissao_nome"
+  ok  EXPLAIN SELECT nome FROM vendedor WHERE comissao = 10 ORDER BY nome contem Using index for order-by
+  ok  CREATE TABLE idxnull (id INT NOT NULL PRIMARY KEY, grp INT NOT NULL, opt INT NULL) nrows=0
+  ok  CREATE INDEX ix_idxnull_grp_opt ON idxnull (grp,opt)       nrows=0
+  ok  INSERT INTO idxnull (id,grp,opt) VALUES (1,7,NULL)         nrows=1
+  ok  INSERT INTO idxnull (id,grp,opt) VALUES (2,7,NULL)         nrows=1
+  ok  INSERT INTO idxnull (id,grp,opt) VALUES (3,7,3)            nrows=1
+  ok  EXPLAIN SELECT id FROM idxnull WHERE grp = 7               contem "key":"ix_idxnull_grp_opt"
+  ok  SELECT id FROM idxnull WHERE grp = 7                       linhas=3
+  ok  integridade dos indices de idxnull
+  ok  CREATE TABLE aggord (id INT NOT NULL PRIMARY KEY, grp CHAR(2) NOT NULL, nome CHAR(8) NOT NULL) nrows=0
+  ok  INSERT INTO aggord (id,grp,nome) VALUES (1,'be','ana')     nrows=1
+  ok  INSERT INTO aggord (id,grp,nome) VALUES (2,'be','zoe')     nrows=1
+  ok  INSERT INTO aggord (id,grp,nome) VALUES (3,'be','ivo')     nrows=1
+  ok  INSERT INTO aggord (id,grp,nome) VALUES (4,'ce','bia')     nrows=1
+  ok  INSERT INTO aggord (id,grp,nome) VALUES (5,'ce','caio')    nrows=1
+  ok  INSERT INTO aggord (id,grp,nome) VALUES (6,'al','duda')    nrows=1
+  ok  SELECT grp, COUNT(*) AS n FROM aggord GROUP BY grp ORDER BY COUNT(*) DESC ordem "be"<"ce"<"al"
+  ok  SELECT grp FROM aggord GROUP BY grp ORDER BY COUNT(*) DESC ordem "be"<"ce"<"al"
+  ok  SELECT grp FROM aggord GROUP BY grp ORDER BY COUNT(*)      ordem "al"<"ce"<"be"
+  ok  SELECT UPPER(grp) FROM aggord GROUP BY grp ORDER BY grp    ordem "AL"<"BE"<"CE"
+  ok  SELECT CONCAT(grp,'-x') FROM aggord GROUP BY grp ORDER BY grp ordem "al-x"<"be-x"<"ce-x"
+  ok  CREATE TABLE aggpar (id INT NOT NULL PRIMARY KEY, a INT NOT NULL, b INT NOT NULL) nrows=0
+  ok  INSERT INTO aggpar (id,a,b) VALUES (1,0,0)                 nrows=1
+  ok  INSERT INTO aggpar (id,a,b) VALUES (2,0,0)                 nrows=1
+  ok  INSERT INTO aggpar (id,a,b) VALUES (3,0,2)                 nrows=1
+  ok  INSERT INTO aggpar (id,a,b) VALUES (4,1,2)                 nrows=1
+  ok  SELECT a+b FROM aggpar GROUP BY a, b ORDER BY a, b         ordem 0<2<3
+  ok  SELECT grp FROM aggord GROUP BY grp ORDER BY COUNT(*)*-1   ordem "be"<"ce"<"al"
+  ok  SELECT grp FROM aggord GROUP BY grp ORDER BY MAX(id) DESC  ordem "al"<"ce"<"be"
+  ok  SELECT COUNT(*) FROM aggord ORDER BY COUNT(*)              nrows=1
+  ok  SELECT grp FROM aggord GROUP BY grp ORDER BY GROUP_CONCAT(nome) nrows=0
+  ok  SELECT MIN(nome) AS mn FROM aggord                         contem "mn":"ana"
+  ok  SELECT MAX(nome) AS mx FROM aggord                         contem "mx":"zoe"
+  ok  SELECT grp, MIN(nome) AS mn FROM aggord GROUP BY grp ORDER BY grp contem "mn":"duda"
+  ok  SELECT MAX(nome) AS mx FROM aggord WHERE grp = 'ce'        contem "mx":"caio"
+  ok  SELECT MIN(nome) AS mn FROM aggord WHERE grp = 'zz'        contem "mn":null
+  ok  SELECT MIN(id) AS mn FROM aggord                           contem "mn":1
+  ok  SELECT MAX(id) AS mx FROM aggord                           contem "mx":6
+  ok  SELECT nome FROM vendedor WHERE cidade LIKE 'S%'           nrows=2
+  ok  SELECT nome FROM vendedor WHERE comissao BETWEEN 1 AND 99  nrows=2
+  ok  SELECT nome FROM vendedor WHERE nome IS NOT NULL LIMIT 3   nrows=2
+  ok  SELECT * FROM vendedor ORDER BY cnpj DESC LIMIT 3          nrows=2
+  ok  SELECT SUM(comissao), AVG(comissao), MAX(comissao) FROM vendedor nrows=1
+  ok  SELECT * FROM vendedor WHERE nome = 'nao existe'           nrows=0
+  ok  SELECT * FROM vendedor WHERE nome = 'O''Brien'             nrows=1
+  ok  SELECT COUNT(*) FROM vendedor -- comentario no fim         nrows=1
+  ok  SELECT * FROM tabela_que_nao_existe                        nrows=0
+  ok  SELECT FROM                                                nrows=0
+  ok  SELECT COUNT(*) FROM vendedor v WHERE EXISTS (SELECT 1 FROM tabela_que_nao_existe) nrows=0
+  ok  SELECT COUNT(*) FROM vendedor v WHERE NOT EXISTS (SELECT 1 FROM tabela_que_nao_existe) nrows=0
+  ok  SELECT COUNT(*) FROM vendedor v WHERE EXISTS (SELECT 1 FROM vendedor x WHERE x.nao_existe = 1) nrows=0
+  ok  SELECT COUNT(*) FROM vendedor v WHERE NOT EXISTS (SELECT 1 FROM vendedor x WHERE x.comissao = v.nao_existe) nrows=0
+  ok  SELECT COUNT(*) FROM vendedor v WHERE v.comissao IN (SELECT nao_existe FROM vendedor) nrows=0
+  ok  SELECT COUNT(*) FROM vendedor                              nrows=1
+
+===== 784 verificacoes, 0 falhas =====
+
+== autenticacao ==
+  ok    conecta com SCRAM-SHA-256                    
+  ok    recebeu server_version                       13.0 (schipdb)
+  ok    recebeu client_encoding                      UTF8
+  ok    senha errada e' recusada                     
+  ok    conta legada entra sem verificador SCRAM     fallback em claro
+
+== result set ==
+  ok    SELECT devolve tuplas                        
+  ok    tres colunas                                 3 colunas
+  ok    tres linhas                                  3 linhas
+  ok    nome da coluna 2                             nome
+  ok    SELECT NULL FROM itens                       obtido='?column?' esperado='?column?'
+  ok    SELECT 0 FROM itens                          obtido='?column?' esperado='?column?'
+  ok    SELECT 1+1 FROM itens                        obtido='?column?' esperado='?column?'
+  ok    SELECT 'x' FROM itens                        obtido='?column?' esperado='?column?'
+  ok    SELECT upper(nome) FROM itens                obtido='upper' esperado='upper'
+  ok    SELECT cast(extract(epoch from now()) as int) FROM itens obtido='extract' esperado='extract'
+  ok    SELECT cast(id as char(9)) FROM itens        obtido='id' esperado='id'
+  ok    SELECT id+1 AS soma FROM itens               obtido='soma' esperado='soma'
+  ok    SELECT 1 FROM information_schema.tables      obtido='?column?' esperado='?column?'
+  ok    select extversion from pg_extension where extname = 'timescaledb' obtido='extversion' esperado='extversion'
+  ok    valor da linha 1                             disco
+  ok    OIDs de tipo corretos                        id=23 nome=1043 valor=701
+  ok    tabela com indice para o pg_indexes          
+  ok    pg_indexes: indice existente devolve linha   
+  ok    pg_indexes: indice inexistente devolve vazio 
+  ok    cascata do PG conclui (NO ACTION, nao RESTRICT) 
+  ok    cascata apagou o filho A                     obtido='0' esperado='0'
+  ok    cascata apagou o filho B                     obtido='0' esperado='0'
+  ok    recusa quando o apontador sobrevive a cascata aceitou, devia recusar
+  ok    cascata recusada NAO deixou rastro no pai    obtido='2' esperado='2'
+  ok    cascata recusada NAO deixou rastro em A      obtido='1' esperado='1'
+  ok    cascata recusada NAO deixou rastro em B      obtido='2' esperado='2'
+  ok    WHERE + ORDER BY                             placa
+
+== etiquetas do CommandComplete ==
+  ok    INSERT: status de comando                    PGRES_COMMAND_OK
+  ok    INSERT: PQcmdTuples devolve 1                1
+  ok    INSERT: PQcmdStatus tem o verbo              INSERT 0 1
+  ok    UPDATE: PQcmdTuples devolve 1                1
+  ok    DELETE: PQcmdTuples devolve 1                1
+  ok    LOCK TABLE de pg_dump e' aceito              PGRES_COMMAND_OK
+
+== erros ==
+  ok    tabela inexistente vira erro                 PGRES_FATAL_ERROR
+  ok    tabela inexistente e' 42P01, nao erro de sintaxe 42P01
+  ok    coluna inexistente e' 42703                  42703
+  ok    erro de sintaxe segue 42601                  42601
+  ok    conexao viva depois do erro                  PGRES_TUPLES_OK
+  ok    consulta vazia nao derruba                   PGRES_EMPTY_QUERY
+
+== protocolo estendido (Parse/Bind/Execute) ==
+  ok    SELECT com um parametro                      
+  ok    parametro foi aplicado                       2 linhas
+  ok    primeira linha correta                       memoria
+  ok    parametro de texto                           10.5
+  ok    aspa simples no parametro e' escapada        0
+  ok    INSERT com dois parametros                   INSERT 0 1
+  ok    DELETE com parametro                         1
+  ok    parametro NULL nao quebra                    0
+  ok    erro no lote e' reportado                    PGRES_FATAL_ERROR
+  ok    conexao viva depois de erro no lote          PGRES_TUPLES_OK
+
+== pg_catalog ==
+  ok    catalogo de roles para pg_dump               
+  ok    catalogo de extensoes vazio para pg_dump     
+  ok    INSERT pela porta PG dispara o gatilho       
+  ok    coluna derivada foi preenchida pelo gatilho  SCHIP
+  ok    UPDATE pela porta PG dispara o gatilho       
+  ok    coluna derivada acompanhou o UPDATE          SUBSPACE
+  ok    codificacao do banco com o apelido pedido    
+  ok    apelido com AS tambem vale                   
+  ok    sem apelido, o nome e' o da funcao           pg_encoding_to_char
+  ok    contagem de colacao do Zabbix devolve UMA linha count
+  ok    oid do schema public                         
+  ok    nenhuma tabela com colacao propria           
+  ok    pg_proc do pg_dump vence subconsulta pg_namespace 
+  ok    catalogo de linguagens vazio para pg_dump    
+  ok    catalogo de operadores vazio para pg_dump    
+  ok    CTE de dependencias do pg_dump responde vazio 
+  ok    catalogo public para pg_dump                 
+  ok    projecao de rotinas para pg_dump             
+  ok    projecao de relacoes para pg_dump            
+  ok    version() responde                           PostgreSQL 13.0 (schipdb) on x86_64-pc-linux-gnu
+  ok    current_database() e' o da startup           teste
+  ok    \dt lista as tabelas                         itens
+  ok    \d resolve o nome para um OID                3
+  ok    \d lista as colunas pelo OID                 nome
+  ok    heranca responde vazio, nao a lista de tabelas 0 linhas
+  ok    aspas duplas sao identificador               disco
+
+== transacao com outra conexao no mesmo worker ==
+  ok    BEGIN e' aceito com outra conexao aberta     PGRES_COMMAND_OK
+  ok    INSERT dentro da transacao                   PGRES_COMMAND_OK
+  ok    ROLLBACK da transacao e' aceito              PGRES_COMMAND_OK
+  ok    ROLLBACK desfez a linha                      0
+  ok    segunda conexao continua alinhada            
+  ok    BEGIN disputado e' enviado                   
+  ok    o BEGIN estacionado deu UMA resposta         
+  ok    e a resposta foi boa                         PGRES_COMMAND_OK
+  ok    conexao disputada segue alinhada depois      
+  ok    a conexao dona tambem segue alinhada         
+
+== rotinas ==
+  ok    CALL devolve as linhas do corpo              
+  ok    CALL com dois result sets nao derruba        PGRES_TUPLES_OK
+  ok    conexao alinhada depois de dois result sets  
+  ok    corpo LANGUAGE sql e' aceito                 
+  ok    e a funcao LANGUAGE sql roda                 2
+  ok    corpo PL/pgSQL e' aceito no CREATE           
+  ok    CREATE TRIGGER ... EXECUTE FUNCTION e' aceito 
+  ok    INSERT com gatilho PL/pgSQL nao falha        
+  ok    e o corpo PL/pgSQL rodou de verdade          91
+  ok    \df lista as rotinas                         
+  ok    ROLLBACK solto sem recusa continua OK        PGRES_COMMAND_OK
+
+== chave duplicada ==
+  ok    chave duplicada e' 23505                     23505
+  ok    conexao alinhada apos duplicata              
+
+== RETURNING / tipos PostgreSQL comuns ==
+  ok    NOT NULL informa 23502                       ERROR:  null value in column 'n' violates not-null constraint
+
+  ok    NOT NULL informa 23502                       ERROR:  null value in column 'n' violates not-null constraint
+
+  ok    NOT NULL preserva linha no PG                
+  ok    CHECK violado informa 23514                  ERROR:  CHECK constraint 'positive_n' on table 'pg_check' is violated
+
+  ok    catalogo CHECK preserva definicao para pg_dump 
+  ok    CHECK NOT VALID aceita linhas antigas        
+  ok    CHECK convalidated falso                     obtido='f' esperado='f'
+  ok    CHECK catalogo permite agregacao             obtido='1' esperado='1'
+  ok    CHECK catalogo preserva expressao            obtido='n>0' esperado='n>0'
+  ok    VALIDATE recusa linha antiga invalida        ERROR:  CHECK constraint 'delayed_check' on table 'pg_check' is violated
+
+  ok    VALIDATE aceita tabela corrigida             
+  ok    CHECK convalidated verdadeiro                obtido='t' esperado='t'
+  ok    UNION preserva booleanos e OID               
+  ok    INSERT RETURNING colunas                     dez
+  ok    UPDATE RETURNING estrela                     onze
+  ok    DELETE RETURNING imagem antiga               onze
+
+== SELECT sem FROM ==
+  ok    SELECT 1 responde                            
+  ok    coluna sem nome e' ?column?                  ?column?
+  ok    lista de tres itens devolve tres colunas     3 colunas
+  ok    funcao perde os parenteses no rotulo         current_database
+  ok    current_database() e' o banco da startup     teste
+  ok    prefixo pg_catalog. e' aceito                
+  ok    literal com alias e NULL                     
+  ok    SELECT com FROM nao e' interceptado          3 linhas
+  ok    current_setting responde                     130000
+  ok    SHOW concorda com current_setting            130000
+  ok    current_setting de dois argumentos           
+  ok    literal com virgula e com ` as ` dentro      x as y
+
+== ALTER COLUMN DEFAULT ==
+  ok    cria tabela de DEFAULT                       
+  ok    ALTER COLUMN SET DEFAULT literal             
+  ok    ALTER COLUMN SET NOT NULL                    
+  ok    INSERT recebe DEFAULT alterado               
+  ok    DEFAULT literal foi persistido               42
+  ok    SET NOT NULL rejeita NULL                    ERROR:  null value in column 'n' violates not-null constraint
+
+  ok    ALTER COLUMN DROP NOT NULL                   
+  ok    ALTER COLUMN DROP DEFAULT                    
+  ok    INSERT apos DROP DEFAULT                     
+  ok    DROP DEFAULT removeu valor                   1
+  ok    remove tabela de DEFAULT                     
+  ok    cria DEFAULT CURRENT_TIMESTAMP               
+  ok    INSERT aplica DEFAULT dinamico               
+  ok    CURRENT_TIMESTAMP gerou valor                
+  ok    DROP DEFAULT dinamico PostgreSQL             
+  ok    valor explicito apos DROP DEFAULT            
+  ok    comparacao de TIMESTAMP                      
+  ok    remove tabela de DEFAULT dinamico            
+
+== ALTER COLUMN TYPE ==
+  ok    cria tabela para ALTER TYPE                  
+  ok    insere antes de ALTER TYPE                   
+  ok    ALTER COLUMN TYPE                            
+  ok    ALTER TYPE preserva valor                    
+  ok    ALTER SET DATA TYPE                          
+  ok    SET DATA TYPE preserva valor                 
+  ok    ALTER TYPE USING cast da propria coluna      
+  ok    TYPE USING preserva valor                    
+  ok    remove tabela ALTER TYPE                     
+
+== RENAME CONSTRAINT ==
+  ok    cria tabela para RENAME CONSTRAINT           
+  ok    adiciona constraint nomeada                  
+  ok    RENAME CONSTRAINT                            
+  ok    constraint renomeada aceita primeira         
+  ok    constraint renomeada preserva UNIQUE         ERROR:  Duplicate entry for key 'valor'
+
+  ok    DROP usa nome renomeado                      
+  ok    remove tabela RENAME CONSTRAINT              
+
+== INDEX CONCURRENTLY ==
+  ok    cria tabela para INDEX CONCURRENTLY          
+  ok    CREATE INDEX CONCURRENTLY                    
+  ok    DROP INDEX CONCURRENTLY                      
+  ok    remove tabela INDEX CONCURRENTLY             
+
+== GENERATED BY DEFAULT AS IDENTITY ==
+  ok    CREATE SERIAL                                
+  ok    INSERT usa SERIAL                            
+  ok    SERIAL gerou id                              
+  ok    remove tabela SERIAL                         
+  ok    CREATE inline IDENTITY                       
+  ok    IDENTITY ALWAYS e' recusada explicitamente   ERROR:  GENERATED ALWAYS AS IDENTITY ainda nao e' suportado
+
+  ok    IDENTITY opcoes padrao inline                
+  ok    INSERT usa IDENTITY START WITH               
+  ok    IDENTITY START WITH gerou valor pedido       
+  ok    INCREMENT de IDENTITY e' recusado explicitamente ERROR:  IDENTITY suporta apenas INCREMENT BY 1
+
+  ok    INSERT usa IDENTITY inline                   
+  ok    IDENTITY inline gerou id                     
+  ok    CREATE para ALTER IDENTITY                   
+  ok    ALTER ADD IDENTITY                           
+  ok    INSERT usa IDENTITY ALTER                    
+  ok    IDENTITY ALTER gerou id                      
+  ok    CREATE para ALTER IDENTITY START WITH        
+  ok    ALTER ADD IDENTITY START WITH                
+  ok    INSERT usa ALTER IDENTITY START WITH         
+  ok    ALTER IDENTITY START WITH gerou valor pedido 
+  ok    remove tabela IDENTITY START WITH ALTER      
+  ok    ALTER IDENTITY RESTART WITH                  
+  ok    INSERT usa IDENTITY reiniciada               
+  ok    IDENTITY reiniciada gerou valor pedido       
+  ok    ALTER DROP IDENTITY                          
+  ok    DROP IDENTITY deixa zero explicito           
+  ok    DROP IDENTITY nao gera novo id               
+  ok    remove tabela IDENTITY inline                
+  ok    remove tabela IDENTITY ALTER                 
+  ok    cria tabela do dialeto                       
+  ok    carga do dialeto                             
+  ok    cria tabela do DISTINCT ON                   
+  ok    carga do DISTINCT ON                         
+  ok    cria tabela da divisao                       
+  ok    carga da divisao                             
+  ok    cria tabela repetida do JOIN                 
+  ok    cria tabela de ligacao do JOIN               
+  ok    alias indexado em JOIN aninhado              obtido='40' esperado='40'
+  ok    cast :: para inteiro                         obtido='11' esperado='11'
+  ok    cast :: para texto                           obtido='2' esperado='2'
+  ok    cast :: encadeado                            obtido='11' esperado='11'
+  ok    cast :: com tamanho                          obtido='10.5' esperado='10.5'
+  ok    cast :: bool verdadeiro                      obtido='t' esperado='t'
+  ok    cast :: bool falso                           obtido='f' esperado='f'
+  ok    cast :: em WHERE                             obtido='Alfa' esperado='Alfa'
+  ok    cast :: preserva array                       obtido='{7}' esperado='{7}'
+  ok    array construido                             obtido='{1,2,NULL}' esperado='{1,2,NULL}'
+  ok    array contem                                 obtido='t' esperado='t'
+  ok    construtor de linha                          obtido='(1,"a,b",)' esperado='(1,"a,b",)'
+  ok    OIDs arrays, record e JSON                   
+  ok    concatenacao ||                              obtido='Alfa-x' esperado='Alfa-x'
+  ok    concatenacao tripla                          obtido='beta/2' esperado='beta/2'
+  ok    concatenacao em WHERE                        obtido='beta' esperado='beta'
+  ok    ILIKE ignora caixa                           obtido='Alfa' esperado='Alfa'
+  ok    ILIKE com _                                  obtido='GAMA' esperado='GAMA'
+  ok    LIKE minusculo nao pega maiuscula            linhas=0 esperado=0
+  ok    LIKE com a caixa certa pega                  obtido='Alfa' esperado='Alfa'
+  ok    LIKE com _ tambem diferencia                 linhas=0 esperado=0
+  ok    NOT LIKE segue a mesma regra                 obtido='Alfa' esperado='Alfa'
+  ok    NOT ILIKE nega o casamento sem caixa         linhas=0 esperado=0
+  ok    ESCAPE respeita a caixa no LIKE              linhas=0 esperado=0
+  ok    ESCAPE ignora a caixa no ILIKE               obtido='Alfa' esperado='Alfa'
+  ok    LIKE em expressao diferencia                 obtido='f' esperado='f'
+  ok    ILIKE em expressao ignora                    obtido='t' esperado='t'
+  ok    ON CONFLICT DO NOTHING nao afeta             afetadas='0' esperado='0'
+  ok    DO NOTHING preservou a linha                 obtido='Alfa' esperado='Alfa'
+  ok    ON CONFLICT DO UPDATE sem lista              afetadas='1' esperado='1'
+  ok    DO UPDATE trocou o nome                      obtido='BETA2' esperado='BETA2'
+  ok    DO UPDATE trocou o valor                     obtido='77.00' esperado='77.00'
+  ok    ON CONFLICT DO UPDATE com lista              afetadas='1' esperado='1'
+  ok    SET parcial preserva o resto                 obtido='5.25' esperado='5.25'
+  ok    ON CONFLICT ON CONSTRAINT                    afetadas='0' esperado='0'
+  ok    sem conflito insere normalmente              afetadas='1' esperado='1'
+  ok    contagem final                               obtido='4' esperado='4'
+  ok    divisao inteira trunca                       obtido='3' esperado='3'
+  ok    divisao por zero informa 22012               ERROR:  division by zero
+
+  ok    UNION de NULL usa executor SQL               
+  ok    LIMIT zero preserva cabecalho sem linha      
+  ok    IN materializado preserva callback           obtido='t' esperado='t'
+  ok    IN vazio com NULL retorna falso              obtido='f' esperado='f'
+  ok    trunca para zero em negativo                 obtido='-3' esperado='-3'
+  ok    colunas inteiras truncam                     obtido='3' esperado='3'
+  ok    decimal no meio nao trunca                   obtido='3.5' esperado='3.5'
+  ok    modulo inteiro                               obtido='1' esperado='1'
+  ok    DISTINCT ON pega a ultima por grupo          obtido='30' esperado='30'
+  ok    DISTINCT ON reduz a um por grupo             linhas=3 esperado=3
+  ok    a ordem escolhe qual linha sobra             obtido='10' esperado='10'
+  ok    DISTINCT ON sobre expressao calculada        linhas=2 esperado=2
+  ok    DISTINCT ON com duas expressoes              linhas=5 esperado=5
+  ok    DISTINCT comum segue pela linha inteira      linhas=3 esperado=3
+  ok    remove tabela da divisao                     
+  ok    remove tabela do DISTINCT ON                 
+  ok    remove ligacao do JOIN por alias             
+  ok    remove tabela repetida do JOIN               
+  ok    remove tabela do dialeto                     
+
+===== 264 verificacoes, 0 falhas =====
+== log do servidor em build-infix/pgcheck.log ==
+clang -w -O1 -I/home/eurico/projetos/c/include -I/home/eurico/projetos/c/lib/libschipbase/include -I/home/eurico/projetos/c/lib/libschiphttp/include -I/home/eurico/projetos/c/lib/libschipjson/include -Isrc test/joinndb.c -L/schip/lib -Wl,-rpath,'$ORIGIN/../lib/schipmyserver:/schip/lib' -Wl,--start-group -lschipsql -lschip -Wl,--end-group -lschiphttp -lschipjson -lschipbase -lschiptree -lssl -lcrypto -lz -lm -ldl -lpthread -o build-infix/joinndb
+clang -Wall -Wextra -Wno-missing-field-initializers -O0 -g -I/usr/include/mariadb -I/usr/include/mariadb/mysql test/dialeto.c -L/usr/lib/x86_64-linux-gnu/ -lmariadb -o build-infix/dialeto
+test/dialeto.c:397:71: warning: '/*' within block comment [-Wcomment]
+  397 |  * Sondas das formas de ALTER TABLE contadas no `/opt/observium/update/*.sql`
+      |                                                                       ^
+test/dialeto.c:110:13: warning: unused function 't_divergencia' [-Wunused-function]
+  110 | static void     t_divergencia(const char *nome, const char *sql) {
+      |                 ^~~~~~~~~~~~~
+2 warnings generated.
+
+== funcoes de texto ==
+  ok     upper()                       
+  ok     ucase()                       
+  ok     lower()                       
+  ok     lcase()                       
+  ok     length()                      
+  ok     char_length()                 
+  ok     substring()                   
+  ok     substr()                      
+  ok     concat()                      
+  ok     trim()                        
+  ok     replace()                     
+
+== funcoes numericas e de data ==
+  ok     literal em notacao cientifica 
+  ok     abs()                         
+  ok     mod()                         
+  ok     DIV inteiro                   
+  ok     round()                       
+  ok     floor()                       
+  ok     ceil()                        
+  ok     ceiling()                     
+  ok     unix_timestamp() > 0          
+  ok     WHERE com unix_timestamp      
+  ok     SELECT NULL sem FROM          
+  ok     unix_timestamp sem FROM       
+  ok     now() IS NOT NULL             
+
+== condicionais e nulos ==
+  ok     coalesce()                    
+  ok     ifnull()                      
+  ok     if()                          
+  ok     CASE WHEN                     
+  ok     IS NOT NULL                   
+
+== agregacao ==
+  ok     FROM banco.tabela             
+  ok     JOIN banco.tabela             
+  ok     COUNT(coluna)                 
+  ok     agregado AS alias             
+  ok     agregado alias                
+  ok     COUNT(DISTINCT)               
+  ok     COUNT(DISTINCT) qualificado   
+  ok     SUM/AVG                       
+  ok     GROUP BY 2 col                
+  ok     GROUP BY alias expr           
+  ok     HAVING                        
+  ok     ORDER BY agregado alias       
+  ok     GROUP_CONCAT                  
+  ok     GROUP_CONCAT SEPARATOR        
+  ok     GROUP_CONCAT DISTINCT ORDER   
+  ok     agregado + expr               
+  ok     COUNT WHERE falso             
+
+== subconsultas ==
+  ok     IN (subconsulta)              
+  ok     IN aninhado                   
+  ok     NOT IN (sub)                  
+  ok     EXISTS                        
+  ok     EXISTS correlato invertido    
+  ok     IN + NOT EXISTS               
+  ok     NOT EXISTS correlato com JOIN e OR
+  ok     correlata na mesma tabela     
+  ok     correlata recebe NULL de LEFT JOIN
+  ok     escalar no SELECT             
+  ok     subconsulta no FROM           
+  ok     correlacionada                
+
+== juncoes ==
+  ok     INNER JOIN                    
+  ok     LEFT JOIN                     
+  ok     LEFT JOIN + IN externo        
+  ok     RIGHT JOIN                    
+  ok     CROSS JOIN                    
+  ok     self join                     
+  ok     ON com AND                    
+  ok     USING                         
+  ok     3 tabelas LEFT filtrado       
+  ok     JOIN ORDER BY 2 col           
+  ok     JOIN ORDER BY sem tabela      
+  ok     DISTINCT LEFT ORDER 2         
+  ok     JOIN WHERE falso              
+
+== selecao e ordenacao ==
+  ok     alias sem AS                  
+  ok     alias.*                       
+  ok     CAST AS CHAR                  
+  ok     ORDER BY alias                
+  ok     ORDER BY numero               
+  ok     ORDER BY expr                 
+  ok     ORDER BY expr parenteses      
+  ok     ORDER BY 5 colunas            
+  ok     DISTINCT 2 col                
+  ok     expressao no SELECT           
+  ok     literal no SELECT             
+
+== filtros ==
+  ok     LIKE com _                    
+  ok     LIKE ESCAPE                   
+  ok     NOT LIKE                      
+  ok     BETWEEN texto                 
+  ok     IN de textos                  
+  ok     IN numerico indexado repetido 
+  ok     IN numerico grande            
+  ok     IN grande em expressao composta
+  ok     IN enorme em expressao composta
+  ok     IN composto acerta o conjunto 
+  ok     NOT IN composto acerta o conjunto
+  ok     IN composto com repetido e fora de ordem
+  ok     IN composto com um item so'   
+  ok     IN composto com negativo      
+  ok     IN composto de texto usa a reserva
+  ok     NOT IN composto de texto usa a reserva
+  ok     IN composto misto usa a reserva
+  ok     CTE projecao de campo         
+  ok     CTE duas colunas              
+  ok     CTE com estrela               
+  ok     CTE com COUNT(*)              
+  ok     CTE com apelido de coluna     
+  ok     CTE com agregacao dentro      
+  ok     CTE com LIMIT dentro          
+  ok     CTE com WHERE externo         
+  ok     CTE com WHERE externo de igualdade
+  ok     CTE com WHERE externo sobre texto
+  ok     CTE com WHERE externo em coluna fora da projecao
+  ok     CTE com LIMIT externo         
+  ok     CTE com WHERE e LIMIT externos
+  ok     CTE com COUNT(*) e WHERE externo
+  ok     CTE com JOIN dentro           
+  ok     CTE com ORDER BY externo      
+  ok     CTE com GROUP BY externo      
+  ok     cria tabela com UNIQUE composto nulavel
+  ok     povoa com b nulo e b preenchido
+  ok     busca por a com b NULO        
+  ok     busca por a com b preenchido  
+  ok     varios nulos convivem no UNIQUE
+  ok     DELETE por a com b nulo       
+  ok     o DELETE apagou mesmo         
+  ok     apaga a de nulos              
+  ok     DISTINCT com estrela          
+  ok     DISTINCT com estrela e coluna que empata
+  ok     estrela mais coluna de outra tabela
+  ok     coluna antes da estrela       
+  ok     duas estrelas                 
+  ok     estrela mais expressao        
+  ok     tabela derivada em JOIN       
+  ok     derivada em JOIN com terminador
+  ok     aritmetica no ON              
+  ok     aritmetica no ON com terminador
+  ok     tabela derivada em JOIN com filtro
+  ok     CTE em JOIN externo           
+  ok     duas CTEs na mesma consulta   
+  ok     WITH RECURSIVE                
+  ok     USING de duas colunas         
+  ok     USING multiplo                
+  ok     ON entre parenteses           
+  ok     ON com tabela a esquerda invertida
+  ok     hexadecimal em expressao      
+  ok     hexadecimal comparado a coluna
+  ok     anti-join IS NULL filtra      
+  ok     anti-join IS NULL conta       
+  ok     anti-join IS NOT NULL         
+  ok     ALTER base p/ sondas          
+  ok     ALTER CHANGE mantendo o nome  
+  ok     ALTER CHANGE renomeando       
+  ok     ALTER MODIFY COLUMN           
+  ok     ALTER ADD INDEX               
+  ok     ALTER DROP INDEX              
+  ok     ALTER ADD KEY                 
+  ok     ALTER ADD UNIQUE              
+  ok     ALTER DROP COLUMN             
+  ok     ALTER ENGINE                  
+  ok     ALTER CONVERT TO CHARACTER SET
+  ok     ALTER ADD com AFTER           
+  ok     ALTER com duas acoes na mesma instrucao
+  ok     ALTER tres acoes com AFTER    
+  ok     ALTER limpa sondas            
+  ok     FK: tabela pai                
+  ok     FK: limpa filho               
+  ok     FK: cria pai                  
+  ok     FK: cria filho com CASCADE    
+  ok     FK: povoa pai                 
+  ok     FK: povoa filho               
+  ok     FK: apaga o pai 1             
+  ok     FK: ON DELETE CASCADE levou os filhos
+  ok     FK: sobrou so' o filho do pai 2
+  ok     FK: renumera o pai 2          
+  ok     FK: ON UPDATE CASCADE arrastou o filho
+  ok     FK: filho sem pai e' recusado 
+  ok     FK: UPDATE para pai inexistente e' recusado
+  ok     FK: filho com pai NULO passa  
+  ok     FK: limpa o filho nulo        
+  ok     FK: forma composta do mysqldump desliga a checagem
+  ok     FK: com ela desligada, orfa entra
+  ok     FK: limpa a orfa do dump      
+  ok     FK: cria orfa com checagem desligada
+  ok     FK: insere a orfa             
+  ok     FK: religa a checagem         
+  ok     FK: orfa aceita UPDATE de outra coluna
+  ok     FK: orfa recusa mudar a chave para outro invalido
+  ok     FK: orfa aceita ser corrigida 
+  ok     FK: limpa a orfa              
+  ok     FK: SHOW CREATE mostra a constraint
+  ok     FK: SHOW CREATE mostra o alvo 
+  ok     FK: SHOW CREATE mostra a acao 
+  ok     FK: derruba filho             
+  ok     FK: derruba pai               
+  ok     FK: recria o filho sem FK     
+  ok     FK: tabela recriada nao herda constraint
+  ok     FK: limpa a recriada          
+  ok     parenteses                    
+  ok     coluna <> coluna              
+  ok     aritmetica no WHERE           
+  ok     AND bit a bit                 
+
+== conjuntos ==
+  ok     UNION                         
+  ok     UNION ALL                     
+  ok     UNION com ORDER               
+
+== escrita ==
+  ok     INSERT banco.tabela           
+  ok     UPDATE banco.tabela           
+  ok     DELETE banco.tabela           
+  ok     INSERT ... SELECT             
+  ok     ON DUPLICATE KEY              
+  ok     REPLACE INTO                  
+  ok     UPDATE multi-col              
+  ok     UPDATE com alias              
+  ok     UPDATE funcao escalar         
+  ok     DELETE com sub                
+
+== DDL ==
+  ok     CREATE TABLE banco.tabela     
+  ok     ALTER TABLE banco.tabela      
+  ok     CREATE INDEX ON banco.tabela  
+  ok     DROP INDEX ON banco.tabela    
+  ok     DROP TABLE banco.tabela       
+  ok     CREATE TABLE                  
+  ok     DML na tabela criada          
+  ok     ALTER ADD COLUMN              
+  ok     coluna nova visivel           
+  ok     CREATE INDEX                  
+  ok     TRUNCATE                      
+  ok     TRUNCATE esvaziou             
+  ok     DROP TABLE                    
+  ok     CREATE ordem de coluna        
+  ok     CREATE indice antes de reposicionar
+  ok     ADD COLUMN AFTER              
+  ok     AFTER aceita INSERT posicional
+  ok     AFTER coloca coluna no meio   
+  ok     ADD COLUMN FIRST              
+  ok     FIRST preserva chave e ordem  
+  ok     FIRST coloca coluna no inicio 
+  ok     FIRST preserva demais campos  
+  ok     reposicionamento preserva indice
+  ok     MODIFY COLUMN FIRST           
+  ok     MODIFY FIRST aceita INSERT posicional
+  ok     MODIFY FIRST reposiciona      
+  ok     MODIFY preserva indice        
+  ok     CHANGE COLUMN AFTER           
+  ok     CHANGE AFTER aceita INSERT posicional
+  ok     CHANGE AFTER reposiciona e renomeia
+  ok     DROP tabela ordem de coluna   
+  ok     CREATE RENAME COLUMN          
+  ok     RENAME COLUMN PostgreSQL      
+  ok     RENAME preserva dado          
+  ok     RENAME coluna visivel         
+  ok     DROP tabela RENAME            
+  ok     CREATE DROP CONSTRAINT        
+  ok     ADD CONSTRAINT UNIQUE         
+  ok     DROP CONSTRAINT               
+  ok     DROP CONSTRAINT IF EXISTS ausente
+  ok     DROP CONSTRAINT libera duplicata
+  ok     DROP tabela CONSTRAINT        
+  ok     CREATE INDEX IF EXISTS        
+  ok     CREATE INDEX inicial          
+  ok     CREATE INDEX IF NOT EXISTS    
+  ok     DROP INDEX IF EXISTS          
+  ok     DROP INDEX IF EXISTS ausente  
+  ok     DROP tabela INDEX idempotente 
+  ok     CREATE RENAME INDEX           
+  ok     CREATE indice para RENAME     
+  ok     RENAME INDEX                  
+  ok     RENAME INDEX preserva chave   
+  ok     RENAME INDEX mantem UNIQUE    
+  ok     DROP indice renomeado         
+  ok     DROP tabela RENAME INDEX      
+  ok     CREATE coluna idempotente     
+  ok     ADD COLUMN IF NOT EXISTS      
+  ok     ADD COLUMN IF NOT EXISTS repetido
+  ok     ADD COLUMN idempotente preserva
+  ok     DEFAULT da coluna idempotente 
+  ok     DROP COLUMN IF EXISTS         
+  ok     DROP COLUMN IF EXISTS ausente 
+  ok     DROP tabela coluna idempotente
+  ok     CREATE ALTER INDEX idempotente
+  ok     ALTER ADD INDEX IF NOT EXISTS 
+  ok     ALTER ADD INDEX IF NOT EXISTS repetido
+  ok     ALTER DROP INDEX IF EXISTS    
+  ok     ALTER DROP INDEX IF EXISTS ausente
+  ok     DROP tabela ALTER INDEX idempotente
+  ok     CREATE ALTER INDEX USING      
+  ok     ALTER ADD INDEX USING BTREE   
+  ok     ALTER DROP INDEX USING        
+  ok     ALTER ADD UNIQUE INDEX USING BTREE
+  ok     ALTER UNIQUE USING aceita primeira
+  ok     ALTER UNIQUE USING preserva chave
+  ok     ALTER DROP UNIQUE INDEX USING 
+  ok     DROP tabela ALTER INDEX USING 
+  ok     CREATE ALTER ALGORITHM        
+  ok     ALTER com ALGORITHM e LOCK    
+  ok     ALTER ALGORITHM aplicou schema
+  ok     DROP tabela ALTER ALGORITHM   
+  ok     CREATE ALTER AUTO_INCREMENT   
+  ok     INSERT antes de ALTER AUTO_INCREMENT
+  ok     ALTER AUTO_INCREMENT          
+  ok     INSERT apos ALTER AUTO_INCREMENT
+  ok     ALTER AUTO_INCREMENT ajusta proximo id
+  ok     DROP tabela ALTER AUTO_INCREMENT
+  ok     CREATE MODIFY UNSIGNED        
+  ok     MODIFY UNSIGNED               
+  ok     INSERT apos MODIFY UNSIGNED   
+  ok     MODIFY UNSIGNED preserva faixa
+  ok     DROP tabela MODIFY UNSIGNED   
+  ok     CREATE CHANGE UNSIGNED        
+  ok     CHANGE UNSIGNED               
+  ok     INSERT apos CHANGE UNSIGNED   
+  ok     CHANGE UNSIGNED preserva faixa
+  ok     DROP tabela CHANGE UNSIGNED   
+  ok     CREATE CHANGE AUTO_INCREMENT  
+  ok     INSERT antes de CHANGE AUTO_INCREMENT
+  ok     CHANGE renomeia AUTO_INCREMENT
+  ok     INSERT apos CHANGE AUTO_INCREMENT
+  ok     CHANGE AUTO_INCREMENT preserva sequencia
+  ok     CHANGE remove AUTO_INCREMENT  
+  ok     INSERT zero apos remover AUTO_INCREMENT
+  ok     CHANGE remove gerador realmente
+  ok     DROP tabela CHANGE AUTO_INCREMENT
+  ok     CREATE MODIFY AUTO_INCREMENT  
+  ok     INSERT antes de MODIFY AUTO_INCREMENT
+  ok     MODIFY preserva AUTO_INCREMENT
+  ok     INSERT apos MODIFY AUTO_INCREMENT
+  ok     MODIFY preserva sequencia AUTO_INCREMENT
+  ok     MODIFY remove AUTO_INCREMENT  
+  ok     INSERT zero apos MODIFY remover AUTO_INCREMENT
+  ok     MODIFY remove gerador realmente
+  ok     DROP tabela MODIFY AUTO_INCREMENT
+  ok     CREATE segundo AUTO_INCREMENT 
+  ok     MODIFY nao cria segundo AUTO_INCREMENT
+  ok     CHANGE nao cria segundo AUTO_INCREMENT
+  ok     DROP tabela segundo AUTO_INCREMENT
+  ok     CREATE ADD NOT NULL populada  
+  ok     INSERT antes de ADD NOT NULL  
+  ok     ADD NOT NULL sem DEFAULT      
+  ok     ADD NOT NULL materializa zero 
+  ok     DROP tabela ADD NOT NULL      
+  ok     CREATE MODIFY sem DEFAULT     
+  ok     MODIFY omite DEFAULT          
+  ok     INSERT apos MODIFY sem DEFAULT
+  ok     MODIFY remove DEFAULT omitido 
+  ok     DROP tabela MODIFY sem DEFAULT
+  ok     CREATE CHANGE sem DEFAULT     
+  ok     CHANGE omite DEFAULT          
+  ok     INSERT apos CHANGE sem DEFAULT
+  ok     CHANGE remove DEFAULT omitido 
+  ok     DROP tabela CHANGE sem DEFAULT
+  ok     CREATE MODIFY omite NOT NULL  
+  ok     MODIFY omite NOT NULL         
+  ok     MODIFY permite NULL omitido   
+  ok     MODIFY NULL foi materializado 
+  ok     DROP tabela MODIFY omite NOT NULL
+  ok     CREATE CHANGE omite NOT NULL  
+  ok     CHANGE omite NOT NULL         
+  ok     CHANGE permite NULL omitido   
+  ok     CHANGE NULL foi materializado 
+  ok     DROP tabela CHANGE omite NOT NULL
+  ok     CREATE MODIFY omite ON UPDATE 
+  ok     MODIFY omite ON UPDATE        
+  ok     INSERT data explicita apos MODIFY
+  ok     UPDATE apos MODIFY omite ON UPDATE
+  ok     MODIFY remove ON UPDATE omitido
+  ok     DROP tabela MODIFY omite ON UPDATE
+  ok     CREATE CHANGE omite ON UPDATE 
+  ok     CHANGE omite ON UPDATE        
+  ok     INSERT data explicita apos CHANGE
+  ok     UPDATE apos CHANGE omite ON UPDATE
+  ok     CHANGE remove ON UPDATE omitido
+  ok     DROP tabela CHANGE omite ON UPDATE
+  ok     CREATE MODIFY UNIQUE inline   
+  ok     MODIFY UNIQUE inline          
+  ok     MODIFY UNIQUE aceita primeira 
+  ok     MODIFY UNIQUE impede duplicata
+  ok     DROP tabela MODIFY UNIQUE inline
+  ok     CREATE CHANGE PRIMARY inline  
+  ok     CHANGE PRIMARY inline         
+  ok     CHANGE PRIMARY aceita primeira
+  ok     CHANGE PRIMARY impede duplicata
+  ok     DROP tabela CHANGE PRIMARY inline
+  ok     CREATE ADD COLUMN AUTO_INCREMENT
+  ok     ADD COLUMN AUTO_INCREMENT     
+  ok     INSERT apos ADD COLUMN AUTO_INCREMENT
+  ok     ADD COLUMN AUTO_INCREMENT gera id
+  ok     DROP tabela ADD COLUMN AUTO_INCREMENT
+  ok     CREATE ADD COLUMN AUTO_INCREMENT populada
+  ok     INSERT antes de ADD COLUMN AUTO_INCREMENT
+  ok     ADD COLUMN AUTO_INCREMENT populada
+  ok     ADD AUTO_INCREMENT preenche existentes
+  ok     INSERT apos ADD AUTO_INCREMENT populada
+  ok     ADD AUTO_INCREMENT continua sequencia
+  ok     DROP tabela ADD COLUMN AUTO_INCREMENT populada
+  ok     CREATE DROP AUTO_INCREMENT    
+  ok     INSERT antes de DROP AUTO_INCREMENT
+  ok     DROP coluna AUTO_INCREMENT    
+  ok     ADD novamente AUTO_INCREMENT  
+  ok     INSERT apos recriar AUTO_INCREMENT
+  ok     DROP remove sequencia AUTO_INCREMENT
+  ok     DROP tabela DROP AUTO_INCREMENT
+  ok     CREATE ADD COLUMN UNIQUE inline
+  ok     ADD COLUMN UNIQUE inline      
+  ok     UNIQUE inline aceita primeira 
+  ok     UNIQUE inline impede duplicata
+  ok     DROP tabela ADD COLUMN UNIQUE inline
+  ok     CREATE ALTER UNIQUE idempotente
+  ok     ALTER ADD UNIQUE INDEX IF NOT EXISTS
+  ok     ALTER ADD UNIQUE INDEX IF NOT EXISTS repetido
+  ok     UNIQUE idempotente aceita primeira
+  ok     UNIQUE idempotente preserva chave
+  ok     DROP tabela ALTER UNIQUE idempotente
+  ??     GENERATED AS nao finge suporte (MariaDB recusou)
+  ??     CHECK inline nao finge suporte (MariaDB recusou)
+
+== ALTER TABLE de migracao ==
+  ok     CREATE base ALTER             
+  ok     INSERT base ALTER             
+  ok     ADD coluna com DEFAULT        
+  ok     DEFAULT preenche existente    
+  ok     ADD INDEX                     
+  ok     ADD UNIQUE KEY                
+  ok     CHANGE COLUMN renomeia        
+  ok     coluna CHANGE preserva valor externo
+  ok     CHANGE converte INT e troca DEFAULT
+  ok     CHANGE convertido preserva valor
+  ok     CHANGE DEFAULT vale no INSERT 
+  ok     CHANGE DEFAULT aplicado       
+  ok     MODIFY troca DEFAULT          
+  ok     MODIFY DEFAULT vale no INSERT 
+  ok     MODIFY DEFAULT aplicado       
+  ok     DROP INDEX por ALTER          
+  ok     DROP INDEX isolado            
+  ok     DROP COLUMN                   
+  ok     coluna removida nao altera restantes
+  ok     ALTER multiplo ADD+INDEX      
+  ok     ALTER multiplo aplicado       
+  ok     MODIFY AUTO_INCREMENT         
+  ??     AUTO_INCREMENT rebased         (invalido tambem no MariaDB)
+  ok     AUTO_INCREMENT gera proximo   
+  ??     DROP PRIMARY KEY               (invalido tambem no MariaDB)
+  ??     PK removida aceita repeticao   (invalido tambem no MariaDB)
+  ok     UNIQUE sobrevive DROP PRIMARY 
+  ok     DROP ALTER                    
+  ok     CREATE sem PRIMARY            
+  ok     ADD PRIMARY KEY               
+  ok     SHOW INDEX apos ADD PRIMARY   
+  ok     ADD PRIMARY impoe unicidade   
+  ok     ADD PRIMARY rejeita duplicata 
+  ok     DROP PRIMARY adicionada       
+  ok     SHOW INDEX apos DROP PRIMARY  
+  ok     DROP PRIMARY libera duplicata 
+  ok     UNIQUE apos ADD/DROP PRIMARY  
+  ok     DROP tabela ADD/DROP PRIMARY  
+  ok     CREATE indice antes da PRIMARY
+  ok     ADD indice antes da PRIMARY   
+  ok     ADD PRIMARY apos indice       
+  ok     DROP indice antes da PRIMARY  
+  ok     DROP PRIMARY apos deslocar indice
+  ok     PRIMARY removida apos deslocar indice
+  ok     DROP tabela PRIMARY deslocada 
+  ok     CREATE pai FOREIGN KEY        
+  ok     CREATE filha FOREIGN KEY      
+  ok     ADD FOREIGN KEY               
+  ok     DROP FOREIGN KEY              
+  ok     ADD FOREIGN KEY apos DROP     
+  ok     DROP FOREIGN KEY repetida     
+  ok     DROP filha FOREIGN KEY        
+  ok     DROP pai FOREIGN KEY          
+
+== defaults dinamicos ==
+  ok     CREATE DEFAULT CURRENT_TIMESTAMP
+  ok     DROP coluna antes do DEFAULT dinamico
+  ok     ADD COLUMN DEFAULT dinamico   
+  ok     INSERT usa DEFAULT dinamico   
+  ok     DEFAULTs dinamicos nao sao NULL
+  ok     DROP DEFAULT dinamico         
+  ok     DROP DEFAULT aceita valor explicito
+  ok     valor explicito apos DROP DEFAULT
+  ok     DROP DEFAULT removeu o gerador
+  ok     DROP tabela dinamica          
+  ok     CREATE ON UPDATE CURRENT_TIMESTAMP
+  ok     INSERT ON UPDATE              
+  ok     UPDATE aciona CURRENT_TIMESTAMP
+  ok     ON UPDATE mudou timestamp     
+  ok     UPDATE explicito vence ON UPDATE
+  ok     valor explicito preservado    
+  ok     ALTER ADD ON UPDATE           
+  ok     UPDATE aciona ON UPDATE adicionado
+  ok     ON UPDATE adicionado mudou    
+  ok     DROP tabela ON UPDATE         
+
+== decimal exato ==
+  ok     CREATE DECIMAL                
+  ok     INSERT DECIMAL                
+  ok     literal DECIMAL exato         
+  ok     round-trip exato              
+  ok     filtro DECIMAL                
+  ok     unsigned DECIMAL              
+  ok     soma DECIMAL exata            
+  ok     produto DECIMAL exato         
+  ok     modulo DECIMAL exato          
+  ok     SUM DECIMAL exato             
+  ok     MIN DECIMAL exato             
+  ok     SUM DECIMAL em expressao      
+  ok     DROP DECIMAL                  
+
+== triggers ==
+  ok     CREATE BEFORE TRIGGER         
+  ok     CREATE AFTER TRIGGER          
+  ok     INSERT dispara triggers       
+  ok     BEFORE altera NEW             
+  ok     AFTER observa NEW             
+  ok     CREATE IF NOT EXISTS          
+  ok     INSERT apos IF NOT EXISTS     
+  ok     IF NOT EXISTS conserva corpo  
+  ok     CREATE OR REPLACE             
+  ok     INSERT apos OR REPLACE        
+  ok     OR REPLACE troca corpo        
+  ok     DROP TRIGGER                  
+  ok     DROP IF EXISTS ausente        
+  ok     INSERT apos DROP              
+  ok     DROP deixa de executar        
+
+===============================================
+ 506 de 506 aceitos (100%)
+ faltam 0   divergem 0   (5 casos invalidos, ignorados)
+===============================================
+clang -w -O1 -I/home/eurico/projetos/c/include -I/home/eurico/projetos/c/lib/libschipbase/include -I/home/eurico/projetos/c/lib/libschiphttp/include -I/home/eurico/projetos/c/lib/libschipjson/include -Isrc test/transtest.c -L/schip/lib -Wl,-rpath,'$ORIGIN/../lib/schipmyserver:/schip/lib' -Wl,--start-group -lschipsql -lschip -Wl,--end-group -lschiphttp -lschipjson -lschipbase -lschiptree -lssl -lcrypto -lz -lm -ldl -lpthread -o build-infix/transtest
+
+-- base --
+  ok    SELECT * FROM users                                      2 usuarios de partida
+
+-- rollback de INSERT --
+  ok    SELECT * FROM users                                      3 dentro da transacao
+  ok    SELECT * FROM users                                      voltou a 2 apos rollback
+  ok    SELECT * FROM users WHERE username = 'temp'              'temp' sumiu
+
+-- rollback de UPDATE --
+  ok    SELECT * FROM users WHERE username = 'mudado'            alterado na transacao
+  ok    SELECT * FROM users WHERE username = 'mudado'            alteracao desfeita
+  ok    SELECT * FROM users WHERE username = 'Admin'             valor original de volta
+
+-- rollback de DELETE --
+  ok    SELECT * FROM users                                      1 dentro da transacao
+  ok    SELECT * FROM users                                      voltou a 2
+  ok    SELECT * FROM users WHERE username = 'guest'             'guest' regravado
+
+-- rollback de varias operacoes juntas --
+  ok    SELECT * FROM users                                      3 dentro da transacao
+  ok    SELECT * FROM users                                      tudo desfeito
+  ok    SELECT * FROM users WHERE username = 'Admin'             update desfeito
+  ok    SELECT * FROM users WHERE username = 'guest'             delete desfeito
+
+-- commit mantem --
+  ok    SELECT * FROM users WHERE username = 'fica'              sobreviveu ao commit
+
+-- fora de transacao nada muda --
+  ok    SELECT * FROM users WHERE username = 'solto'             gravou sem transacao
+
+-- rollback de tabela com Pt/Lt --
+  ok    lista inicial tem 1 nota                                
+  ok    lista inclui filho inserido na transacao                
+  ok    SELECT * FROM nota                                       insercao Pt desfeita
+  ok    lista voltou ao ponteiro original                       
+  ok    lista sem filho durante delete                          
+  ok    SELECT * FROM nota                                       delete Pt desfeito
+  ok    lista restaurada apos delete                            
+
+===== 43 verificacoes, 0 falhas =====
+WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.
+pg_dump: nome, schema, curinga, exclusao, nome citado, ausencia e restauracao SQL/custom NOT VALID OK

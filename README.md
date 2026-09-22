@@ -268,7 +268,7 @@ Big-endian resolve inteiro **sem** sinal; com sinal e em ponto flutuante não,
 porque o bit mais alto inverte o sentido. Resultado: qualquer coluna com sinal
 ou `double` ordenava errado no índice — negativos acima de todo positivo.
 
-`Tkey_encode()` ([dbflat.c](../lib/libschip/src/dbflat.c)) faz três passos:
+`Tkey_encode()` ([dbflat.c](https://github.com/euricoschmidt/libschip/blob/main/src/dbflat.c)) faz três passos:
 
 | Passo | Efeito |
 |---|---|
