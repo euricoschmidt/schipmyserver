@@ -25,7 +25,7 @@ STRICT e PostgreSQL recusam NULL explícito com os códigos próprios.
 A regressão SQL passou em `make dmlcheck` (98 verificações) e foi repetida
 com o compat15 instalado no subspace. O fluxo real do Observium e a topologia
 abaixo não foram revalidados nesta etapa. Ver
-[auditoria de compatibilidade](../test/compat_audit.md).
+[auditoria de compatibilidade](references/7585e95a-compat_audit.md).
 
 ## Topologia implantada
 
@@ -89,51 +89,10 @@ As validações mínimas depois de qualquer atualização são:
 make createdbcheck       # atualmente 202 verificações
 make sqlcheck
 make observiumquerycheck # 133 formas de consulta, autocontido
-```
-
-O artefato a testar em servidor é sempre o `.deb` gerado por `make deb`; copiar
-somente o binário deixa bibliotecas e ABI fora de sincronia.
-
-## Correção de integridade de 2026-08-23
-
-Foi observado no dashboard que sensores e status sem dispositivo (`device_id=0`)
-inflavam os totais. A causa concreta foi a perda da unicidade de `sensor_id` e
-`status_id` no schema importado. O Observium faz atualizações em lote por
-`INSERT ... AS mvalues ON DUPLICATE KEY UPDATE`; sem uma chave única, cada
-atualização era inserida como uma linha parcial e recebia os defaults, incluindo
-`device_id=0`.
-
-Com o cron pausado, foi criado o snapshot
-`data.pre-20260823-dashboard-repair`, removidas 915 linhas parciais de
-`sensors` e 636 de `status`, e criadas as chaves únicas
-`schip_repair_sensor_id` e `schip_repair_status_id`. Em seguida, o cron foi
-reativado. A versão instalada em produção é `0.3.20`.
-
-O host **subspace** roda o Zabbix sobre o SchipMyServer desde 2026-08-29: o
-esquema foi reimportado do MariaDB (451 MB, 207 tabelas, 275 chaves
-estrangeiras) em 46 segundos, sem erro, com as 275 constraints registradas no
-catálogo e a integridade referencial **imposta**. Inventário de órfãos: uma
-única constraint com 4 linhas, surgidas em operação e não na carga.
-
-Há ainda duas proteções relevantes na libschip:
-
-1. quando a escrita de uma inserção nova perde uma chave `UNIQUE`,
-   `Tdb_write()` devolve o slot físico à lista livre — reduzir apenas `count`
-   deixava uma imagem rejeitada disponível para reaparecer;
-2. a iteração sequencial consulta a lista de slots livres também para o formato
-   `Binary` (exceto `Raw`), onde não existe recid embutido para rejeitá-los.
-
-Após a limpeza, foi executado o mesmo UPSERT parcial que o poller usa contra um
-sensor e um status reais; ambos atualizaram a linha existente e
-`COUNT(*) WHERE device_id=0` permaneceu `0`. Os contadores ativos voltaram a
-coincidir com a produção: 37 devices, 260 sensors e 106 statuses.
-
-## Como verificar o painel sem confundir cache com dados
-
-O Observium de origem continua com cron ativo. Portanto um `F5` não exige que
-dois painéis tenham valores idênticos no mesmo instante: polling e discovery
-ocorrem em momentos diferentes. Compare consultas, não apenas a tela:
-
+```sh
+make examples
+make check
+# Instruções completas em INSTALL.md.
 ```sql
 SELECT COUNT(*) FROM sensors WHERE sensor_deleted = 0;
 SELECT COUNT(*) FROM status  WHERE status_deleted = 0;

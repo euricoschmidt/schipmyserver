@@ -35,7 +35,7 @@ make -j4 deb OBJ_DIR=build-0.3.89 SCHIP_LIB="$PWD/build-0.3.89-sdk/lib" SCHIP_BI
 ```
 
 As bibliotecas usadas na entrega estão preservadas em `build-0.3.89-sdk/lib`,
-fora de `/tmp`. O pacote inclui bibliotecas privadas em `/usr/lib/schipmyserver`.
+fora de `/tmp`. O pacote inclui bibliotecas privadas em `/usr/lib/schip`.
 
 ## Conteúdo e estado
 
@@ -53,9 +53,9 @@ fora de `/tmp`. O pacote inclui bibliotecas privadas em `/usr/lib/schipmyserver`
 
 Na compilação nova da versão 0.3.89, repetidos e aprovados: 788 SQL, 282
 PostgreSQL, 39 TIME SQL e 28 TIME binários. Evidências:
-[SQL/TIME](implementacao-mariadb-2026-09-10/release0389-tests.log),
-[PostgreSQL](implementacao-mariadb-2026-09-10/release0389-pg.log) e
-[geração do pacote](implementacao-mariadb-2026-09-10/release0389-build.log).
+SQL/TIME (referência interna),
+PostgreSQL (referência interna) e
+geração do pacote (referência interna).
 O `.deb` normal 0.3.89 não foi instalado nesta entrega; a validação instalada
 anterior foi feita no pacote isolado compat.24, conforme os resultados abaixo.
 
@@ -83,7 +83,7 @@ limites físicos/estruturais; esta versão não torna todas as estruturas ilimit
 
 ## Continuidade e evidências
 
-- [Memória de transferência](../memory.md).
+- Memória de transferência (referência interna).
 - [Implementação acumulada](implementacao-compatibilidade-mariadb.md).
 - [TIME: escopo, testes e limitações](time-compatibilidade.md).
 - [Limites dinâmicos anteriores](limites-dinamicos-2026-09-09.md).

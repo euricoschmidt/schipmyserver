@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -41,13 +43,13 @@ nenhum dado/configuração foi alterado.
   explícito encontrada no ensaio anterior não é o problema desta tabela.
 - Em 36 amostras ao longo de 176,16 s, cinco workers acumularam entre 155,65
   e 161,42 s de CPU cada. Os outros três acumularam entre 3,48 e 3,76 s.
-  [Resumo](benchmarks/2026-09-09-observium-loop/summary.json).
+  Resumo (referência interna).
 - PROCESSLIST chegou a mostrar consultas com 189 s; esse tempo inclui espera
   e não deve ser interpretado como CPU exclusiva daquela consulta.
-- As pilhas dos workers [1700946](benchmarks/2026-09-09-observium-loop/stack-1700946.txt)
-  e [1700948](benchmarks/2026-09-09-observium-loop/stack-1700948.txt) mostraram
+- As pilhas dos workers 1700946 (referência interna)
+  e 1700948 (referência interna) mostraram
   `sql_ex_eval → sql_collect_recids → sql_exec_delete → Srv_sql_run`.
-  Outra amostra do [1700943](benchmarks/2026-09-09-observium-loop/stack-1700943.txt)
+  Outra amostra do 1700943 (referência interna)
   encontrou espera normal em `epoll_wait`.
 - Os logs registram repetidamente DELETE de `vlans_fdb` recusado porque
   o cliente encerrou a conexão durante a instrução. Também há erros sobre
@@ -65,8 +67,8 @@ sintéticos de oito dígitos:
 | 911 | 8.198 | ALL, sem índice | ALL, sem índice |
 | 1.000 | 8.999 | ALL, sem índice | ALL, sem índice |
 
-[Planos na produção 0.3.86](benchmarks/2026-09-09-observium-loop/in-plans.jsonl)
-e [planos no binário anterior isolado](benchmarks/2026-09-09-observium-loop/baseline-plans.jsonl).
+Planos na produção 0.3.86 (referência interna)
+e planos no binário anterior isolado (referência interna).
 O limiar em número de IDs varia com a quantidade de dígitos e a representação;
 911 não é um limite universal de elementos.
 

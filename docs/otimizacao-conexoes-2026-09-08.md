@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -130,7 +132,7 @@ escritas**, sem perda de incremento, linha ausente ou escrita recusada.
 O resultado com um worker foi preservado. Com vários workers houve melhora
 nas medianas, mas também variabilidade: oito workers/dois clientes variaram
 de 10913 a 33203 escritas/s. Não se deve prometer esse ganho para toda carga.
-O [resumo bruto](benchmarks/2026-09-08-queue-optimized/summary.txt) inclui
+O resumo bruto (referência interna) inclui
 intervalos e CPU por 1000 escritas.
 
 ## Compatibilidade e limites
@@ -152,8 +154,8 @@ assim como SCRAM e a regressão nova executada no pacote instalado isoladamente.
 
 **Ressalva reproduzida:** `pgdumpselectcheck` falha porque `pg_dump` termina
 com sinal 11, tanto no executável anterior quanto no final, localmente e no
-subspace com as mesmas bibliotecas. Os [logs do anterior](benchmarks/2026-09-08-queue-optimized/pgdumpselect-baseline.log)
-e [do final](benchmarks/2026-09-08-queue-optimized/pgdumpselect-final.log) estão
+subspace com as mesmas bibliotecas. Os logs do anterior (referência interna)
+e do final (referência interna) estão
 preservados. Portanto, a validação não é descrita como “todas as suítes verdes”.
 
 - A execução SQL continua síncrona. Consulta cara e I/O de arquivo lento ainda
@@ -187,15 +189,15 @@ os modos `connections`, `capacity`, `write-long` e `slow-reader`;
 distribuição das sessões. Executar as baterias sequencialmente, não em paralelo
 na mesma máquina. Os clientes C `concurrency` e `idlefan` devem estar junto dos
 scripts. `QUEUE_RESULTS` permite escolher o JSONL de saída.
-O [gerador do pacote isolado](benchmarks/2026-09-08-queue-optimized/package-isolated.py)
+O gerador do pacote isolado (referência interna)
 recebe executável, diretório das bibliotecas e caminho do `.deb` como argumentos;
 não instala serviço nem substitui arquivos da produção.
 
-Resultados: [JSONL final](benchmarks/2026-09-08-queue-optimized/results.jsonl),
-[regressão no pacote](benchmarks/2026-09-08-queue-optimized/regression.log),
-[diagnóstico anterior de paralelismo](benchmarks/2026-09-08-queue-optimized/baseline-parallel.jsonl)
-e [hashes do servidor e bibliotecas](benchmarks/2026-09-08-queue-optimized/server-hashes.txt).
-Os [veredictos das suítes e hashes dos scripts](benchmarks/2026-09-08-queue-optimized/validation.json)
+Resultados: JSONL final (referência interna),
+regressão no pacote (referência interna),
+diagnóstico anterior de paralelismo (referência interna)
+e hashes do servidor e bibliotecas (referência interna).
+Os veredictos das suítes e hashes dos scripts (referência interna)
 completam o registro.
 Executável final: `ed30465a3684e618131e04cee138ea49aacdba138dbcca50e44cb264c0acb867`.
 Pacote de validação: `build/schipmyserver-queue-bench_0.3.85+queue3_amd64.deb`,

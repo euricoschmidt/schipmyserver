@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 # Auditoria de desempenho no `root@subspace` — 2026-09-22
 
 ## Escopo

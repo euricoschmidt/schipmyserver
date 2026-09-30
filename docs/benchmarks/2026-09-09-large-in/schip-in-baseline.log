@@ -1,3 +1,0 @@
-{"root": "/var/tmp/schip-in-bench-ji6pogoa", "server": "/usr/sbin/schipmyserverd", "baseline": true}
-{"action": "SELECT", "rows": 2700000, "ids": 1000, "sql_bytes": 9066, "wall_s": 6.073106776922941, "cpu_s": 6.08, "verified": true}
-large IN benchmark: passed

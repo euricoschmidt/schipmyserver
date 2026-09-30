@@ -24,7 +24,7 @@ zabbix_pg hosts=424, schipay.conta=51) e observium (devices=38, ports=1876,
 `/var/lib/schipmyserver.v1-<versão>-20260910` nos dois hosts para rollback.
 Backup do binário anterior em `/root/schipmyserver-<versão>-backup-20260910.tar.gz`.
 A barreira de instalação da seção abaixo ("Correção de distribuição
-pendente") continua pendente — ver `/home/eurico/projetos/c/memory.md`.
+pendente") continua pendente — ver a árvore privada de desenvolvimento.
 
 ---
 

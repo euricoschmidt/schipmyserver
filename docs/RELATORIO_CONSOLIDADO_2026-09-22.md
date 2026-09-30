@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricoalvesschmidt@gmail.com>
   Documentacao proprietaria e confidencial.
@@ -81,6 +83,14 @@ conformidade `mssqlcheck`.
 - [`DIALETO_POSTGRES.md`](DIALETO_POSTGRES.md): referência PostgreSQL/libpq.
 - [`MANUAL.md`](MANUAL.md): operação e administração.
 - [`atualizacao-0.5.5.md`](atualizacao-0.5.5.md): mudanças da versão 0.5.5.
+- [`atualizacao-0.5.7.md`](atualizacao-0.5.7.md): mudanças da versão 0.5.7
+  (desempenho e conformidade dos três dialetos).
+- [`parecer-desempenho-2026-09-22.md`](parecer-desempenho-2026-09-22.md):
+  auditoria de desempenho que originou a 0.5.7.
+- [`verificacao-mssql-2026-09-23.md`](verificacao-mssql-2026-09-23.md),
+  [`verificacao-postgres-2026-09-23.md`](verificacao-postgres-2026-09-23.md),
+  [`verificacao-mysql-2026-09-23.md`](verificacao-mysql-2026-09-23.md):
+  conformidade de cada dialeto contra especificação e motor de referência real.
 
 Números históricos que não tenham comando, data, host e configuração de
 durabilidade identificados devem ser tratados como histórico, não como

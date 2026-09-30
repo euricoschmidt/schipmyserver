@@ -9,7 +9,7 @@
 **Atualização de 2026-09-06:** compat15 instalado no subspace. pgcheck passou
 264 verificações locais; PREPARE e exportação/restauração foram repetidos
 com o pacote instalado. Os marcos e números antigos abaixo são históricos;
-o estado consolidado está na [auditoria](../test/compat_audit.md).
+o estado consolidado está na [auditoria](references/7585e95a-compat_audit.md).
 
 Clientes validados: `psql`/libpq e o pgjdbc
 (o driver do DBeaver) conectam por SCRAM-SHA-256, consultam pelo protocolo
@@ -1629,6 +1629,12 @@ comentário explicando o problema. **Faltava no caminho de sondagem** — o que 
 para a linha faltar. O `sql_find_key()` passou a **preferir** um índice
 completo — `item_discovery.itemid` tem o UNIQUE do Zabbix (incompleto) e o
 índice da própria FK (completo), então a sondagem continua indexada.
+
+> **Superado em 0.5.10-1~uniquenull1 (27/09/2026).** A guarda deixava o UNIQUE
+> anulável sempre fora do plano. No GLPI, 55 de 161 UNIQUE estavam nessa
+> situação, e um ranking do dashboard passou de 16 s. Agora esse índice é uma
+> árvore com recid (`Tkey.unico`), a linha NULL entra, e a unicidade é
+> conferida na escrita (`Tkey_put`). `sql_key_indexa_tudo()` não existe mais.
 
 #### O rastro que isso deixou
 

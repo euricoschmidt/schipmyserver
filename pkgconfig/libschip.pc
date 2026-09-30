@@ -1,0 +1,11 @@
+prefix=/usr
+libdir=${prefix}/lib/schip
+includedir=${prefix}/include/schip
+
+Name: libschip
+Description: Biblioteca libschip
+Version: 0.5.15+schip1
+Requires: libschipbase, libschiptree
+Libs: -L${libdir} -Wl,-rpath,${libdir} -lschipsql -lschip -lcrypto -lm -ldl -pthread
+Libs.private: -lcrypto -lm -ldl -pthread
+Cflags: -I${includedir}

@@ -16,13 +16,13 @@ comandos estão em cada seção. Onde houver limite, ele está escrito como limi
 não como detalhe.
 
 **Estado em 2026-09-06 — compat15:** pacote instalado e verificado no subspace.
-A [auditoria atual](../test/compat_audit.md) reúne a evolução, as suítes,
+A [auditoria atual](references/7585e95a-compat_audit.md) reúne a evolução, as suítes,
 as exceções e as pendências; as contagens antigas deste manual são históricas.
 Compatibilidade SQL total ainda não está concluída.
 
 > **Sobre licença.** Não há uma linha de código do MariaDB aqui. O protocolo é
 > especificação pública, reimplementada do zero. Por isso não existe o conflito
-> entre a licença Apache-2.0 da SchipDB e a GPLv2 do servidor MariaDB, que
+> entre a licença proprietária da SchipDB e a GPLv2 do servidor MariaDB, que
 > apareceria se isto fosse um *storage engine* plugado no `mysqld`.
 
 ---
@@ -141,23 +141,27 @@ worker (ver `SCHIPMY_LOCK_WAIT` na seção de transações).
 
 ## 2. Instalação e execução
 
-```bash
-cd ~/projetos/c/schipmyserver
-make release          # compila
-make install          # instala em /schip/bin/schipmyserverd
+```sh
+make examples
+make check
+# Instruções completas em INSTALL.md.
 ```
 
 ### Pacote Debian e serviço systemd
 
-Em Debian/Ubuntu, o alvo abaixo gera um pacote autocontido em `build/`. Ele
-inclui o daemon e as bibliotecas Schip privadas, portanto não depende de uma
-instalação prévia em `/schip` na máquina de destino.
+Em Debian/Ubuntu, o pacote do daemon depende das bibliotecas Schip separadas.
+O empacotador gera o conjunto em `../build/debs`, verificando dependências e
+ABIs. O APT instala as bibliotecas em `/usr/lib/schip` e o daemon em `/usr/sbin`.
 
-```bash
-make deb DEB_VERSION=0.1.17
-sudo apt install ./build/schipmyserver_0.1.17_amd64.deb
-sudo systemctl status schipmyserverd
+```sh
+./install.sh
+make examples
+make check
+# Instruções completas em INSTALL.md.
 ```
+
+No repositório público, use os pacotes de `debs/` com
+`./install.sh`. Não é necessário acessar as fontes privadas.
 
 O serviço inicia como o usuário sem privilégios `schipmyserver`, escuta na
 porta **3316** e no socket Unix
@@ -926,7 +930,7 @@ SCHIP_DBROOT=/var/lib/schipmyserver dbschip-admin -d zabbix -o restore -i zabbix
 O arquivo é autodescrito (schema no cabeçalho, `recid` por registro, blob
 incluso) e o destino pode ter schema diferente da origem — o casamento é pelo
 nome da coluna. Formato e limites em
-[libschip/manual/BACKUP.md](libschip-manual/BACKUP.md).
+[libschip/manual/BACKUP.md](references/9dc9c8a1-BACKUP.md).
 
 > O restore **não tem transação**: uma queda no meio deixa a carga pela
 > metade. Restaure para um `SCHIP_DBROOT` novo e troque o diretório depois.
@@ -1389,7 +1393,7 @@ O que precisou existir:
   zone`, `double precision`, `boolean` com `DEFAULT true`.
 - **Tipos comuns de aplicação**: `JSONB` e arrays (`tipo[]`) são aceitos como
   texto longo para round-trip. Operadores e funções implementados nos lotes
-  posteriores têm seu escopo registrado na [auditoria](../test/compat_audit.md).
+  posteriores têm seu escopo registrado na [auditoria](references/7585e95a-compat_audit.md).
 
 Verificado por `make pgdumpcheck`, sobre saída **literal** de um `pg_dump`
 guardada em `test/pgdump.sql`.
@@ -2131,9 +2135,16 @@ em vez do conteúdo acima do prefixo inline de 64 bytes.
 
 ## 14. Referência rápida
 
+```sh
+./install.sh
+make examples
+make check
+# Instruções completas em INSTALL.md.
+```
+
+Com os pacotes instalados, os comandos abaixo usam o daemon disponível no sistema:
+
 ```bash
-# construir e instalar
-make release && make install
 
 # subir
 schipmyserverd -p 3306 -s segredo -d meubanco -w 8

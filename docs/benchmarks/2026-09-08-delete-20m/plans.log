@@ -1,4 +1,0 @@
-implicit id >= 1 AND id < 1001 [['1', 'SIMPLE', 'implicit', 'ALL', None, None, '0', 'Using where']]
-implicit id BETWEEN 1 AND 1000 [['1', 'SIMPLE', 'implicit', 'ALL', None, None, '0', 'Using where']]
-explicit id >= 1 AND id < 1001 [['1', 'SIMPLE', 'explicit', 'range', 'id', 'id', '0', 'Using where']]
-explicit id BETWEEN 1 AND 1000 [['1', 'SIMPLE', 'explicit', 'range', 'id', 'id', '0', 'Using where']]

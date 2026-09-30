@@ -47,7 +47,7 @@ CFLAGS ?= -O2 -Wall -Wextra
 EXEMPLOS = 01-conectar 02-crud 03-consultas 04-transacao 05-prepared
 
 # O LD_LIBRARY_PATH e' consultado ANTES do RUNPATH gravado nos binarios
-# (/schip/lib), entao o pacote roda sem instalar nada e sem root.
+# (/usr/lib/schip), entao o pacote roda sem instalar nada e sem root.
 EXEC_ENV = LD_LIBRARY_PATH=$(abspath $(PKG)/lib):$$LD_LIBRARY_PATH
 
 .PHONY: all run servidor banco clean clean-db check
@@ -66,18 +66,8 @@ banco: clean-db
 
 # Sobe o servidor, roda os exemplos na ordem, derruba. O trap garante que o
 # servidor morra tambem quando um exemplo falha ou voce interrompe com Ctrl-C.
-run: all banco
-	@cd $(RAIZ) && $(EXEC_ENV) SCHIP_DBROOT=$$PWD \
-	    $(abspath $(PKG)/bin/schipmyserverd) -p $(PORTA) -s $(SENHA) -d $(BANCO) & \
-	 srv=$$!; trap 'kill $$srv 2>/dev/null; wait $$srv 2>/dev/null' EXIT INT TERM; \
-	 sleep 1; \
-	 for e in $(EXEMPLOS); do \
-	   echo ""; \
-	   echo "############################################################"; \
-	   echo "# ./$$e"; \
-	   echo "############################################################"; \
-	   SMY_PORT=$(PORTA) SMY_PASS=$(SENHA) SMY_DB=$(BANCO) ./$$e || exit 1; \
-	 done
+run:
+	@cd $(PKG) && python3 kit.py check
 
 check: run
 	@echo ""; echo "OK: todos os exemplos compilaram e rodaram."

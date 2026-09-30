@@ -27,7 +27,7 @@ No MariaDB, arredondar um valor originalmente válido acima do máximo represent
 - O comparador usa o contador de avisos do resultado atual: consultas constantes podem deixar uma lista antiga visível em SHOW WARNINGS. Compara também código 1292 e nível Note/Warning.
 - O executável `timecodec` e o comparador integram o pacote isolado de regressão. Os testes reais são executados com as bibliotecas instaladas pelo `.deb`.
 
-Resultado da etapa no pacote **compat.22**: 7.063 verificações locais e no executável instalado, sem falhas; 162 comparações com MariaDB 11.8.6, sem diferenças de texto ou diagnóstico. A mesma suíte local passou com AddressSanitizer e UndefinedBehaviorSanitizer. [Log do pacote instalado](implementacao-mariadb-2026-09-10/time-compat22.log) e [log dos sanitizadores](implementacao-mariadb-2026-09-10/time-sanitizers.log).
+Resultado da etapa no pacote **compat.22**: 7.063 verificações locais e no executável instalado, sem falhas; 162 comparações com MariaDB 11.8.6, sem diferenças de texto ou diagnóstico. A mesma suíte local passou com AddressSanitizer e UndefinedBehaviorSanitizer. Log do pacote instalado (referência interna) e log dos sanitizadores (referência interna).
 
 ## Integração SQL — compat.23 e compat.24
 
@@ -43,9 +43,9 @@ Regressão específica: `make timewirecheck`, usando PyMySQL, psql, libmariadb e
 
 Compat.24 acrescenta preservação da fração na coerção numérica (`TIME + 0`, com representação HHMMSS), SUM e rejeição explícita de TIME inválido em atribuições de triggers. A regressão específica contém 39 verificações SQL e 28 binárias. A suíte SQL geral passou 788 verificações; a suíte PostgreSQL passou 282. Não houve mudança no layout físico entre compat.23 e compat.24.
 
-No `.deb` compat.24 instalado no subspace, passaram os 39 casos SQL e 28 binários, além de 43 casos de identificadores/integridade, 17 JSON/defaults, 13 de catálogo de triggers e 17 prepared statements existentes. A matriz com MariaDB manteve 279 MATCH e 59 SAME_ERROR_CODE em 358 casos; permanecem 20 casos em outras categorias, inclusive oito SETUP_GAP. [Log instalado](implementacao-mariadb-2026-09-10/time-compat24.log) e [resultados completos da matriz](implementacao-mariadb-2026-09-10/compat24-resultados.json).
+No `.deb` compat.24 instalado no subspace, passaram os 39 casos SQL e 28 binários, além de 43 casos de identificadores/integridade, 17 JSON/defaults, 13 de catálogo de triggers e 17 prepared statements existentes. A matriz com MariaDB manteve 279 MATCH e 59 SAME_ERROR_CODE em 358 casos; permanecem 20 casos em outras categorias, inclusive oito SETUP_GAP. Log instalado (referência interna) e resultados completos da matriz (referência interna).
 
-Evidências: [regressões locais](implementacao-mariadb-2026-09-10/time-compat24-local.log), [PostgreSQL](implementacao-mariadb-2026-09-10/time-compat24-pg.log), [versões e SHA-256 do pacote instalado](implementacao-mariadb-2026-09-10/time-compat24-package.log), [instalação limpa GLPI](implementacao-mariadb-2026-09-10/glpi-compat23-install.log), [diferenças completas do esquema](implementacao-mariadb-2026-09-10/glpi-compat23-schema.log) e [reabertura com compat.24](implementacao-mariadb-2026-09-10/glpi-compat24-check.log). O pacote de produção permanece em 0.3.88.
+Evidências: regressões locais (referência interna), PostgreSQL (referência interna), versões e SHA-256 do pacote instalado (referência interna), instalação limpa GLPI (referência interna), diferenças completas do esquema (referência interna) e reabertura com compat.24 (referência interna). O pacote de produção permanece em 0.3.88.
 
 ## Continuidade 2026-09-10 (item 3 do cronograma pós-0.3.89)
 

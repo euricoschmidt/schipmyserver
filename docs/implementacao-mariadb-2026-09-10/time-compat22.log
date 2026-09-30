@@ -1,5 +1,0 @@
-schipmyserver	0.3.88
-schipmyserver-compat-regression	0.3.88+compat.22
-TIME codec: 7063 checks, 0 failures
-MariaDB reference: 11.8.6-MariaDB-0+deb13u1 from Debian
-TIME codec/MariaDB: 162 comparisons, 0 differences

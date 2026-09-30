@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -51,8 +53,8 @@ As mudanças estão em `src/pgmeta.c`; não alteram o laço de conexões nem TLS
   17.11, usando `.deb` instalado isoladamente e as bibliotecas privadas da
   produção. O processo retornou zero.
 
-[Log local](benchmarks/2026-09-08-pgdump-fixed/local-validation.log) e
-[log do pacote no subspace](benchmarks/2026-09-08-pgdump-fixed/subspace-validation.log).
+Log local (referência interna) e
+log do pacote no subspace (referência interna).
 
 Pacote de validação:
 `build/schipmyserver-pgdump-bench_0.3.85+pgdump1_amd64.deb`, instalado somente

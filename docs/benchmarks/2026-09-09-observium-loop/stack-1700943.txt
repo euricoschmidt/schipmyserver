@@ -1,5 +1,0 @@
-#0  0x00007fd462bab687 in ?? () from target:/lib/x86_64-linux-gnu/libc.so.6
-#1  0x00007fd462bab6ad in ?? () from target:/lib/x86_64-linux-gnu/libc.so.6
-#2  0x00007fd462c2caad in epoll_wait () from target:/lib/x86_64-linux-gnu/libc.so.6
-#3  0x0000555e11f7afc7 in Srv_worker_epoll ()
-#4  0x0000555e11f7a5ea in main ()

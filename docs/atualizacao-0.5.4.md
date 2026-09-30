@@ -10,7 +10,7 @@ vinculos, JOIN, acoes referenciais, rollback e `fk-build`.
 
 Instalado por dpkg em `root@observium` e `root@subspace`, preservando a
 configuracao. Servicos ativos apos a manutencao. As bibliotecas carregadas
-pelo servico ficam em `/usr/lib/schipmyserver`.
+pelo servico ficam em `/usr/lib/schip`.
 
 ## Bancos
 

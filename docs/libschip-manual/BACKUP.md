@@ -136,7 +136,7 @@ Para FKs SQL, o restore desativa os vínculos anteriores e chama
 `Tdb_fkeys_linkbuild()` após carregar os registros. As declarações do catálogo
 são preservadas; os slots e gerações dos arquivos agrupados são reconstruídos
 no destino, não copiados como posições físicas. Uma FK órfã impede a
-reconstrução válida e deve ser investigada. Ver [FOREIGN_KEYS.md](FOREIGN_KEYS.md).
+reconstrução válida e deve ser investigada. Ver FOREIGN_KEYS.md (referência interna).
 
 ### Blob
 
@@ -258,10 +258,10 @@ há truncamento.
 
 ## Veja também
 
-- [DATASET.md](DATASET.md) — o dataset C, os flags e os `DEFAULT`
-- [LINKS_E_BLOBS.md](LINKS_E_BLOBS.md) — `Pt`, `Lt`, `.lkn` e blobs
-- [MANUTENCAO.md](MANUTENCAO.md) — os demais comandos do `dbschip-admin`
-- [ARQUIVOS_E_INDICES.md](ARQUIVOS_E_INDICES.md) — flat-file, `recid` e a
+- DATASET.md (referência interna) — o dataset C, os flags e os `DEFAULT`
+- LINKS_E_BLOBS.md (referência interna) — `Pt`, `Lt`, `.lkn` e blobs
+- MANUTENCAO.md (referência interna) — os demais comandos do `dbschip-admin`
+- ARQUIVOS_E_INDICES.md (referência interna) — flat-file, `recid` e a
   free-list de deletados
 
 ---

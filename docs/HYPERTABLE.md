@@ -99,7 +99,7 @@ si (`compression_status`, `compress_older`) é outra funcionalidade inteira —
 Já existe precedente exato: as chaves estrangeiras moram num TSV em
 `<banco>/sets/fkey`, lido e aplicado por
 `Tdb_fkeypath` / `Tdb_fkeys_each` / `Tdb_fkeys_apply`
-([dbschip.c:3323](https://github.com/euricoschmidt/libschip/blob/main/src/dbschip.c#L3323) em diante).
+(dbschip.c:3323 (referência interna) em diante).
 
 **Copie essa forma** para `<banco>/sets/hypertable`, uma linha por
 hypertable: `tabela`, `coluna`, `intervalo`, `criado_em`. É texto, é
@@ -120,10 +120,10 @@ O chunk é uma tabela SchipDB **normal**, com o mesmo esquema e os mesmos
 
 | caminho | função | arquivo |
 |---|---|---|
-| resolução do nome | `Tdb_filebyname` | [dbschip.c:1399](https://github.com/euricoschmidt/libschip/blob/main/src/dbschip.c#L1399) |
-| INSERT | `sql_exec_insert` | [dbsql.c:12219](https://github.com/euricoschmidt/libschip/blob/main/src/dbsql.c#L12219) |
-| SELECT | `sql_exec_select` | [dbsql.c:8382](https://github.com/euricoschmidt/libschip/blob/main/src/dbsql.c#L8382) |
-| UPDATE/DELETE | `sql_collect_recids` | [dbsql.c:12455](https://github.com/euricoschmidt/libschip/blob/main/src/dbsql.c#L12455) |
+| resolução do nome | `Tdb_filebyname` | dbschip.c:1399 (referência interna) |
+| INSERT | `sql_exec_insert` | dbsql.c:12219 (referência interna) |
+| SELECT | `sql_exec_select` | dbsql.c:8382 (referência interna) |
+| UPDATE/DELETE | `sql_collect_recids` | dbsql.c:12455 (referência interna) |
 
 **O INSERT é o caminho fácil**: calcule a janela a partir do valor da coluna
 de tempo, abra (ou crie) o chunk, e escreva nele. É uma troca de `p->from`
@@ -141,7 +141,7 @@ forma for exata):
 
 - `pg_extension` passa a devolver `timescaledb` com uma `extversion` ≥ `2.0`
   — hoje devolve vazio de propósito, em
-  [pgmeta.c:1530](https://github.com/euricoschmidt/schipmyserver/blob/main/src/pgmeta.c#L1530). **Isto é uma afirmação sobre o que
+  pgmeta.c:1530 (referência interna). **Isto é uma afirmação sobre o que
   o motor faz; só ligue quando o hypertable funcionar de verdade.**
 - `create_hypertable(...)` como função de `SELECT`, devolvendo a tupla que o
   Timescale devolve (`hypertable_id`, `schema_name`, `table_name`, `created`).
@@ -154,7 +154,7 @@ forma for exata):
 
 ### 4.1 `p->from` é UM `Tfile *`, em toda parte
 
-O plano de consulta ([dbsql.c:5551](https://github.com/euricoschmidt/libschip/blob/main/src/dbsql.c#L5551),
+O plano de consulta (dbsql.c:5551 (referência interna),
 `p->from=Tdb_filebyname(db,p->from_name)`) carrega **um** ponteiro de tabela,
 e o executor inteiro — projeção, WHERE, JOIN, GROUP BY, ORDER BY — assume
 isso. Transformar `p->from` num conjunto de chunks toca o planejador todo.
@@ -165,7 +165,7 @@ isso. Transformar `p->from` num conjunto de chunks toca o planejador todo.
 > escolha os chunks pela faixa do `WHERE` sobre a coluna de tempo, e rode o
 > plano uma vez por chunk, somando resultados — a mesma forma que o
 > `SCAN_INDEX_IN` já usa para rodar uma varredura por valor da lista
-> (`scan_rounds` em [dbsql.c:8440](https://github.com/euricoschmidt/libschip/blob/main/src/dbsql.c#L8440)).
+> (`scan_rounds` em dbsql.c:8440 (referência interna)).
 
 Isso funciona direto para `COUNT`/`SUM` e para varredura simples. **Quebra
 para `ORDER BY … LIMIT` atravessando chunks e para agregação com `GROUP BY`
@@ -192,10 +192,10 @@ funciona, e escreva um teste que insira em dois chunks e desfaça.
 ### 4.4 Orçamento de tabelas
 
 `Tdb_max_tables` = **16384** por banco
-([dbschip.h:134](https://github.com/euricoschmidt/libschip/blob/main/include/dbschip.h#L134)). Oito tabelas × 365 chunks
+(dbschip.h:134 (referência interna)). Oito tabelas × 365 chunks
 diários = 2 920 chunks/ano. Cabe, mas não é folgado se alguém guardar dois
 anos, e cada chunk aberto custa descritor. `Srv_dbtable_max` = 32
-([schipmyserverd.c:107](https://github.com/euricoschmidt/schipmyserver/blob/main/src/schipmyserverd.c#L107)) é o teto de **bancos**
+(schipmyserverd.c:107 (referência interna)) é o teto de **bancos**
 abertos por worker, não de tabelas — não confunda. Meça o custo de abrir 300
 chunks numa consulta de faixa larga antes de prometer retenção longa.
 
@@ -253,7 +253,7 @@ Escritas do jeito que foram aprendidas, com o defeito que as gerou:
 
 > Quero implementar **hypertable** (particionamento por tempo, no conceito do
 > TimescaleDB) na SchipDB com o schipmyserver, em
-> `/home/eurico/projetos/c/schipmyserver` e `/home/eurico/projetos/c/lib/libschip`.
+> a árvore privada de desenvolvimento e a árvore privada de desenvolvimento.
 >
 > Leia primeiro, nesta ordem: o `MEMORY.md` do projeto,
 > `schipmyserver/docs/HYPERTABLE.md` (o levantamento completo — pontos de

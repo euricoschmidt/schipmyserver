@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -21,11 +23,11 @@ SQL ou divergência nas verificações. A base final contém 20 milhões de linh
 | Deleção sobreposta, 4 × 2 | 5.000.000 | 0 | 5,50 | 5,48 |
 | Reinserção, 4 × 2 | 20.000.000 | 20.000.000 | 45,81 | 40,67 |
 
-[Resultados estruturados](benchmarks/2026-09-08-delete-20m/results.jsonl) e
-[log completo](benchmarks/2026-09-08-delete-20m/schip-delete-indexed-20m.log).
+Resultados estruturados (referência interna) e
+log completo (referência interna).
 O roteiro curto de 100 mil linhas também passou com os dois predicados,
-antes da explicitação de NOT NULL: [limites separados](benchmarks/2026-09-08-delete-20m/smoke.log)
-e [BETWEEN](benchmarks/2026-09-08-delete-20m/smoke-between.log).
+antes da explicitação de NOT NULL: limites separados (referência interna)
+e BETWEEN (referência interna).
 
 Base final preservada no subspace em `/var/tmp/schip-delete-icgwd3qn` (2,0 GiB
 reportados por `du -sh`, incluindo logs). A instância isolada foi encerrada.
@@ -102,17 +104,17 @@ A primeira execução usou `BIGINT PRIMARY KEY` sem NOT NULL explícito e
 passou pela verificação em 71,96 s de carga e 66,10 s de CPU. A etapa seguinte
 de DELETE mostrou CPU elevada sem alcançar o primeiro marco de progresso de
 250 mil registros por cliente. Essa execução foi interrompida deliberadamente;
-o erro de conexão no fim do [log](benchmarks/2026-09-08-delete-20m/bounds-interrupted.log)
+o erro de conexão no fim do log (referência interna)
 é consequência do encerramento da instância de teste, não um crash espontâneo.
 A base foi preservada em `/var/tmp/schip-delete-9d4fpjfb` no subspace.
 
 A segunda execução manteve a chave implícita e trocou o predicado por BETWEEN.
 A carga de 20 milhões passou pela conferência (68,72 s de carga, 61,72 s CPU),
 mas o DELETE continuou lento e também foi interrompido deliberadamente.
-[Log](benchmarks/2026-09-08-delete-20m/implicit-pk-between-interrupted.log);
+Log (referência interna);
 base preservada em `/var/tmp/schip-delete-dmgyx08_`.
 
-[EXPLAIN em tabelas com a mesma definição](benchmarks/2026-09-08-delete-20m/plans.log)
+EXPLAIN em tabelas com a mesma definição (referência interna)
 confirmou **ALL** para os dois
 predicados quando NOT NULL não é explícito, e **range / índice id** quando é.
 Uma amostra de GDB durante a deleção encontrou o worker em

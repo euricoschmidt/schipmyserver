@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -31,9 +33,9 @@ percentis nem médias de várias repetições. CPU foi medida em `/proc/PID/stat
 com resolução de 10 ms; o zero registrado no caso de mil IDs está abaixo dessa
 resolução. A carga e as verificações posteriores não entram nos tempos.
 
-[Referência 0.3.86](benchmarks/2026-09-09-large-in/schip-in-baseline.log),
-[medição corrigida](benchmarks/2026-09-09-large-in/schip-in-fixed-final.log) e
-[regressão no pacote instalado](benchmarks/2026-09-09-large-in/schip-in-regression-final.log).
+Referência 0.3.86 (referência interna),
+medição corrigida (referência interna) e
+regressão no pacote instalado (referência interna).
 
 ## Implementação
 
@@ -70,7 +72,7 @@ Confere o conjunto completo de sobreviventes e o conteúdo das linhas.
 
 Também passaram 784 verificações SQL, 264 PostgreSQL, 506 casos válidos de
 dialeto, 43 de transações e a suíte pg_dump com restauração SQL/custom.
-[Log final local](benchmarks/2026-09-09-large-in/local-validation.log).
+Log final local (referência interna).
 
 Para repetir a medição grande com o pacote instalado em uma base isolada:
 
@@ -91,7 +93,7 @@ de FDB: COUNT passou de 2.664.746 para 4.032. Nenhuma deleção manual foi
 executada na produção. `CHECK TABLE vlans_fdb` retornou OK. Na janela inicial,
 não apareceram novos erros de DELETE; os oito workers somaram 100,84 s de CPU
 em 236,66 s de observação e voltaram à espera normal.
-[Resumo dessa janela](benchmarks/2026-09-09-large-in/observium-first-cycle.json).
+Resumo dessa janela (referência interna).
 Esse resumo identifica a primeira compilação instalada; a compilação final
 inclui o refinamento de compatibilidade para texto e repetiu toda a validação.
 O volume de dados mudou com a limpeza: não comparar essa janela como um
@@ -102,9 +104,9 @@ somando os oito workers (2,62–4,36 s por worker), com retorno à espera normal
 O PROCESSLIST ainda chegou a mostrar 52 s, portanto não se afirma latência
 baixa para todas as consultas/esperas. Não houve novas recusas SQL na janela
 consultada, e `SELECT 1` e `CHECK TABLE vlans_fdb` passaram novamente.
-[Coleta final](benchmarks/2026-09-09-large-in/observium-final-cycle.json),
-[planos finais](benchmarks/2026-09-09-large-in/observium-plans-final.jsonl) e
-[verificação da implantação](benchmarks/2026-09-09-large-in/deployment-final.json).
+Coleta final (referência interna),
+planos finais (referência interna) e
+verificação da implantação (referência interna).
 
 Pacote final: `build-infix/schipmyserver_0.3.87_amd64.deb`.
 SHA-256 do pacote:
@@ -117,7 +119,7 @@ preservada em `/root/schipmyserver-before-0.3.87.7hlazrxx`.
 Esses backups não contêm os bancos.
 
 Após a limpeza dos registros pelo coletor, foi aplicada a
-[compactação de vlans_fdb](https://github.com/euricoschmidt/schipmyserver/blob/main/docs/compactacao-vlans-fdb-2026-09-09.md): arquivos
+[compactação de vlans_fdb](compactacao-vlans-fdb-2026-09-09.md): arquivos
 ativos reduzidos de 570,14 MiB para 25,09 MiB, com preservação integral dos
 4.052 registros e backup físico do banco inteiro anterior à manutenção.
 

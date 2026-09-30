@@ -1,0 +1,134 @@
+# Configurar o APT e instalar pacotes Schip
+
+Repositório: **https://deb.schip.com.br**. Os pacotes disponíveis são para
+**Debian 13 (trixie), arquitetura amd64**. Não use esta fonte em outra versão
+do Debian, no Ubuntu ou em outra arquitetura.
+
+Os exemplos usam `sudo`. Se já estiver como **root**, execute os mesmos comandos
+sem `sudo`; não é necessário instalar sudo para isso.
+
+## 1. Conferir o sistema
+
+```sh
+cat /etc/os-release
+dpkg --print-architecture
+```
+
+Confira `ID=debian`, `VERSION_CODENAME=trixie` e arquitetura `amd64`.
+
+## 2. Configurar o repositório uma vez
+
+```sh
+sudo apt update
+sudo apt install ca-certificates curl
+curl -fsSLo /tmp/schip-apt-setup.sh https://deb.schip.com.br/setup.sh
+sudo sh /tmp/schip-apt-setup.sh
+```
+
+O script verifica o sistema, baixa a chave pública, confere seu checksum e cria:
+
+- `/etc/apt/keyrings/schip-archive-keyring.asc`: chave de assinatura dos pacotes.
+- `/etc/apt/sources.list.d/schip.sources`: configuração da fonte APT.
+
+Depois executa `apt-get update`. Ele não instala aplicações. Pode ser executado
+novamente para restaurar a configuração da fonte e da chave.
+
+Confira se o APT encontrou os pacotes:
+
+```sh
+apt-cache policy schipmyserver
+```
+
+A saída deve mostrar uma versão candidata e a origem `https://deb.schip.com.br`.
+
+## 3. Instalar
+
+```sh
+sudo apt install schipmyserver
+```
+
+Troque o nome pelo programa desejado. Exemplos: `trader-schip`, `schippay`,
+`schipay-preview`, `vaiterbolo`, `schip-mcpserver` e `jvelha3d`.
+`schippay` e `schipay-preview` são pacotes distintos; escolha o produto desejado.
+O APT baixa e instala as bibliotecas necessárias automaticamente.
+Não é necessário baixar cada `.deb` ou instalar pacotes `-dev` para executar.
+
+## 4. Atualizar
+
+```sh
+sudo apt update
+sudo apt install --only-upgrade schipmyserver
+```
+
+Isso atualiza o programa já instalado e resolve suas dependências. Repita com
+o nome de outro programa para atualizá-lo. Para atualizar o sistema inteiro,
+revise a lista apresentada por `sudo apt upgrade` antes de confirmar.
+As aplicações podem reiniciar seus serviços durante a instalação; programe
+a atualização para um horário em que essa interrupção seja aceitável.
+
+### Quando vários serviços usam os mesmos bancos
+
+Se o instalador do schipmyserver listar processos usando bancos em
+`/var/lib/schipmyserver`, anote quais serviços estão ativos, pare todos os
+consumidores listados e `schipmyserverd`, e faça backup dos bancos parados.
+Repita `sudo apt install schipmyserver`. Após sucesso, inicie o servidor e os
+consumidores anteriormente ativos. Em caso de erro, investigue antes de reabri-los.
+
+As bibliotecas podem já ter sido desempacotadas antes do bloqueio: processos
+antigos precisam reiniciar para carregar o mesmo motor atualizado. A repetição
+do comando configura também os pacotes pendentes. Não contorne essa proteção
+com `SCHIPMY_ALLOW_SHARED_ENGINE=1`. Confira ao final `sudo dpkg --audit`
+(saída vazia indica ausência de pendências) e o estado dos serviços com `systemctl`.
+
+## Desenvolvimento
+
+Para compilar programas que usam o motor de banco:
+
+```sh
+sudo apt install build-essential pkg-config libschip-dev
+```
+
+Os pacotes `-dev` trazem headers e dependências de desenvolvimento. As bibliotecas
+ficam em `/usr/lib/schip`; os headers, em `/usr/include/schip`.
+Consulte o README do projeto para exemplos e bibliotecas específicas.
+
+## Configuração manual (alternativa ao script)
+
+Após instalar `curl` e `ca-certificates`, execute:
+
+```sh
+curl -fsSLo /tmp/schip-archive-keyring.asc https://deb.schip.com.br/schip-archive-keyring.asc
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo install -m 0644 /tmp/schip-archive-keyring.asc /etc/apt/keyrings/schip-archive-keyring.asc
+sudo tee /etc/apt/sources.list.d/schip.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://deb.schip.com.br
+Suites: trixie
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/schip-archive-keyring.asc
+EOF
+sudo apt update
+```
+
+Se tiver GnuPG instalado, confira a chave com
+`gpg --show-keys --with-fingerprint /etc/apt/keyrings/schip-archive-keyring.asc`.
+A impressão digital é `E5D6D296F1DC1DC41FC854060BD84F82256E033E`.
+A opção `Signed-By` limita essa chave à fonte Schip.
+
+## Problemas comuns
+
+- **Pacote não encontrado ou sem versão candidata:** confira sistema e
+  arquitetura, execute a configuração acima e verifique os erros de `apt update`.
+- **Erro de assinatura ou chave ausente:** execute novamente o script de
+  configuração. Não desative a verificação de assinatura.
+- **Erro de HTTPS:** confira data/hora do sistema e instalação de `ca-certificates`.
+- **Fonte duplicada ou conflito em Signed-By:** mantenha uma única configuração
+  para `deb.schip.com.br`, em `schip.sources`; remova somente entradas duplicadas
+  desse repositório em outros arquivos de `/etc/apt/sources.list.d/` ou `sources.list`.
+- **Bibliotecas de desenvolvimento instaladas sem necessidade:** para novas
+  instalações use APT pelo nome do programa ou `./install.sh` do kit. A opção
+  `./install.sh --dev` é destinada a quem vai compilar.
+
+As revisões `.rDATAHORA` identificam as publicações. Consulte
+[versions.json](https://deb.schip.com.br/versions.json) para as versões disponíveis.

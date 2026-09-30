@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -95,7 +97,7 @@ formato persistido nesta alteração.
 As estruturas públicas `Tsql_result` e o callback de escrita de variável
 mudaram: consumidores da libschip precisam recompilar. O servidor foi
 recompilado após `make clean`. A validação remota usa um `.deb` separado em
-`/usr/lib/schipmyserver/dynamic-limits-regression`, com Valgrind nos testes
+`/usr/lib/schip/dynamic-limits-regression`, com Valgrind nos testes
 de memória e sessões e autenticação também com dois workers.
 
 Resultados finais: 365 verificações de estruturas/FKs, 20.022 de consultas,

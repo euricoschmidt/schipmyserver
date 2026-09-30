@@ -1,3 +1,0 @@
-{"version": "0.3.85", "count": 910, "list_bytes": 8189, "plan": [["1", "SIMPLE", "vlans_fdb", "range", "fdb_id", "fdb_id", "0", "Using where"]]}
-{"version": "0.3.85", "count": 911, "list_bytes": 8198, "plan": [["1", "SIMPLE", "vlans_fdb", "ALL", null, null, "0", null]]}
-{"version": "0.3.85", "count": 1000, "list_bytes": 8999, "plan": [["1", "SIMPLE", "vlans_fdb", "ALL", null, null, "0", null]]}

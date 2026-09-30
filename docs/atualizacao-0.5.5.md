@@ -2,7 +2,7 @@
 
 Pacote `schipmyserver_0.5.5_amd64.deb` instalado por dpkg em Observium e
 Subspace. Configuracoes preservadas, servicos ativos e bibliotecas do pacote
-em `/usr/lib/schipmyserver`. Migracao executada com o servico parado.
+em `/usr/lib/schip`. Migracao executada com o servico parado.
 
 O formato de Foreign Keys agora usa no maximo dois arquivos por tabela:
 `.fk.s.lkn` e `.fk.m.lkn`, com slots fixos de 16 bytes e

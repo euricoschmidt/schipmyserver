@@ -1,0 +1,15 @@
+{
+  "project": "schipmyserver",
+  "version": "0.5.15+schip1",
+  "kind": "schipmyserver",
+  "architecture": "amd64",
+  "packages": {
+    "libschip": "0.5.15+schip1",
+    "libschip-dev": "0.5.15+schip1",
+    "libschipbase": "0.5.15+schip1",
+    "libschipbase-dev": "0.5.15+schip1",
+    "libschiptree": "1.0.0+schip1",
+    "libschiptree-dev": "1.0.0+schip1",
+    "schipmyserver": "0.5.15+schip1"
+  }
+}

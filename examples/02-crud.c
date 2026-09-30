@@ -28,9 +28,9 @@ int	main(void) {
 	MYSQL	*m = loja_open();
 
 	/* Do zero, para o exemplo poder rodar duas vezes seguidas. */
-	loja_exec(m, "DELETE FROM pedido   WHERE recid > 0");
-	loja_exec(m, "DELETE FROM cliente  WHERE recid > 0");
-	loja_exec(m, "DELETE FROM vendedor WHERE recid > 0");
+	loja_exec(m, "DELETE FROM pedido   WHERE pedidoid > 0");
+	loja_exec(m, "DELETE FROM cliente  WHERE clienteid > 0");
+	loja_exec(m, "DELETE FROM vendedor WHERE vendedorid > 0");
 
 	loja_titulo("INSERT, e o recid gerado volta");
 	loja_exec(m, "INSERT INTO vendedor (cnpj,nome,cidade,comissao) "

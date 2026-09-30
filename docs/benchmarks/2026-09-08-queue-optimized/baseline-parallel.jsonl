@@ -1,4 +1,0 @@
-{"kind": "parallel", "label": "parallel-w1-c8", "workers": 1, "clients": 8, "wall_s": 9.08693624008447, "server_cpu_s": 8.99, "placement": [8], "worker_cpu": [8.99]}
-{"kind": "parallel", "label": "parallel-w1-c32", "workers": 1, "clients": 32, "wall_s": 36.50607591867447, "server_cpu_s": 36.13, "placement": [32], "worker_cpu": [36.13]}
-{"kind": "parallel", "label": "parallel-w8-c8", "workers": 8, "clients": 8, "wall_s": 2.3376668388955295, "server_cpu_s": 9.23, "placement": [2, 2, 0, 0, 0, 2, 0, 2], "worker_cpu": [2.3, 2.31, 0.0, 0.0, 0.0, 2.31, 0.0, 2.31]}
-{"kind": "parallel", "label": "parallel-w8-c32", "workers": 8, "clients": 32, "wall_s": 12.734758301172405, "server_cpu_s": 36.81, "placement": [5, 6, 0, 0, 1, 0, 9, 11], "worker_cpu": [5.76, 6.94, 0.0, 0.0, 1.15, 0.0, 10.32, 12.64]}

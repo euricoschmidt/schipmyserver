@@ -1,3 +1,5 @@
+> Registro técnico histórico. Para instalar e desenvolver com a versão deste kit, consulte [INSTALL.md](../INSTALL.md).
+
 <!--
   Copyright (c) 1988 Eurico Schmidt <euricosalvesschmidt@gmail.com>
   Todos os direitos reservados. All rights reserved.
@@ -14,11 +16,11 @@ cargas. Nenhuma otimização do daemon foi aplicada durante a medição.
 
 - Executável do `.deb`: `/usr/sbin/schipmyserverd`, SHA-256
   `d99a7daf8369d1dd09e6c6e613403b1e62745851aa6e53fdac0117e7403cb163`.
-- Bibliotecas privadas instaladas em `/usr/lib/schipmyserver`; `dpkg -V
+- Bibliotecas privadas instaladas em `/usr/lib/schip`; `dpkg -V
   schipmyserver` sem divergências. O executável local coincide com o instalado,
   mas a `libschip.so` do pacote local de mesma versão difere da instalada.
   Estes resultados caracterizam **o conjunto instalado**, cujos
-  [hashes foram preservados](benchmarks/2026-09-08-queue/library-hashes.txt).
+  hashes foram preservados (referência interna).
 - Linux `6.12.100+deb13-amd64`, Intel Core i7-9700, oito núcleos/CPUs online,
   aproximadamente 64 GB de RAM.
   Host com serviços de produção ativos; não é uma máquina exclusivamente dedicada
@@ -39,9 +41,9 @@ cargas. Nenhuma otimização do daemon foi aplicada durante a medição.
   Os extremos e cada amostra permanecem nos dados brutos.
 
 Foram concluídos **119 cenários distintos**, incluindo 66 execuções do teste C.
-Os [dados brutos](benchmarks/2026-09-08-queue/results.jsonl) contêm 135 registros:
+Os dados brutos (referência interna) contêm 135 registros:
 incluem pilotos substituídos por repetições corrigidas. O
-[resumo](benchmarks/2026-09-08-queue/summary.txt) considera a última conclusão de
+resumo (referência interna) considera a última conclusão de
 cada identificador, conforme `test/queue_summary.py`.
 
 ## Sessões abertas

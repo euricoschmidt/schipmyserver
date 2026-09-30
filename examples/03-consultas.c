@@ -31,8 +31,8 @@ int	main(void) {
 	loja_show(m,
 		"SELECT v.nome AS vendedor, c.nome AS cliente, p.valor "
 		"  FROM pedido p "
-		"  JOIN cliente c ON p.clienteid = c.recid "
-		"  JOIN vendedor v ON c.vendedorid = v.recid "
+		"  JOIN cliente c ON p.clienteid = c.clienteid "
+		"  JOIN vendedor v ON c.vendedorid = v.vendedorid "
 		" ORDER BY p.valor DESC");
 
 	loja_titulo("a ordem do FROM nao decide o plano");
@@ -44,15 +44,15 @@ int	main(void) {
 	 * linhas erradas nao e' ganho.
 	 */
 	loja_show(m, "SELECT c.nome, p.numero FROM pedido p, cliente c "
-		     "WHERE p.clienteid = c.recid AND c.recid = 1");
+		     "WHERE p.clienteid = c.clienteid AND c.clienteid = 1");
 	loja_show(m, "SELECT c.nome, p.numero FROM cliente c, pedido p "
-		     "WHERE p.clienteid = c.recid AND c.recid = 1");
+		     "WHERE p.clienteid = c.clienteid AND c.clienteid = 1");
 
 	loja_titulo("LEFT JOIN: o que nao tem par vira NULL");
 	/* NULL aqui e' NULL de verdade: row[i] == NULL no cliente, nao "". */
 	loja_show(m,
 		"SELECT v.nome AS vendedor, c.nome AS cliente "
-		"  FROM vendedor v LEFT JOIN cliente c ON c.vendedorid = v.recid "
+		"  FROM vendedor v LEFT JOIN cliente c ON c.vendedorid = v.vendedorid "
 		" ORDER BY v.nome");
 
 	loja_titulo("agregacao e agrupamento");
@@ -84,7 +84,7 @@ int	main(void) {
 	 */
 	loja_show(m,
 		"SELECT c.cidade, count(*) pedidos, sum(p.valor) total "
-		"  FROM pedido p JOIN cliente c ON p.clienteid = c.recid "
+		"  FROM pedido p JOIN cliente c ON p.clienteid = c.clienteid "
 		" GROUP BY c.cidade ORDER BY total DESC");
 
 	loja_titulo("expressoes e funcoes escalares");
@@ -102,7 +102,7 @@ int	main(void) {
 	loja_show(m, "SELECT numero, valor FROM pedido ORDER BY numero LIMIT 2 OFFSET 1");
 	loja_show(m,
 		"SELECT nome FROM cliente "
-		" WHERE recid IN (SELECT clienteid FROM pedido WHERE valor > 200)");
+		" WHERE clienteid IN (SELECT clienteid FROM pedido WHERE valor > 200)");
 
 	loja_titulo("LIKE, BETWEEN, IS NOT NULL");
 	loja_show(m, "SELECT nome FROM cliente WHERE nome LIKE '%do%'");
