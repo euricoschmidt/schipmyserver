@@ -6,10 +6,10 @@ Depends: libc6 (>= 2.39), libschipbase (>= 0.5.15+schip1), libschipbase-abi-2, l
 Breaks: trader-schip (<< 2.5.1+schip1), schippay (<< 1.2.0+schip1), vaiterbolo (<< 1.1.0+schip1)
 Provides: libschip-abi-3
 Filename: ./libschip_0.5.15+schip1_amd64.deb
-Size: 229696
-MD5sum: a8152883a0878fdaf757c30128e33ab5
-SHA1: 2a26dab10e70736588f0cfd55cfc9fcb8320f447
-SHA256: e4bd993eda79dae33c7f661ac389eed05890e4b2ffc6015c3dd40e56ef547165
+Size: 229596
+MD5sum: 9a8da7f54d63e5ed865e50dfcecdb482
+SHA1: 699d5c89af275f1cf6156954673915cbd4e3e9a3
+SHA256: 89dbdb6d9b923c374dac5ecd657c87e6090031affc404739b37808041c1951cb
 Section: libs
 Priority: optional
 Description: Biblioteca compartilhada libschip do ambiente Schip
@@ -20,10 +20,10 @@ Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Depends: libcrypt-dev, libschip (= 0.5.15+schip1), libschipbase-dev, libschiptree-dev
 Filename: ./libschip-dev_0.5.15+schip1_amd64.deb
-Size: 685292
-MD5sum: e715cce9122b005453bdbd9389d53071
-SHA1: 81dc142952cae83c3045af958d42b5a961d346e8
-SHA256: 0011958ccc2e76ce9fa875eed6b254c7137fc647cdff3897d80ba01624030986
+Size: 684928
+MD5sum: b56e86602145dbcac70960ea7905d8e2
+SHA1: b5b97d4398dd3f68710d56c6a00635096376fdf2
+SHA256: 225bf9202b8d5db56985b7415b75ea62beaf4aae35739229546268c5c0e2cfb5
 Section: libs
 Priority: optional
 Description: Headers e bibliotecas estaticas de libschip
@@ -37,10 +37,10 @@ Conflicts: libschip-base
 Replaces: libschip-base
 Provides: libschipbase-abi-2, libschip-base (= 0.5.15+schip1), libschip-base-abi-2
 Filename: ./libschipbase_0.5.15+schip1_amd64.deb
-Size: 43508
-MD5sum: 6630b8b7b5eab5393d11eace97e318b8
-SHA1: 9df6128c86ca7f5a5045679cccab5c6259b86264
-SHA256: b8cdbff91616c2678d039d4f8acdd19a7431d340480f3ca602899ac21831d95f
+Size: 45392
+MD5sum: 32f5ce5f9fb1de5a1a051b01fdebb8fa
+SHA1: 49aacc27e1b82a006319954e10a26a22b3283c7a
+SHA256: 67b22ed3e5afd4a817f9e5a64651614325f57307827feff87dd27379ee8c39d5
 Section: libs
 Priority: optional
 Description: Biblioteca compartilhada libschipbase do ambiente Schip
@@ -51,10 +51,10 @@ Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Depends: libc6-dev, libschipbase (= 0.5.15+schip1), libssl-dev, zlib1g-dev
 Filename: ./libschipbase-dev_0.5.15+schip1_amd64.deb
-Size: 60192
-MD5sum: a76e26319ec2ee97bea41021e6f6282d
-SHA1: fcfe156d2075c85ffaf4d9f57f7a9bb09b51033f
-SHA256: 2472c42afa42a78ea0dcc3bec65de2e6c3a482b4cfcc2f870cc2dd8dddf3d32e
+Size: 60220
+MD5sum: 3b010b93a426efad2988e3c573d0cc8a
+SHA1: 42fbb40f8daf848f689eb40f7e7ef3665cee8cc2
+SHA256: bd9e8344bc50ccf29de138beff4264e7dbcfd923a14d9801905776da8a36f96d
 Section: libs
 Priority: optional
 Description: Headers e bibliotecas estaticas de libschipbase
@@ -69,10 +69,10 @@ Breaks: libschip (<< 0.5.15+schip1), libschiptree-dev (<< 1.0.0+schip1)
 Replaces: libschip (<< 0.5.15+schip1)
 Provides: libschiptree-abi-1, libschiptree1 (= 1.0.0)
 Filename: ./libschiptree_1.0.0+schip1_amd64.deb
-Size: 16832
-MD5sum: 29b63445def880f8b09a050a825bf158
-SHA1: 267c06ef0342e448d176903b37f16e45eb0e335b
-SHA256: bf0448382fc287cad1c762ff6bd58640c609011662e9c24c3124dc2a2fe5ebb0
+Size: 16840
+MD5sum: 79bc52bd245f48d7cf373b54a33a3fac
+SHA1: 034072a0b6953e88daaf38ff1fb39edacc1ec3c8
+SHA256: 0497beb922bf61d44fa8a4520ca8b356f56fab2e20ddd22ede334709a02c5b2b
 Section: libs
 Priority: optional
 Description: Biblioteca compartilhada libschiptree do ambiente Schip
@@ -83,10 +83,10 @@ Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Depends: libc6-dev, libschiptree (= 1.0.0+schip1)
 Filename: ./libschiptree-dev_1.0.0+schip1_amd64.deb
-Size: 24184
-MD5sum: 84746b536345406e6cf76360fd97e3a0
-SHA1: 4cafed2f97e08770a16dbfa16d3ae3cb83327ee3
-SHA256: 9195c6e17172eebeac628bab0c1a15c8dade1372ef1488cae874f279db9ddd7e
+Size: 24164
+MD5sum: af817014c2ea2297913b3721340661ac
+SHA1: 04b9ac07217a24898f1248ee38828e1fc3297d8d
+SHA256: e6981dee3c3f87b21de58c3e3e45096f72923f5a77780739ed691391e0356260
 Section: libs
 Priority: optional
 Description: Headers e bibliotecas estaticas de libschiptree
@@ -98,10 +98,10 @@ Maintainer: SchipDB <root@localhost>
 Depends: adduser, libc6 (>= 2.38), libschip (>= 0.5.15+schip1), libschip-abi-3, libschipbase (>= 0.5.15+schip1), libschipbase-abi-2, libschiptree (>= 1.0.0+schip1), libschiptree-abi-1, libssl3 | libssl3t64, libssl3t64 (>= 3.0.0), zlib1g, zlib1g (>= 1:1.1.4)
 Breaks: trader-schip (<< 2.2.0), schippay (<< 1.1.0), schipay-preview (<< 0.8.0~)
 Filename: ./schipmyserver_0.5.15+schip1_amd64.deb
-Size: 649492
-MD5sum: f0ebc628cb35624d6f596f86bfc1b2d6
-SHA1: 79b7e47f932591aca366ca046cf8cff999762fbc
-SHA256: d7bebd7eeae3077863f3269710b09abc7d09401357e5152b1a0eee77db564fef
+Size: 648928
+MD5sum: f660951dbe30082cfa562fa79df2f7d6
+SHA1: de28a9699677b429f25d68d90ee608390fe1c10b
+SHA256: 653c49da7535dc4c11352e9ceb30bab77dccffc6a11e7eae3f7f33a41bda8a2a
 Section: database
 Priority: optional
 Description: Servidor MySQL/PostgreSQL/MSSQL sobre a SchipDB

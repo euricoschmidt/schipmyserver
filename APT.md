@@ -32,6 +32,9 @@ O script verifica o sistema, baixa a chave pública, confere seu checksum e cria
 
 Depois executa `apt-get update`. Ele não instala aplicações. Pode ser executado
 novamente para restaurar a configuração da fonte e da chave.
+Também instala a integração de serviços em `/usr/lib/schip/apt-services` e
+`/etc/apt/apt.conf.d/80schip-services`. Em máquinas configuradas antes dessa
+integração, execute novamente o script acima **antes do próximo upgrade**.
 
 Confira se o APT encontrou os pacotes:
 
@@ -68,7 +71,23 @@ a atualização para um horário em que essa interrupção seja aceitável.
 
 ### Quando vários serviços usam os mesmos bancos
 
-Se o instalador do schipmyserver listar processos usando bancos em
+Com a configuração atual, `apt install` e `apt upgrade` param automaticamente
+os serviços systemd que usam as bibliotecas Schip ou os bancos do servidor,
+antes de substituir os pacotes. Ao concluir, a integração confere as versões
+instaladas e as pendências do dpkg, e reinicia os serviços que estavam ativos.
+Ela também acompanha atualizações somente das bibliotecas. Mantenha seus backups
+regulares e programe a atualização para uma janela de manutenção.
+
+Um processo fora de um serviço systemd precisa ser parado manualmente; nesse
+caso, o APT interrompe a operação antes de substituir os arquivos e mostra o PID.
+Se a instalação falhar, corrija o erro e repita `sudo apt install schipmyserver`
+ou `sudo apt --fix-broken install`. Os serviços parados ficam registrados em
+`/var/lib/schip/apt-maintenance`; não apague esse estado para contornar o erro.
+Se concluir a configuração com `dpkg --configure -a`, finalize com
+`sudo /usr/lib/schip/apt-services resume` para conferir e retomar os serviços.
+
+Em instalações antigas sem essa integração, ou ao usar `dpkg -i` diretamente,
+se o instalador do schipmyserver listar processos usando bancos em
 `/var/lib/schipmyserver`, anote quais serviços estão ativos, pare todos os
 consumidores listados e `schipmyserverd`, e faça backup dos bancos parados.
 Repita `sudo apt install schipmyserver`. Após sucesso, inicie o servidor e os

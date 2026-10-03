@@ -195,6 +195,7 @@
   "install.sh",
   "kit.py",
   "lib/README.md",
+  "lib/apt-services",
   "lib/libschip.a",
   "lib/libschip.so",
   "lib/libschipbase.a",
