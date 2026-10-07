@@ -124,7 +124,6 @@ serviços de produção foram preservados.
 - Escolha de índices (referência interna)
 - Verificação nativa (referência interna)
 - Hashes dos pacotes e fonte da engine (referência interna)
-- [Análise e restrições anteriores](analise-join-order-by-2026-09-27.md)
 
 Pacote local: `build/schipmyserver_0.5.9-3~joinorder1_amd64.deb`.
 Sem commit ou publicação remota; `make deb` também conserva sua cópia no

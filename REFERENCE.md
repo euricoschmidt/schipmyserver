@@ -642,9 +642,9 @@ execute vem vazia.
 
 ## Comparativo com o MariaDB
 
-Rodada de **27/09/2026**, com SchipMyServer 0.5.9-2 no Subspace:
-[resultados, comparação histórica, CPU e limites](docs/benchmark-subspace-2026-09-27.md).
-Inclui MariaDB, PostgreSQL e SQLite; a referência SQL Server aguarda credenciais.
+Rodada de **30/09/2026**, com SchipMyServer 0.5.15 no Subspace (8 workers):
+[resultados](docs/benchmark-subspace-2026-09-30.md). Inclui MariaDB e
+PostgreSQL; MSSQL, `pgbench`, memória e disco não foram refeitos nesta rodada.
 
 ```bash
 make benchcmp                 # precisa do usuario 'bench' no MariaDB
