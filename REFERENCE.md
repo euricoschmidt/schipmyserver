@@ -6,6 +6,16 @@
 
 # schipmyserverd
 
+O **Fleet** ([docs/fleet.md](docs/fleet.md)) é o cluster multi-master: um
+agente por nó, ordem total por líder eleito, certificação de writesets lógicos
+(`dbwriteset.c` da libschip), aplicação em paralelo e volta de nó por estado ou
+cópia. Liga com `SCHIPMY_FLEET="eu=N;lider=0;membros=ip:porta,...;certs=DIR"`;
+os agentes conversam por TLS 1.3 com CA própria e pin de certificado
+(`fleetnet.c`). Testes: `sh test/fleet_local_check.sh` (três nós locais) e
+`sh test/fleet_falha_check.sh` (queda e volta). `make transfailcheck` verifica
+que falhas de fechamento da engine não recebem confirmação de sucesso pelos
+protocolos SQL.
+
 Instalação, pacotes e exemplos desta distribuição: [INSTALL.md](INSTALL.md).
 
 Versão do pacote: **0.5.15**. [Notas da release e implantação](docs/release-0.5.15.md) (instalada em produção: [0.5.14](docs/release-0.5.14.md)).

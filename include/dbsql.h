@@ -974,6 +974,12 @@ Tvoid Tsql_plan_cache_clear(Tdb *db);
 /** Cancelamento cooperativo, consultado durante scans e joins longos. */
 typedef Tbool (*Tsql_cancelfn)(Tvoid *ctx);
 Tvoid Tsql_cancel_set(Tsql_cancelfn fn, Tvoid *ctx);
+/* Leitura sem espera (ver sql_exec_select): `fn` diz se a tabela tem transacao
+ * alheia aberta; acesso que nao garante o confirmado vira conflito, sem saida. */
+Tvoid Tsql_vigia_set(Tbool (*fn)(Tdb *, const Tchar *));
+#define Tsql_vigia_plano	1	/* o acesso nao serve: o mesmo texto conflita sempre */
+#define Tsql_vigia_linha	2	/* linha com trava alheia ou chave nao achada */
+Tint Tsql_vigia_conflito(Tvoid);
 Tvoid Tsql_cancel_motivo(const Tchar *txt);
 
 /*
@@ -1169,6 +1175,7 @@ typedef struct {
 Tbool Tsql_routine_is_function(Tdb *db, const Tchar *nome);
 /** Numero de parametros da FUNCTION; -1 se nao existe. Confere aridade no parse. */
 Tint Tsql_routine_nparam(Tdb *db, const Tchar *nome);
+Tulong Tsql_routine_generation(Tdb *db);	/* 0: indisponivel */
 Tbool Tsql_routine_return_decl(Tdb *db,const Tchar *name,Tchar *out,Tint size);
 /**
  * Avalia `nome(args)` e devolve o valor do RETURN em `out`.
@@ -1256,6 +1263,11 @@ Tint Tsql_trigger_fire(Tfile *p, Tint event, Tint timing,
 
 /** Preenche/avanca campos AUTO_INCREMENT antes de uma insercao. */
 Tint Tsql_auto_increment(Tfile *p, Tchar *erro, Tint nerro);
+/* auto_increment_increment/offset do MySQL, por processo. Em cluster
+ * multi-mestre cada no' gera so' a sua classe (passo = nos, deslocamento =
+ * no'+1) e INSERTs simultaneos em nos diferentes nao disputam o mesmo id.
+ * Padrao 1/1. */
+extern Tulong Tsql_auto_passo, Tsql_auto_desloc;
 /** Persiste que uma coluna declarada por DDL usa AUTO_INCREMENT. */
 Tint Tsql_auto_define(Tdb *db, const Tchar *table, const Tchar *field,
                       Tchar *erro, Tint nerro);

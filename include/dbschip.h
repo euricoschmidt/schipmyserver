@@ -1206,8 +1206,46 @@ Tint	Tdb_trans_foreign(Tdb *db);	/* PID de OUTRO processo com transacao aberta, 
  */
 typedef Tint	(*Tdb_touchfn)(Tdb *db, const Tchar *tabela, Tbool fim);
 Tvoid	Tdb_touch_hook(Tdb_touchfn fn);
+extern Tbool	Tdb_exige_transacao;	/* Fleet: escrita de usuario fora de transacao vira erro */
+Tvoid	Tdb_touch_rearma(Tdb *db);			/* fim de instrucao: a proxima avisa de novo */
+Tbool	Tdb_linha_alheia(Tfile *p, Trec recid);	/* linha com outra transacao viva? */
 extern Tbool	Tdb_sync_commit;	/* DESLIGADO por padrao: sem fsync, como sempre foi */
-Tint	Tdb_sync(Tdb *db);		/* desce dado+indices das tabelas tocadas */
+Tint	Tdb_sync(Tdb *db);
+/* fn(arg, i) para i em [0, n) em threads auxiliares (dbsyncpar.c); volta
+ * depois de todos com o primeiro retorno nao zero. SCHIP_SYNC_PARALELO=0
+ * faz em serie. Tdb_paralelo_fdatasync: item que faz fdatasync(((Tint*)arg)[i]). */
+Tint	Tdb_paralelo(Tint n, Tint (*fn)(Tvoid *arg, Tint i), Tvoid *arg);
+Tint	Tdb_paralelo_fdatasync(Tvoid *fds, Tint i);
+/* Se ligado, Tdb_sync desce cada arquivo (dado, indice, ligacao de FK) por ele
+ * em vez de msync+fdatasync; devolve 0 ou errno. O servidor compartilha o
+ * flush entre workers por aqui. */
+extern Tint	(*Tdb_fdatasync_hook)(Tint fd);
+/* COMMIT adiado (servidor): com Tdb_sync_adiar ligado, Tdb_sync grava o log de
+ * refazer (se ativo) e so' monta a lista de descritores a descer; quem chama
+ * os pega com Tdb_sync_lista logo depois do commit e os desce. */
+extern Tbool	Tdb_sync_adiar;
+Tint	Tdb_sync_lista(Tdb *db, Tint *fds, Tint max);
+/* Transacoes CONCORRENTES (dblock.c): ligadas pelo servidor com o pid que
+ * representa o pool na palavra .trans. Disputa devolve Tdb_err_reclock com o
+ * pid do dono em Tdb_lock_dono; impasse liga Tdb_lock_impasse. */
+extern Tbool	Tdb_concorrente, Tdb_lock_impasse, Tdb_lock_conflito;
+extern Tint	Tdb_concorrente_marca, Tdb_lock_dono;
+Tvoid	Tdb_concorrente_liga(Tint marca);
+Tulong	Tdb_lock_epoca(Tdb *db);
+Tint	Tdb_lock_ativos(Tdb *db);
+Tint	Tdb_lock_key_valor(Tfile *p, Tkey *k, const Tvoid *raw);
+Tbool	Tdb_trans_exclusivo(Tdb *db, Tbool tomar);
+/* A transacao de `db` espera a do processo `pid` (leitura de tabela suja no
+ * servidor). ERRO: ciclo de esperas (impasse). pid 0 desfaz. Nao mexe nos
+ * globais de erro do motor. */
+Tint	Tdb_lock_espera_pid(Tdb *db, Tint pid);
+/* Writeset logico (Fleet, dbwriteset.c): o que a transacao corrente mudou,
+ * aplicavel em outro no' pela chave unica. Montar antes do COMMIT; ERRO = nao
+ * replicavel (motivo em DbErro). Aplicar dentro de transacao do chamador. */
+Tint	Tdb_writeset(Tdb *db, Tbuf *out);
+Tint	Tdb_writeset_aplica(Tdb *db, const Tvoid *ws, Tint len);
+Tint	Tdb_writeset_chaves(const Tvoid *ws, Tint len, const Tulong **chaves);
+		/* desce dado+indices das tabelas tocadas */
 Tshort	Tdb_ErroOnLine(Tshort cod, Tchar *msg);
 Tshort	Tdb_openpipe(Tdb *db, pid_t pid, Tshort flg);
 Tint	Tdb_structure(Tfile *p, Tint flg);

@@ -292,4 +292,7 @@ Trec	Tkey_nextrec(Tflat *);
 #define	Tflat_toseek(f, k)		(f->offset + (((off_t) k - 1) * f->recsize))
 #define	Tkey_toseek(f, k)		(f->offset + (((off_t) k - 1) * f->recsize))
 #define	Tkey_reset_page(k)		memcpy(k->page_data, tbl0, k->recsize);
+/* Remocao adiada das transacoes concorrentes (dblock.c). */
+Trec	Tflat_delete_pendente(Tflat *f, Trec flatkey);
+Tvoid	Tflat_delete_finaliza(Tflat *f, Trec flatkey);
 #endif
