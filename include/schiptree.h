@@ -222,7 +222,9 @@ typedef struct {
 	int	root_itens;	/**< Root entries (1 << root_bits). */
 	Trec	root_units;	/**< Node ids occupied by the root. */
 	uchar	*scan_key;	/**< External bytes of the last stable scan anchor. */
-	Trec	scan_recid;	/**< Exact duplicate suffix of the stable anchor. */
+	Trec	scan_recid;	/**< Exact duplicate suffix of the stable anchor; negative after
+				 *   Tschiptree_find_recid(): scan_key is then a path prefix of
+				 *   -(scan_recid + 1) bits, not a real key. */
 	uint	scan_gen;	/**< Generation in which the cursor position was valid. */
 	uchar	scan_has_key,	/**< scan_key contains a start/returned key. */
 		scan_returned;	/**< Anchor was already emitted and must be skipped. */
@@ -329,6 +331,8 @@ void	Tschiptree_rec_put(uchar *p, Trec v) {
  * @param r   #Trec variable that receives each recid.
  */
 #define	Tschiptree_for_find(f, k, flg, r)	for(Tschiptree_start(f, k, flg); (r = Tschiptree_find(f)) > 0;)
+/** @brief Ordered-scan loop returning only recids (skips key callback). */
+#define	Tschiptree_for_find_recid(f, k, flg, r)	for(Tschiptree_start(f, k, flg); (r = Tschiptree_find_recid(f)) > 0;)
 /** @brief Empties the current cursor node (copies the empty-node image). */
 #define	Tschiptree_reset_page(k)		memcpy((k)->page_data, (k)->reset_page, Tschiptree_recsize)
 
@@ -404,6 +408,19 @@ void	Tschiptree_close(Tschiptree *e);
  * @note Position first with Tschiptree_start(); see Tschiptree_for_find().
  */
 Trec	Tschiptree_find(Tschiptree *k);
+
+/**
+ * @brief Advance the cursor and return only the next recid in key order.
+ * @return recid (> 0), or #Tschiptree_erro at the end of the scan.
+ * @note Never calls the key callback: the cursor anchor is rebuilt from the
+ *       tree path, so deleting the current record or reusing its recid during
+ *       the scan (this handle or another process) cannot move the cursor.
+ *       Under writes it never repeats a row nor skips one that existed when
+ *       the scan passed it; a key inserted under the same path prefix as the
+ *       last returned row, after it was returned, is not visited
+ *       (Tschiptree_find() would visit it). Both calls can be mixed in a scan.
+ */
+Trec	Tschiptree_find_recid(Tschiptree *k);
 
 /** @brief Highest node id in use in the file (not the number of keys). */
 Trec	Tschiptree_get_count(Tschiptree *k);

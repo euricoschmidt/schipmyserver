@@ -4,7 +4,7 @@ includedir=${prefix}/include/schip
 
 Name: libschip
 Description: Biblioteca libschip
-Version: 0.5.16~fase0.22+schip1
+Version: 0.5.27+schip2
 Requires: libschipbase, libschiptree
 Libs: -L${libdir} -Wl,-rpath,${libdir} -lschipsql -lschip -lcrypto -lm -ldl -pthread
 Libs.private: -lcrypto -lm -ldl -pthread

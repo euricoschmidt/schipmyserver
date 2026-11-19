@@ -1225,6 +1225,23 @@ Tint  Tsql_colmeta_set(Tfile *table,const Tchar *field,Tint width,const Tchar *c
 	const Tchar *comment,const Tchar *charset,const Tchar *decl);
 Tint  Tsql_colmeta_drop(Tfile *table,const Tchar *field);
 Tbool Tsql_colmeta_get(Tfile *table,const Tchar *field,Tsql_colmeta_info *out);
+/* Generated expressions are enforced by native writes as well as SQL.
+ * get: 1 = STORED, 2 = VIRTUAL, 0 = ordinary, ERRO = invalid catalog. */
+Tint Tsql_generated_get(Tfile *table,const Tchar *field,Tchar *expression,Tint size);
+Tint Tsql_generated_apply(Tfile *table,Tchar *error,Tint size);
+Tint Tsql_generated_virtual(Tvar *field);
+Tint Tsql_generated_read(Tfile *table,Tvoid *image,Tchar *error,Tint size);
+Tint Tsql_generated_flat_read(Tflat *flat);
+Tvoid *Tsql_generated_disk_image(Tflat *flat,Tvoid *image,Tbool *allocated);
+Tint Tsql_generated_rebuild(Tfile *source,Tfile *target,const Tchar *oldname,const Tchar *newname);
+Tvoid Tsql_generated_cache_close(Tfile *table);
+Tint Tsql_generated_row_equal(Tfile *table,const Tvoid *a,const Tvoid *b);
+Tulong Tsql_generated_value_store(Tvar *field,const Tchar *data,Tint length,Tulong previous);
+const Tchar *Tsql_generated_value_view(Tulong token,Tuint length);
+Tvoid Tsql_generated_db_close(Tdb *db);
+Tint Tsql_generated_key(Tkey *key,const Tvoid *image,Tvoid *output);
+Tint Tsql_generated_bind(Tfile *table);
+Tvoid Tsql_generated_trans_close(Tvoid *transaction);
 Tint Tsql_trigger_drop(Tdb *db, const Tchar *name, Tchar *erro, Tint nerro);
 Tint Tsql_trigger_drop_table(Tdb *db,const Tchar *table,Tchar *error,Tint size);
 Tint Tsql_trigger_drop_if_exists(Tdb *db, const Tchar *name,

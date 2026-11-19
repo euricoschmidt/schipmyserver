@@ -471,6 +471,11 @@ typedef struct	Tdb {
  * @return Ponteiro para o `Tdb` aberto, ou termina o processo com erro.
  * @note Use `Tdb_flg_create` para criar o banco se não existir.
  */
+/* Raiz associada ao Fleet: a lib compartilhada descobre o agente e carrega
+ * o modulo opcional antes de abrir arquivos. A API antiga continua valida;
+ * escritas suportadas sem BEGIN usam transacao implicita por operacao.
+ * Falha de agente/modulo recusa a abertura; nunca cai para escrita local.
+ * Hospedeiros pre-fork preservam sua coordenacao propria. */
 Tdb*	Tdb_open(Tchar *name, Tchar **argv, Tint flg, Tfdata *fdata, Tfile *files, Tvoid(*init)(Tdb *));
 Tint Tdb_catalog_name_bytes(Tvoid);
 
@@ -529,6 +534,16 @@ Tvoid	Tdb_close(Tint flg, Tdb *db);
 Tint	Tdb_begin(Tdb *db);
 Tint	Tdb_commit(Tdb *db);
 Tint	Tdb_rollback(Tdb *db);
+/* Provedor opcional de transacao, por processo (NULL: caminho local).
+ * 0: continuar no motor; ERRO: recusa. Begin/commit/rollback aceitam tambem
+ * 1: operacao concluida pelo provedor. Demais eventos so' permitem/recusam.
+ * O provedor deve filtrar seus handles e proteger chamadas locais recursivas.
+ * Nao muda o layout de Tdb nem instala dependencia do modulo Fleet. */
+enum { Tdb_tx_begin = 1, Tdb_tx_commit, Tdb_tx_rollback, Tdb_tx_write,
+       Tdb_tx_checkpoint, Tdb_tx_savepoint, Tdb_tx_close,
+       Tdb_tx_operacao, Tdb_tx_sucesso, Tdb_tx_falha };
+typedef Tint (*Tdb_trans_provider_fn)(Tdb *db, Tint evento, Tfile *p);
+extern Tdb_trans_provider_fn Tdb_trans_provider;
 /** Confirma o que a transacao gravou ate' aqui e a mantem aberta, com a posse
  * do banco. Fronteira para DDL dentro de transacao (ver dbschip.c). */
 Tint	Tdb_trans_checkpoint(Tdb *db);
@@ -1209,6 +1224,7 @@ Tvoid	Tdb_touch_hook(Tdb_touchfn fn);
 extern Tbool	Tdb_exige_transacao;	/* Fleet: escrita de usuario fora de transacao vira erro */
 Tvoid	Tdb_touch_rearma(Tdb *db);			/* fim de instrucao: a proxima avisa de novo */
 Tbool	Tdb_linha_alheia(Tfile *p, Trec recid);	/* linha com outra transacao viva? */
+Tbool Tdb_chave_alheia(Tfile *p, Tkey *k, const Tuchar *bytes); /* chave unica completa codificada */
 extern Tbool	Tdb_sync_commit;	/* DESLIGADO por padrao: sem fsync, como sempre foi */
 Tint	Tdb_sync(Tdb *db);
 /* fn(arg, i) para i em [0, n) em threads auxiliares (dbsyncpar.c); volta
@@ -1243,6 +1259,7 @@ Tint	Tdb_lock_espera_pid(Tdb *db, Tint pid);
  * aplicavel em outro no' pela chave unica. Montar antes do COMMIT; ERRO = nao
  * replicavel (motivo em DbErro). Aplicar dentro de transacao do chamador. */
 Tint	Tdb_writeset(Tdb *db, Tbuf *out);
+Tint	Tdb_writeset_tabela(Tfile *p); /* elegibilidade, antes da escrita */
 Tint	Tdb_writeset_aplica(Tdb *db, const Tvoid *ws, Tint len);
 Tint	Tdb_writeset_chaves(const Tvoid *ws, Tint len, const Tulong **chaves);
 		/* desce dado+indices das tabelas tocadas */

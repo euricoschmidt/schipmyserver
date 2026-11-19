@@ -4,6 +4,14 @@ Repositório: **https://deb.schip.com.br**. Os pacotes disponíveis são para
 **Debian 13 (trixie), arquitetura amd64**. Não use esta fonte em outra versão
 do Debian, no Ubuntu ou em outra arquitetura.
 
+**Atualização para Schipmyserver/libschip 0.5.27+schip1:** comece pelo
+[inventário e procedimento de atualização](https://deb.schip.com.br/schipmyserver/0.5.27/UPGRADE.md).
+Os novos pacotes coordenam parada, backup frio conferido, migração offline
+dos mapas v1, preservação da configuração e validação antes da retomada.
+Planeje a janela e o quórum Fleet, confira espaço e consumidores adicionais.
+Mapas v2 existentes são validados sem reconversão. A configuração existente
+de Fleet é preservada; mantenha durabilidade ativa e experimentais desligados.
+
 Os exemplos usam `sudo`. Se já estiver como **root**, execute os mesmos comandos
 sem `sudo`; não é necessário instalar sudo para isso.
 
@@ -71,27 +79,24 @@ a atualização para um horário em que essa interrupção seja aceitável.
 
 ### Quando vários serviços usam os mesmos bancos
 
-Com a configuração atual, `apt install` e `apt upgrade` param automaticamente
-os serviços systemd que usam as bibliotecas Schip ou os bancos do servidor,
-antes de substituir os pacotes. Ao concluir, a integração confere as versões
-instaladas e as pendências do dpkg, e reinicia os serviços que estavam ativos.
-Ela também acompanha atualizações somente das bibliotecas. Mantenha seus backups
-regulares e programe a atualização para uma janela de manutenção.
+Os pacotes 0.5.27+schip1 incluem o coordenador de manutenção mesmo quando os
+hooks APT anteriores ainda estão instalados. Ele para os consumidores
+identificados, faz backup frio verificado e valida os arquivos e mapas antes
+de abrir o SQL. As aplicações retornam após a verificação SQL/Fleet.
+Configurações e estados anteriores dos serviços são preservados. Consulte
+o guia da versão para registrar raízes, instâncias e produtores adicionais.
 
 Um processo fora de um serviço systemd precisa ser parado manualmente; nesse
 caso, o APT interrompe a operação antes de substituir os arquivos e mostra o PID.
-Se a instalação falhar, corrija o erro e repita `sudo apt install schipmyserver`
-ou `sudo apt --fix-broken install`. Os serviços parados ficam registrados em
-`/var/lib/schip/apt-maintenance`; não apague esse estado para contornar o erro.
-Se concluir a configuração com `dpkg --configure -a`, finalize com
-`sudo /usr/lib/schip/apt-services resume` para conferir e retomar os serviços.
+Se a instalação falhar, preserve os bloqueios e o backup. O estado atual fica
+em `/var/lib/schip/package-maintenance/active.json`; hooks antigos também podem
+manter `/var/lib/schip/apt-maintenance`. Não apague esses registros. Corrija a
+causa e siga a recuperação do guia, incluindo configuração dos pacotes e
+`sudo python3 /usr/lib/schip/schip-package-upgrade.py finalize`.
 
-Em instalações antigas sem essa integração, ou ao usar `dpkg -i` diretamente,
-se o instalador do schipmyserver listar processos usando bancos em
-`/var/lib/schipmyserver`, anote quais serviços estão ativos, pare todos os
-consumidores listados e `schipmyserverd`, e faça backup dos bancos parados.
-Repita `sudo apt install schipmyserver`. Após sucesso, inicie o servidor e os
-consumidores anteriormente ativos. Em caso de erro, investigue antes de reabri-los.
+Prefira APT com o conjunto coerente indicado no guia. O preinst dos pacotes
+novos também protege o uso direto de dpkg, mas o APT resolve dependências.
+Não reinicie serviços manualmente para contornar uma validação recusada.
 
 As bibliotecas podem já ter sido desempacotadas antes do bloqueio: processos
 antigos precisam reiniciar para carregar o mesmo motor atualizado. A repetição
@@ -151,3 +156,8 @@ A opção `Signed-By` limita essa chave à fonte Schip.
 
 As revisões `.rDATAHORA` identificam as publicações. Consulte
 [versions.json](https://deb.schip.com.br/versions.json) para as versões disponíveis.
+
+A publicação mantém as duas versões mais recentes de cada pacote por arquitetura.
+Os repositórios de agentes também separam distribuição e versão do sistema.
+A limpeza ocorre após a ativação verificada do novo snapshot assinado. Clientes
+com índices antigos devem executar `apt update` antes de instalar ou atualizar.

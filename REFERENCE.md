@@ -11,14 +11,42 @@ agente por nó, ordem total por líder eleito, certificação de writesets lógi
 (`dbwriteset.c` da libschip), aplicação em paralelo e volta de nó por estado ou
 cópia. Liga com `SCHIPMY_FLEET="eu=N;lider=0;membros=ip:porta,...;certs=DIR"`;
 os agentes conversam por TLS 1.3 com CA própria e pin de certificado
-(`fleetnet.c`). Testes: `sh test/fleet_local_check.sh` (três nós locais) e
-`sh test/fleet_falha_check.sh` (queda e volta). `make transfailcheck` verifica
+(`fleetnet.c` do módulo opcional `libschipfleet.a`, header `dbfleet.h`).
+O servidor consome o módulo do SDK. `Fleet_trans_liga` integra transações C
+explícitas de consumidores controlados pelo supervisor pre-fork.
+`Tdb_open` associa programas C automaticamente ao agente da mesma raiz,
+com a libschip compartilhada atualizada. O endpoint padrão é `<raiz>/fleet.sock`;
+`SCHIPMY_FLEET_LOCAL` pode mudar seu caminho. A API explícita
+`Fleet_cliente_abre/fecha` também continua disponível; contrato em
+`lib/libschip/manual/FLEET.md`. Testes C/SQL: `make fleetccheck`,
+`make fleetlocalcheck`, `make fleetautocheck` e `make fleettranscheck`. A API C oferece
+`Fleet_trans_posicao/espera` para aguardar no destino uma escrita confirmada
+na origem, antes de iniciar a leitura.
+Para clusters apenas de programas C, o SDK fornece `schipfleetd`, com
+esquema previamente provisionado e sem portas SQL (`make fleethostcheck`).
+O estado do cluster sai em `SHOW STATUS LIKE 'fleet_%'`
+(`fleet_pronto` = nó sincronizado). Testes: `sh test/fleet_local_check.sh`
+(três nós locais), `fleet_falha` (queda e volta), `fleet_particao`,
+`fleet_copia` (volta por cópia), `fleet_grande` (transação em fragmentos),
+`fleet_reinicio` (reinício total com carga) e `make fleetprotocheck`; a lista
+completa e o que falta antes de produção estão em "Situação atual" de
+[docs/fleet.md](docs/fleet.md). `make transfailcheck` verifica
 que falhas de fechamento da engine não recebem confirmação de sucesso pelos
 protocolos SQL.
 
 Instalação, pacotes e exemplos desta distribuição: [INSTALL.md](INSTALL.md).
 
-Versão do pacote: **0.5.15**. [Notas da release e implantação](docs/release-0.5.15.md) (instalada em produção: [0.5.14](docs/release-0.5.14.md)).
+Coorte qualificada e implantada: **0.5.27+schip1**. [Correções, atualização e limites](docs/release-0.5.27.md).
+A 0.5.27 está publicada no APT, com assinaturas, hashes dos sete pacotes e
+resolução de dependências verificados pelo repositório público.
+
+Inclui redistribuição de blocos livres `.var` entre workers e regressões de
+crescimento do Observium. Comece pelo [inventário e atualização com backup
+frio](https://deb.schip.com.br/schipmyserver/0.5.27/UPGRADE.md), preservando a
+configuração e validando a coorte antes da retomada dos consumidores.
+
+Colunas calculadas `VIRTUAL`, `STORED` e `PERSISTENT`, com alterações de schema,
+índices e validação pela API C: [documentação e testes](docs/colunas-calculadas.md).
 
 Servidor que fala os protocolos **MySQL, PostgreSQL e MSSQL (TDS 7.4)** sobre a SchipDB. Qualquer
 cliente MySQL — `mysql`, DBeaver, Workbench, Grafana, Metabase, Zabbix,

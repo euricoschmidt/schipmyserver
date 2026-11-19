@@ -3,6 +3,7 @@
 schipmyimport \- importa um dump MySQL em um banco SchipDB novo
 .SH SINOPSE
 .B schipmyimport
+.RB [ -8 ]
 .RB [ -r " raiz ]"
 .I arquivo.sql
 .RI [ banco ]
@@ -10,6 +11,18 @@ schipmyimport \- importa um dump MySQL em um banco SchipDB novo
 .B schipmyimport
 le um dump SQL MySQL/MariaDB, cria o catalogo SchipDB e carrega seu schema,
 dados e triggers, escrevendo direto nos arquivos com o daemon PARADO.
+.PP
+A leitura e feita por comandos (limite de 64 MiB por comando e de 64 MiB
+para os metadados), sem manter o dump inteiro na memoria. Os dados sao
+carregados antes de recriar chaves estrangeiras e ativar triggers, para nao
+executar novamente os efeitos ja presentes no dump. Uma carga recusada
+retorna erro e o banco incompleto nao deve ser utilizado.
+.PP
+A opcao
+.B -8
+cria as tabelas com recids de 64 bits (schip64), necessarios quando uma
+tabela pode ultrapassar 2.147.483.647 registros. O tipo SQL BIGINT de uma
+coluna nao substitui essa opcao de armazenamento fisico.
 .PP
 .B Quando usar cada caminho.
 Desde a versao 0.2, um dump de

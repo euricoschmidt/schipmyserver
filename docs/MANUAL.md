@@ -100,6 +100,33 @@ o mesmo raciocínio do `worker_processes auto` do `nginx`. O binário aceita de
 1 a **1024**; `SCHIPMY_WORKERS` no `/etc/schipmyserverd.conf` vem comentado,
 então a instalação limpa usa o número de núcleos.
 
+`SCHIPMY_PG_WORKERS=N` reserva N desses workers exclusivamente para a porta
+PostgreSQL; os demais atendem MySQL, socket Unix e MSSQL. O padrão é `auto`:
+com PG e outro protocolo ativos e pelo menos dois workers, metade fica para
+PG. Com um único protocolo, todo o pool continua disponível. `0` força pool
+compartilhado. Um N explícito exige a porta PostgreSQL ativa e N menor que o total.
+Use essa divisão para impedir que consultas MySQL longas bloqueiem sessões
+PostgreSQL persistentes no mesmo worker. O total de processos não aumenta;
+transações entre as portas continuam usando o mesmo banco e agente Fleet.
+
+Essa divisão isola os protocolos; não reserva um worker por banco. Consultas
+síncronas longas ainda podem atrasar outras conexões do mesmo grupo. Para
+cargas MySQL de empresas diferentes com exigência de isolamento de CPU e
+latência, dimensione instâncias e recursos separados; aumentar o número de
+conexões não elimina uma consulta longa dentro de um worker.
+
+Desde 0.5.18, as marcas de concorrência são registradas por nome completo do
+banco e tabela. Hashes coincidentes recebem identidades diferentes, inclusive
+para DDL. O registro comporta 32.768 identidades durante a vida do processo;
+identidades não são recicladas ao remover bancos ou tabelas. Se esgotado,
+requisições que exigem identidades novas recebem erro explícito de recurso,
+mantendo as já registradas
+utilizáveis e preservando o isolamento. Planeje reinício controlado para
+recuperar entradas em ambientes com muita criação e remoção de objetos.
+
+O perfil funcional usa `SCHIPMY_GROUP_COMMIT=off`, também padrão no código.
+A durabilidade continua independente, com `SCHIPMY_SYNC_ON_COMMIT=1`.
+
 Pools de conexão (JDBC, DBeaver, Zabbix) seguram conexões ociosas de
 propósito, e isso deixou de custar um processo por conexão ociosa. No pacote
 `.deb`, `LimitNOFILE` é 65536 e `TasksMax` é 2048.
@@ -240,7 +267,8 @@ uso: schipmyserverd [-p porta] [-P porta] [-M porta] [-S socket] [-w workers] [-
   -w N        número de workers do pre-fork
   -s senha    senha exigida; vazia aceita conexão sem senha
   -v versao   string de versão anunciada
-  -d banco    banco default (o cliente pode trocar com USE)
+  -d banco    banco default (o cliente pode trocar com USE); ignorado se
+              nao existe ou a conta nao o ve
   -C arquivo  certificado PEM do servidor
   -K arquivo  chave privada PEM do servidor
   -A arquivo  CA PEM opcional para certificados de cliente
@@ -267,6 +295,81 @@ mysql --protocol=socket --socket=/tmp/schipmy.sock -uteste -psegredo meubanco
 Clientes que exigem `caching_sha2_password` precisam de
 `--default-auth=mysql_native_password`. O servidor devolve uma mensagem
 dizendo isso, em vez de um erro de senha confuso.
+
+### Cluster multi-master (Fleet)
+
+O Fleet funciona e passou no teste longo do cluster de teste, mas **ainda não
+está liberado para produção**. Desenho, histórico e pendências estão em
+[fleet.md](fleet.md), seção "Situação atual". Cada nó é um `schipmyserverd`
+normal, com uma variável a mais:
+
+O agente é fornecido pelo módulo opcional `libschipfleet.a` da libschip
+(`dbfleet.h`). O módulo também oferece `Fleet_trans_liga`: um handle C
+associado em consumidor controlado pre-fork certifica suas transações
+explícitas em `Tdb_commit`. São obrigatórios os callbacks de coordenação de
+leitura, contagem de transações e BF. Programas C independentes podem usar
+`Fleet_cliente_abre/fecha` com `SCHIPMY_FLEET_LOCAL=/caminho/absoluto/fleet.sock`
+no servidor, mesmo UID e mesma raiz. O endpoint agora é publicado por padrão
+em `<raiz>/fleet.sock`; a variável permite escolher outro caminho. Há até oito vagas por nó; um handle por
+processo. Antes de reiniciar o nó, feche os clientes externos que conservam
+arquivos mapeados. Contrato: `lib/libschip/manual/FLEET.md`.
+Testes: `make fleetccheck` (C/SQL pre-fork), `make fleetlocalcheck` (executáveis
+independentes) e `make fleettranscheck` (decisões e falhas).
+
+Programas existentes que usam a libschip compartilhada passam a ser associados
+automaticamente em `Tdb_open`, após atualizar as bibliotecas e reiniciar o
+processo. O módulo runtime `libschipfleet_auto.so` deve acompanhar a libschip.
+`Tdb_write/rewrite/delete/replace/upsert` sem BEGIN recebem uma transação
+implícita; BEGIN/COMMIT/ROLLBACK explícitos conservam seus limites. O mesmo
+agente certifica as escritas C e SQL. `Tdb_close` encerra a associação automática.
+Raízes sem Fleet mantêm o acesso local; raízes marcadas como Fleet recusam
+abertura se o agente ou módulo estiver indisponível. Binários estáticos exigem
+religação; escrita por Tflat/mmap não passa por esse mecanismo. Apenas tabelas
+já elegíveis para writeset participam. `make fleetautocheck` valida esse caminho
+sem chamadas Fleet no programa C, incluindo escrita simultânea com SQL.
+
+A API C também fornece `Fleet_trans_posicao(db)`, após um commit confirmado,
+e `Fleet_trans_espera(db, posicao, prazo_ms)`, no destino e fora de transação.
+A espera termina quando o nó aplicou a posição recebida; timeout devolve
+erro sem invalidar o nó. A leitura seguinte usa o isolamento normal do SQL
+ou as travas do motor. As portas SQL não esperam posições automaticamente.
+
+Para um cluster formado apenas por programas C, o SDK fornece
+`schipfleetd -r RAIZ -S SOCKET -f CONFIG [-n CLIENTES]`. Ele hospeda o
+mesmo agente sem portas SQL e exige bancos/esquemas previamente
+provisionados; não executa DDL. Instalação: pacote `libschip`.
+Contrato completo em `/usr/share/doc/libschip/FLEET.md` após instalar.
+`make fleethostcheck` verifica três hospedeiros nativos e clientes C.
+
+```bash
+SCHIPMY_FLEET="eu=0;lider=0;membros=10.0.0.1:5260,10.0.0.2:5260,10.0.0.3:5260;certs=/etc/fleet" \
+  schipmyserverd -w 3 -p 3306 -P 5432
+```
+
+- `eu` é a posição deste nó em `membros`. `lider` é o líder da partida; depois disso, o líder é eleito.
+- `certs` tem `ca.crt` e o `N.crt`/`N.key` de cada nó. Os agentes conversam por TLS 1.3 e só aceitam os certificados dessa lista.
+- Os nós partem do **mesmo** diretório de dados, copiado antes da primeira partida. Depois disso, um nó que perde o estado volta sozinho por cópia de outro.
+- A escrita vale em qualquer nó e por qualquer porta. Conflito entre nós devolve 1213. Tabela sem chave primária ou única não replica: o COMMIT é recusado.
+- O Fleet replica **o servidor inteiro**, não bancos escolhidos. Escrita pela libschip participa quando o handle está associado ao Fleet; escrita C comum continua fora do cluster. São necessários 3 nós, para que a maioria sobreviva a uma queda.
+
+Para a carga ir a um nó, ele precisa estar sincronizado. O estado vem por
+`SHOW STATUS LIKE 'fleet_%'`:
+
+- `fleet_pronto`: ON quando o nó está sincronizado e pode receber carga.
+- `fleet_papel`, `fleet_lider` e `fleet_termo`: o papel deste nó, quem é o líder e o termo da eleição.
+- `fleet_vivos` e `fleet_quorum`: quantos nós estão vivos e se há maioria.
+- `fleet_atraso_aplicacao`: quanto este nó está atrás na aplicação.
+- `fleet_doando`, `fleet_alcancando` e `fleet_divergente`: se o nó está doando cópia, alcançando os outros ou fora de serviço por divergência.
+
+Variáveis opcionais:
+
+| variável | efeito |
+|---|---|
+| `SCHIPMY_FLEET_DOADOR=n` | nó preferido para doar a cópia a quem volta |
+| `SCHIPMY_FLEET_COPIA_AUTO=0` | o nó divergente fica fora de serviço até alguém agir, em vez de pedir cópia sozinho |
+| `SCHIPMY_FLEET_RETEM=n` | quantas posições do log o líder guarda além do nó vivo mais lento (padrão 2.000.000) |
+| `SCHIPMY_FLEET_RASTRO=dir` | grava em `dir/rastro.txt` uma linha por decisão, para diagnóstico (cerca de 1 GB por dia sob carga) |
+| `SCHIPMY_FLEET_STDERR=1` | mensagens do agente no stderr, em vez do syslog |
 
 ---
 
@@ -887,6 +990,11 @@ SHOW CREATE TRIGGER t_ins;
 - Metadados de `AUTO_INCREMENT` são persistidos **fora** de `s_field.index`,
   porque todo bit de índice restante já tem significado — uma tentativa de
   reuso colidiu com os bits de posição de chave composta.
+- Com durabilidade ativada, reservas de `AUTO_INCREMENT` dentro de transação
+  são sincronizadas no commit, inclusive as geradas por triggers. A reserva
+  continua protegida por `flock` entre processos; fora de transação, o flush
+  permanece imediato. `make autosynccheck` valida agrupamento, cache de
+  descritores, commit adiado e propagação de erro de sincronização.
 
 **Verificação:** `make triggercheck` (29) e `make zbxtriggercheck` (16). O
 `server.sql` do Zabbix importa **65/65 triggers**.
@@ -899,6 +1007,17 @@ SHOW CREATE TRIGGER t_ins;
 gunzip -c docs/server.sql.gz > /tmp/server.sql
 make import DUMP=/tmp/server.sql
 ```
+
+O importador offline lê os dados por comandos, com limite de 64 MiB por
+comando e de 64 MiB para os metadados, sem carregar o dump inteiro na RAM.
+Cria todas as tabelas, carrega os dados e só então recria as FKs e ativa os
+triggers. Assim não executa novamente efeitos já presentes no dump. Erros
+de carga retornam código diferente de zero; o destino incompleto não deve
+ser utilizado.
+
+Para tabelas que podem ultrapassar 2.147.483.647 registros, use
+`schipmyimport -8 -r /raiz arquivo.sql banco`: todas as tabelas nascem com
+recids `schip64`. Uma coluna SQL `BIGINT` sozinha não escolhe esse formato.
 
 Resultado com o schema do **Zabbix server 7.0** (24 MB descomprimidos):
 
@@ -934,6 +1053,16 @@ nome da coluna. Formato e limites em
 
 > O restore **não tem transação**: uma queda no meio deixa a carga pela
 > metade. Restaure para um `SCHIP_DBROOT` novo e troque o diretório depois.
+
+Para restaurar um snapshot ZFS, pare todos os processos que acessam o dataset,
+confirme que não há descritores ou mapeamentos abertos, desmonte o dataset,
+execute o rollback e monte-o novamente. Confira os arquivos restaurados antes
+de iniciar o servidor. No OpenZFS 2.3.9/Linux do ambiente de avaliação,
+rollback com o dataset montado reproduziu leituras de páginas antigas de
+arquivos usados por `mmap`, mesmo com a aplicação parada; desmontar e remontar
+eliminou a divergência. Não é necessário limpar os caches globais do host.
+O helper `scripts/monitor_eval_restore.py` aplica essas verificações somente
+ao dataset isolado de avaliação na porta 3310.
 
 ---
 
@@ -1440,6 +1569,17 @@ database selected`; até 0.4.66 ela abria a transação na hora, e num servidor
 com banco padrão que a conta não abre isso derrubava a conexão com 1049.
 Coberto por `make dadocheck` (contra o MariaDB real) e `make transwirecheck`.
 
+**Sem banco corrente** (cliente que conecta sem banco e sem `USE`), como no
+MySQL: `CREATE TABLE zz.t`, `INSERT INTO zz.t`, `SELECT ... FROM zz.t` rodam
+no banco que nomeiam, e `DATABASE()` continua `NULL`; `information_schema`
+lista os bancos visíveis todos; `BEGIN` é aceito e a transação fica no banco da
+primeira instrução qualificada até o `COMMIT`/`ROLLBACK`. Instrução não
+qualificada responde `1046 No database selected`. O `-d` só vale quando é um
+banco que a conta abre — então `DATABASE()` já o reporta na primeira
+instrução; senão é ignorado. Até a 0.5.16~fase0.22 o `-d mysql` (cujo diretório só guarda
+o catálogo de contas) fazia tudo isso responder `1049 Unknown database
+'mysql'`. Coberto por `test/sem_banco_check.sh`.
+
 ### Palavra reservada como nome de coluna
 
 Na porta PostgreSQL, `key`, `drop`, `set`, `update`, `index`, `add`, `replace`
@@ -1835,6 +1975,26 @@ Todos comparam com algo **externo** em vez de conferir a si mesmos.
 | `subspace_testmysql` | suíte exaustiva do dialeto MySQL na porta 3316 no banco `testmysql` (subspace) | 60 |
 | `subspace_testpg` | suíte exaustiva do dialeto PostgreSQL na porta 5416 no banco `testpostgresql` (subspace) | 41 |
 | `subspace_check` | bateria completa de dialetos no servidor `subspace` (porta 3316 + 5416) | 101 |
+| `fleetprotocheck` | protocolo do Fleet entre agentes, sem rede: voto, adoção do log, montagem de fragmentos | — |
+| `fleetlocalcheck` | clientes C independentes e SQL, leitores, BF, DDL, falhas e cópia nos três nós | — |
+| `fleethostcheck` | cluster de programas C com schipfleetd, sem servidor SQL, parada e recuperação | — |
+
+Os testes do Fleet com três nós locais são scripts em `test/`, rodados com
+`sh test/<nome>_check.sh [binário] [porta_base]`. Cada um compara os três nós
+entre si e com o que o cliente recebeu como confirmado:
+
+- `fleet_local`
+- `fleet_falha`
+- `fleet_particao`
+- `fleet_divergente`
+- `fleet_dialetos`
+- `fleet_copia`
+- `fleet_grande`
+- `fleet_decisao_tardia`
+- `fleet_reinicio`
+
+O teste longo, com Zabbix real e falhas em rodízio, é o
+`scripts/fleet_longo.sh`.
 
 ### Onde os bancos de teste são criados
 

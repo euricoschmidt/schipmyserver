@@ -1,6 +1,18 @@
 #!/bin/sh
 # APT protocol v2: quiesce running Schip consumers before any package is unpacked.
 set -eu
+# New packages own a persistent cold-backup barrier. Bootstrap preinst also
+# imports the legacy state below on the first upgrade from older hooks.
+manager=/usr/lib/schip/schip-package-upgrade.py
+if [ -x "$manager" ]; then
+    case "${1:-pre}" in
+        pre) exec python3 "$manager" apt pre ;;
+        post|resume)
+            if [ -f /var/lib/schip/package-maintenance/active.json ]; then
+                exec python3 "$manager" apt post
+            fi ;;
+    esac
+fi
 state=/var/lib/schip/apt-maintenance
 install -d -m 0700 "$state"
 exec 9>"$state/lock"

@@ -1,0 +1,10 @@
+prefix=/usr
+libdir=${prefix}/lib/schip
+includedir=${prefix}/include/schip
+
+Name: libschipfleet
+Description: Fleet opcional da libschip, hospedeiro nativo e transacoes C
+Version: 0.5.27+schip2
+Requires: libschip
+Libs: -L${libdir} -lschipfleet -lssl
+Cflags: -I${includedir}
