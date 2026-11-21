@@ -351,6 +351,7 @@ SCHIPMY_FLEET="eu=0;lider=0;membros=10.0.0.1:5260,10.0.0.2:5260,10.0.0.3:5260;ce
 - Os nós partem do **mesmo** diretório de dados, copiado antes da primeira partida. Depois disso, um nó que perde o estado volta sozinho por cópia de outro.
 - A escrita vale em qualquer nó e por qualquer porta. Conflito entre nós devolve 1213. Tabela sem chave primária ou única não replica: o COMMIT é recusado.
 - O Fleet replica **o servidor inteiro**, não bancos escolhidos. Escrita pela libschip participa quando o handle está associado ao Fleet; escrita C comum continua fora do cluster. São necessários 3 nós, para que a maioria sobreviva a uma queda.
+- O diretório de um membro (com `fleet.local`, `fleet.membro` ou `fleet.no.lock`) só abre bancos através do agente. Um servidor subido nele sem `SCHIPMY_FLEET` recusa a abertura com **1047** (PG `57P03`) e a mensagem "belongs to a Fleet cluster", para que nada seja gravado por fora do cluster. Manutenção offline usa o `dbschip-admin`.
 
 Para a carga ir a um nó, ele precisa estar sincronizado. O estado vem por
 `SHOW STATUS LIKE 'fleet_%'`:

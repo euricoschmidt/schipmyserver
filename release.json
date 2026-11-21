@@ -4,12 +4,12 @@
   "kind": "schipmyserver",
   "architecture": "amd64",
   "packages": {
-    "libschip": "0.5.27+schip2",
-    "libschip-dev": "0.5.27+schip2",
-    "libschipbase": "0.5.15+schip4",
-    "libschipbase-dev": "0.5.15+schip4",
-    "libschiptree": "1.0.0+schip4",
-    "libschiptree-dev": "1.0.0+schip4",
-    "schipmyserver": "0.5.27+schip2"
+    "libschip": "0.5.27+schip2.r20261121010325",
+    "libschip-dev": "0.5.27+schip2.r20261121010325",
+    "libschipbase": "0.5.15+schip4.r20261119125223",
+    "libschipbase-dev": "0.5.15+schip4.r20261119125223",
+    "libschiptree": "1.0.0+schip4.r20261121010325",
+    "libschiptree-dev": "1.0.0+schip4.r20261121010325",
+    "schipmyserver": "0.5.27+schip2.r20261121010325"
   }
 }

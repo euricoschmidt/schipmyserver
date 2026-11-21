@@ -1082,6 +1082,19 @@ Tchar	DbErroSet(Tchar flg, Tshort (*func)(Tshort, Tchar *));
 Tint	Tdb_erros(Tchar *file, Tint line, Tint cod, ...);
 
 /**
+ * @brief Motivo da ultima recusa de abertura pelo Fleet automatico.
+ *
+ * Numa raiz de membro do Fleet (`fleet.local`, `fleet.membro` ou
+ * `fleet.no.lock`), o `Tdb_open` so' abre o banco atraves do agente; sem ele,
+ * a abertura e' recusada. Depois de um `Tdb_open` que devolveu NULL, esta
+ * funcao diz se a causa foi essa recusa.
+ *
+ * @return Texto do motivo (por thread, valido ate' o proximo `Tdb_open`), ou
+ *         NULL se a ultima abertura nao foi recusada pelo Fleet.
+ */
+const Tchar *Tdb_fleet_auto_erro(Tvoid);
+
+/**
  * @brief Formata uma string com suporte às convenções SchipDB.
  *
  * Alternativa ao `sprintf` padrão com suporte a variáveis de relatório

@@ -265,6 +265,7 @@ Trec	Tflat_find_unique(Tflat *);
 
 Trec	Tflat_readkey(Tflat *, Tkey *, Tvoid *);
 Trec	Tflat_readrec(Tflat *, Trec);
+Trec	Tflat_readrec_ro(Tflat *, Trec);
 Trec	Tflat_writerec(Tflat *, Trec);
 Trec	Tflat_delete(Tflat *, Trec);
 Trec	Tflat_writeindex(Tflat *, Tbool);
