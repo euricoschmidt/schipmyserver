@@ -4,7 +4,7 @@ includedir=${prefix}/include/schip
 
 Name: libschipfleet
 Description: Fleet opcional da libschip, hospedeiro nativo e transacoes C
-Version: 0.5.27+schip2
+Version: 0.5.28
 Requires: libschip
 Libs: -L${libdir} -lschipfleet -lssl
 Cflags: -I${includedir}

@@ -1,15 +1,15 @@
 {
   "project": "schipmyserver",
-  "version": "0.5.27+schip2",
+  "version": "0.5.28",
   "kind": "schipmyserver",
   "architecture": "amd64",
   "packages": {
-    "libschip": "0.5.27+schip2.r20261121010325",
-    "libschip-dev": "0.5.27+schip2.r20261121010325",
-    "libschipbase": "0.5.15+schip4.r20261119125223",
-    "libschipbase-dev": "0.5.15+schip4.r20261119125223",
-    "libschiptree": "1.0.0+schip4.r20261121010325",
-    "libschiptree-dev": "1.0.0+schip4.r20261121010325",
-    "schipmyserver": "0.5.27+schip2.r20261121010325"
+    "libschip": "0.5.28",
+    "libschip-dev": "0.5.28",
+    "libschipbase": "0.5.16",
+    "libschipbase-dev": "0.5.16",
+    "libschiptree": "1.0.1",
+    "libschiptree-dev": "1.0.1",
+    "schipmyserver": "0.5.28"
   }
 }

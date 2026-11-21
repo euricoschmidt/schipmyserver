@@ -1,70 +1,70 @@
 Package: libschip
-Version: 0.5.27+schip2.r20261121010325
+Version: 0.5.28
 Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Pre-Depends: python3-minimal, python3
-Depends: libc6 (>= 2.39), libschipbase (>= 0.5.15+schip4.r20261119125223), libschipbase-abi-2, libschiptree (>= 1.0.0+schip4.r20261121010325), libschiptree-abi-1, libssl3t64 (>= 3.0.0)
-Breaks: trader-schip (<< 2.5.1+schip2), schippay (<< 1.2.0+schip2), vaiterbolo (<< 1.1.0+schip2), schipmyserver (<< 0.5.27+schip2)
+Depends: libc6 (>= 2.39), libschipbase (>= 0.5.16), libschipbase-abi-2, libschiptree (>= 1.0.1), libschiptree-abi-1, libssl3t64 (>= 3.0.0)
+Breaks: trader-schip (<< 2.5.2), schippay (<< 1.2.1), vaiterbolo (<< 1.1.1), schipmyserver (<< 0.5.28)
 Provides: libschip-abi-3
-Filename: ./libschip_0.5.27+schip2.r20261121010325_amd64.deb
-Size: 402892
-MD5sum: 6c9f6ae1ad72689ca71055d31f87c2cb
-SHA1: f127e4d94b00160b0e714ffcdc81ad464e201ae3
-SHA256: 79f9886f7205e24e44621a2514b851bc3f622e4784a1f5e0c38472c0d935bbb8
+Filename: ./libschip_0.5.28_amd64.deb
+Size: 402116
+MD5sum: b5fc42d181f2a620147fb8a942091180
+SHA1: 6389ec4d82fd1345ad350a4dbb12fdf41bbc3aea
+SHA256: 0e10c93a62997431dd5a7327679a72e7ad93a40188d05aecd60562f2cd6a9666
 Section: libs
 Priority: optional
 Description: Biblioteca compartilhada libschip do ambiente Schip
 
 Package: libschip-dev
-Version: 0.5.27+schip2.r20261121010325
+Version: 0.5.28
 Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Pre-Depends: python3
-Depends: libcrypt-dev, libschip (= 0.5.27+schip2.r20261121010325), libschipbase-dev, libschiptree-dev
-Filename: ./libschip-dev_0.5.27+schip2.r20261121010325_amd64.deb
-Size: 841792
-MD5sum: 568b5a1f67bff9db89aac0be628eb0f5
-SHA1: f2e750c2691ca7e0e2818447c7466837700c4873
-SHA256: 6311c26db46fc4862c7cc85e9a3ffa9b15f13878c8aad581eec4a072df9c1f7d
+Depends: libcrypt-dev, libschip (= 0.5.28), libschipbase-dev, libschiptree-dev
+Filename: ./libschip-dev_0.5.28_amd64.deb
+Size: 841532
+MD5sum: c27b82a22c08791ff0d6b6c326d2852f
+SHA1: 70b8894e1460e160070f7a7fb354f67309b32903
+SHA256: ae6122afd8f51e39221f97fe91a3d1cefa459b585c29a138fd2e76880a9d356d
 Section: libs
 Priority: optional
 Description: Headers e bibliotecas estaticas de libschip
 
 Package: libschipbase
-Version: 0.5.15+schip4.r20261119125223
+Version: 0.5.16
 Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Pre-Depends: python3
 Depends: libc6 (>= 2.38), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
 Conflicts: libschip-base
 Replaces: libschip-base
-Provides: libschipbase-abi-2, libschip-base (= 0.5.15+schip4.r20261119125223), libschip-base-abi-2
-Filename: ./libschipbase_0.5.15+schip4.r20261119125223_amd64.deb
-Size: 98138
-MD5sum: 17a23368d8e1885561fc776406e29c14
-SHA1: afa5281862d7cb20c256b488cef8d57068c581b4
-SHA256: 1b4ee1a781e5edc2109c89a388736837790a4d5554ce1ff6886dc362c18da5b3
+Provides: libschipbase-abi-2, libschip-base (= 0.5.16), libschip-base-abi-2
+Filename: ./libschipbase_0.5.16_amd64.deb
+Size: 83248
+MD5sum: 88b874e6a554f6902acfef7e76b4acc5
+SHA1: 68b55e9bb25af445096d251a0bed0682826c5f4e
+SHA256: f21e16de00a3f1aa55756d6c582680d50ee3e00007d557b66d67f1e0fd394232
 Section: libs
 Priority: optional
 Description: Biblioteca compartilhada libschipbase do ambiente Schip
 
 Package: libschipbase-dev
-Version: 0.5.15+schip4.r20261119125223
+Version: 0.5.16
 Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Pre-Depends: python3
-Depends: libc6-dev, libschipbase (= 0.5.15+schip4.r20261119125223), libssl-dev, zlib1g-dev
-Filename: ./libschipbase-dev_0.5.15+schip4.r20261119125223_amd64.deb
-Size: 98172
-MD5sum: 1f5d325d908f700dce7d1adb169ed95d
-SHA1: 8d4990ff446d64e2bf05aa5a420db9045abe6299
-SHA256: b0df9b8532eed6bfd160b1b28190c54456ef3b54276af39b9ba43c76f6506097
+Depends: libc6-dev, libschipbase (= 0.5.16), libssl-dev, zlib1g-dev
+Filename: ./libschipbase-dev_0.5.16_amd64.deb
+Size: 80872
+MD5sum: 3270df6e141d541afea2e2a4764568ae
+SHA1: bd779eab2bbaebdcccf2e1387aee6a1b42147a90
+SHA256: 94eb2e5ecb7bd25bdefaf9f219b42dbdd9fd99514af4e36ac8742721f7e89359
 Section: libs
 Priority: optional
 Description: Headers e bibliotecas estaticas de libschipbase
 
 Package: libschiptree
-Version: 1.0.0+schip4.r20261121010325
+Version: 1.0.1
 Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Pre-Depends: python3
@@ -72,43 +72,43 @@ Depends: libc6 (>= 2.34)
 Conflicts: libschiptree1
 Breaks: libschip (<< 0.5.15+schip1), libschiptree-dev (<< 1.0.0+schip1)
 Replaces: libschip (<< 0.5.15+schip1)
-Provides: libschiptree-abi-1, libschiptree1 (= 1.0.0+schip4.r20261121010325)
-Filename: ./libschiptree_1.0.0+schip4.r20261121010325_amd64.deb
-Size: 39136
-MD5sum: 2ef3bc439f3bac726845e742a518f23c
-SHA1: 4c33c84cafe8b3071a4509a6a47eae5c242e23f1
-SHA256: c035ba2a9539b52c4a6e12cc6a2980099cff41f8db85364ca7699cf28fcdf19e
+Provides: libschiptree-abi-1, libschiptree1 (= 1.0.0)
+Filename: ./libschiptree_1.0.1_amd64.deb
+Size: 39124
+MD5sum: d979f91d0294474ebbd5fce3f9035a9d
+SHA1: ad503a85a97f344815b9eefa8575a903cf5cbb03
+SHA256: 7435864dd04b24d41cc156c462af815af41c477c1d26234f7c066f1ac474c10e
 Section: libs
 Priority: optional
 Description: Biblioteca compartilhada libschiptree do ambiente Schip
 
 Package: libschiptree-dev
-Version: 1.0.0+schip4.r20261121010325
+Version: 1.0.1
 Architecture: amd64
 Maintainer: Eurico Schmidt <euricoalvesschmidt@gmail.com>
 Pre-Depends: python3
-Depends: libc6-dev, libschiptree (= 1.0.0+schip4.r20261121010325)
-Filename: ./libschiptree-dev_1.0.0+schip4.r20261121010325_amd64.deb
-Size: 46844
-MD5sum: a6a72079b18d94ccbb5499c3009ad1b0
-SHA1: ca24e294bba069941fc6dd2c014eb25900d54259
-SHA256: 9ebd19afc4c15410763d747b7eabd733891b48291a71f3dcabde0aa037f78856
+Depends: libc6-dev, libschiptree (= 1.0.1)
+Filename: ./libschiptree-dev_1.0.1_amd64.deb
+Size: 46784
+MD5sum: 2a71aa68b74b9c8230d7674ab5639101
+SHA1: 77418d8ec2cb772e0b16b05980be8f66422c0f85
+SHA256: d41daa71c46f795bf36e193bb8761dc2175147cbeb9f3afbb508edd26bbec042
 Section: libs
 Priority: optional
 Description: Headers e bibliotecas estaticas de libschiptree
 
 Package: schipmyserver
-Version: 0.5.27+schip2.r20261121010325
+Version: 0.5.28
 Architecture: amd64
 Maintainer: SchipDB <root@localhost>
 Pre-Depends: python3
-Depends: adduser, libc6 (>= 2.38), libschip (= 0.5.27+schip2.r20261121010325), libschip-abi-3, libschipbase (>= 0.5.15+schip4.r20261119125223), libschipbase-abi-2, libschiptree (>= 1.0.0+schip4.r20261121010325), libschiptree-abi-1, libssl3 | libssl3t64, libssl3t64 (>= 3.0.0), zlib1g, zlib1g (>= 1:1.1.4)
+Depends: adduser, libc6 (>= 2.38), libschip (= 0.5.28), libschip-abi-3, libschipbase (>= 0.5.16), libschipbase-abi-2, libschiptree (>= 1.0.1), libschiptree-abi-1, libssl3 | libssl3t64, libssl3t64 (>= 3.0.0), zlib1g, zlib1g (>= 1:1.1.4)
 Breaks: trader-schip (<< 2.2.0), schippay (<< 1.1.0), schipay-preview (<< 0.8.0~)
-Filename: ./schipmyserver_0.5.27+schip2.r20261121010325_amd64.deb
-Size: 803988
-MD5sum: c1a5c2d0b466bac7fbd44ea0521c63ec
-SHA1: 3a5a620bed6be97baf8b33c0d280e9915b8a4e70
-SHA256: cf55df4b4f927c1b387a7b12e4a008752d30925d2d6576c9a352ea242a6f759e
+Filename: ./schipmyserver_0.5.28_amd64.deb
+Size: 1147150
+MD5sum: 9d9feb48ab3fd9f0d3ec11ea0cc49207
+SHA1: de38ef83f9d43322a22ba7d7fb7488b5a7594af1
+SHA256: 83a909ea5b422565898e9b3381a3be5e0f08dffc58e691561bfe9e9dbd12ae10
 Section: database
 Priority: optional
 Description: Servidor MySQL/PostgreSQL/MSSQL sobre a SchipDB
